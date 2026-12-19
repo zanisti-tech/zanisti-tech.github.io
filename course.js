@@ -1,6 +1,7 @@
 /* Shared course engine.  Lessons live in courses/<id>.md  (see courses/FORMAT.md) */
 
 const COURSES = {
+  html:       { file:'courses/html.md',       icon:'🌐', title:'HTML',              desc:'بنەمای دروستکردنی وێبسایت: تێگ، لینک، وێنە، خشتە، فۆڕم و پڕۆژەی کۆتایی، لە سفرەوە بە ٣٠ وانە.', group:'programming' },
   css:        { file:'courses/css.md',        icon:'🎨', title:'CSS',               desc:'دیزاین و جوانکاری وێبسایت: ڕەنگ، فۆنت، Flexbox، Grid و ڕیسپۆنسیڤ.', group:'programming' },
   javascript: { file:'courses/javascript.md', icon:'⚡', title:'JavaScript',        desc:'پرۆگرامسازیی وێب: گۆڕاو، فەنکشن، DOM و دروستکردنی پەڕەی کارلێککار.', group:'programming' },
   python:     { file:'courses/python.md',     icon:'🐍', title:'Python',            desc:'زمانی ئاسان و بەهێز بۆ ئۆتۆمەیشن، داتا و زیرەکی دەستکرد.', group:'programming' },
@@ -115,7 +116,27 @@ function renderLessons(){
     b.onclick = ()=>openLesson(i);
     list.appendChild(b);
   });
+  renderTable();
   updateProgress();
+}
+
+function lvClass(l){ return l==='پێشکەوتوو'?'adv':(l==='ناوەندی'?'mid':'easy'); }
+function renderTable(){
+  const g = document.getElementById('lessonTable');
+  if(!g) return;
+  g.innerHTML = '';
+  lessons.forEach((l,i)=>{
+    const b = document.createElement('button');
+    b.className = 'lt-card' + (i===currentLesson?' active':'') + (completed.has(i)?' done':'');
+    b.innerHTML = '<span class="lt-num">'+(completed.has(i)?'✓':i+1)+'</span>'
+      + '<span class="lt-title">'+inline(l.title)+'</span>'
+      + '<span class="lt-foot"><span class="lt-lv '+lvClass(l.level)+'">'+inline(l.level||'')+'</span>'
+      + (l.time?'<span class="lt-time">⏱ '+inline(l.time)+'</span>':'')+'</span>';
+    b.onclick = ()=>openLesson(i);
+    g.appendChild(b);
+  });
+  const c = document.getElementById('ltCount');
+  if(c) c.textContent = lessons.length+' وانە';
 }
 
 function updateProgress(){
@@ -124,7 +145,7 @@ function updateProgress(){
   document.getElementById('progressPercent').textContent = pct+'%';
   document.getElementById('progressText').textContent = completed.size+' لە '+lessons.length+' وانە تەواو کراوە';
   document.getElementById('progressCircle').style.background =
-    'conic-gradient(var(--red) '+(pct*3.6)+'deg,#45202b '+(pct*3.6)+'deg)';
+    'conic-gradient(var(--red) '+(pct*3.6)+'deg,#453920 '+(pct*3.6)+'deg)';
 }
 
 function quizHTML(q){
@@ -208,7 +229,6 @@ function fallbackCopy(code,ok){
 function renderMore(){
   const box = document.getElementById('moreCourses');
   const links = [
-    ['programming.html','🌐','HTML','بنەمای دروستکردنی وێبسایت'],
     ...Object.entries(COURSES).filter(([id])=>id!==courseId).map(([id,c])=>['course.html?c='+id,c.icon,c.title,c.desc.split(':')[0]]),
     ['computer.html','🖥️','کۆمپیوتەر','پارچە و پێکهاتەکان']
   ];
@@ -234,7 +254,14 @@ function renderMore(){
     return;
   }
 
-  const saved = load();
+  let saved = load();
+  if(courseId==='html' && !saved.done){            // import progress saved by the old HTML page
+    try{
+      const old = JSON.parse(localStorage.getItem('programmingHTMLCompleted') || '[]');
+      const last = Number(localStorage.getItem('programmingHTMLLastLesson'));
+      if(Array.isArray(old) && old.length){ saved = { done:old, last:Number.isInteger(last)?last:-1 }; localStorage.setItem(KEY, JSON.stringify(saved)); }
+    }catch(e){}
+  }
   completed = new Set((saved.done||[]).filter(i=>i>=0 && i<lessons.length));
 
   const mins = lessons.reduce((n,l)=>n+(parseInt(String(l.time).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),10)||0),0);

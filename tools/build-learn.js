@@ -8,6 +8,7 @@ const SITE = 'https://zanisti-tech.github.io';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const COURSES = {
+  html:       { icon:'🌐', title:'HTML',            kw:'HTML, فێربوونی HTML، وێبسایت، HTML5، فۆڕم', desc:'فێربوونی HTML بە کوردی لە سفرەوە: تێگ، لینک، وێنە، خشتە، فۆڕم، Semantic HTML و پڕۆژەی کۆتایی، بە ٣٠ وانە و نموونەی کۆد.' },
   css:        { icon:'🎨', title:'CSS',             kw:'CSS, فێربوونی CSS، دیزاینی وێب، Flexbox, Grid',            desc:'فێربوونی CSS بە کوردی: ڕەنگ، فۆنت، Box Model، Flexbox، Grid و ڕیسپۆنسیڤ لە سفرەوە، بە نموونەی کۆد و ئەرکی کرداری.' },
   javascript: { icon:'⚡', title:'JavaScript',      kw:'JavaScript, فێربوونی JavaScript، DOM، پرۆگرامسازی وێب',    desc:'فێربوونی JavaScript بە کوردی: گۆڕاو، فەنکشن، Array، Object، DOM، ڕووداو، fetch و پڕۆژەی کۆتایی، بە نموونەی کۆد.' },
   python:     { icon:'🐍', title:'Python',          kw:'Python, فێربوونی Python، پرۆگرامسازی، OOP',                desc:'فێربوونی Python بە کوردی لە سفرەوە: مەرج، گەڕانەوە، لیست، Dictionary، فەنکشن، فایل، OOP و پڕۆژەی کۆتایی.' },
@@ -93,7 +94,7 @@ function page(id, c, lessons){
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100407">
+<meta name="theme-color" content="#100c04">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(c.desc)}">
 <meta name="keywords" content="${esc(c.kw)}">
@@ -107,7 +108,8 @@ function page(id, c, lessons){
 <link rel="icon" type="image/png" href="../icon-192.png">
 <link rel="stylesheet" href="../course.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<style>.panel{margin:0 0 18px}.toc{padding:20px 26px;line-height:2.2}.toc ol{list-style:none;padding:0;color:#d8c5ca}.toc a{color:#ff9bad}.toc a:hover{color:#fff}.cta-row{margin:22px 0;display:flex;gap:10px;flex-wrap:wrap}.cta-row a{display:inline-block}details.quiz-box summary{cursor:pointer;font-weight:700;color:#ffc2cd}details.quiz-box ul{padding-right:22px;margin-top:10px;color:#e8d4da}.hero{grid-template-columns:1fr}</style>
+<style>.panel{margin:0 0 18px}.toc{padding:20px 26px;line-height:2.2}.toc ol{list-style:none;padding:0;color:#d8d2c5}.toc a{color:#ffe09b}.toc a:hover{color:#ffffff}.cta-row{margin:22px 0;display:flex;gap:10px;flex-wrap:wrap}.cta-row a{display:inline-block}details.quiz-box summary{cursor:pointer;font-weight:700;color:#ffecc2}details.quiz-box ul{padding-right:22px;margin-top:10px;color:#e8e1d4}.hero{grid-template-columns:1fr}</style>
+<link rel="stylesheet" href="../tabbar.css">
 </head>
 <body>
 <header class="topbar">
@@ -135,6 +137,7 @@ ${arts}
   <div class="cta-row"><a class="action-btn" href="../course.html?c=${id}">پێشکەوتنی خۆت پاشەکەوت بکە ←</a><a class="action-btn secondary" href="../index.html">گەڕانەوە بۆ ماڵەوە</a></div>
 </main>
 <footer>زانستی تەکنەلۆژیا · فێربوون بێ سنوورە ❤️</footer>
+<script src="../tabbar.js"></script>
 </body>
 </html>
 `;
