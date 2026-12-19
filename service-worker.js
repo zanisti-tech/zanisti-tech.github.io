@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "technology-knowledge-v6";
+const CACHE_NAME = "technology-knowledge-v7";
 
 const FILES_TO_CACHE = [
   "./",
@@ -16,6 +16,12 @@ const FILES_TO_CACHE = [
   "./course.html",
   "./course.css",
   "./course.js",
+  "./tabbar.css",
+  "./tabbar.js",
+  "./img/quiz-programming.svg",
+  "./img/quiz-computer.svg",
+  "./img/quiz-ai.svg",
+  "./img/quiz-network.svg",
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png"

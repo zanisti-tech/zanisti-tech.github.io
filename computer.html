@@ -4,22 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#16070c">
+<meta name="theme-color" content="#161107">
 <meta name="description" content="ئەکادیمیای کۆمپیوتەر؛ فێربوونی بنەماکانی کۆمپیوتەر، هاردوێر، نەرمەکاڵا، ئینتەرنێت و ئاسایشی سایبەری بە ١٠٠ وانەی ئەکادیمیایی.">
 <link rel="canonical" href="https://zanisti-tech.github.io/computer.html">
 <title>ئەکادیمیای کۆمپیوتەر | زانستی تەکنەلۆژیا</title>
 
 <style>
 :root{
- --bg:#10070b;--panel:#1b0c12;--panel2:#241018;
- --red:#a51f3b;--red2:#d83b58;--text:#f8edf0;
- --muted:#bdaab0;--line:#43202c;--gold:#e6b76b;
+ --bg:#100d07;--panel:#1b160c;--panel2:#241d10;
+ --red:#a57b1f;--red2:#d8a83b;--text:#f8f4ed;
+ --muted:#bdb7aa;--line:#433720;--gold:#e6b76b;
  --green:#53c99a;--radius:18px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- margin:0;background:radial-gradient(circle at 80% 0,#35101d 0,transparent 35%),var(--bg);
+ margin:0;background:radial-gradient(circle at 80% 0,#352810 0,transparent 35%),var(--bg);
  color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9
 }
 button,input{font:inherit}
@@ -27,73 +27,73 @@ button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 .container{width:min(1120px,92%);margin:auto}
 header{
- position:sticky;top:0;z-index:20;background:#10070bea;
+ position:sticky;top:0;z-index:20;background:#100d07ea;
  backdrop-filter:blur(15px);border-bottom:1px solid var(--line)
 }
 .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900}
 .logo{
  width:42px;height:42px;border-radius:13px;
- display:grid;place-items:center;background:linear-gradient(135deg,var(--red),#570d22);
- font-size:21px;box-shadow:0 5px 22px #a51f3b55
+ display:grid;place-items:center;background:linear-gradient(135deg,var(--red),#573f0d);
+ font-size:21px;box-shadow:0 5px 22px #a57b1f55
 }
 .nav a{color:var(--muted);font-size:13px}
 .hero{padding:48px 0 28px}
-.eyebrow{color:#ff8298;font-size:13px;font-weight:bold}
+.eyebrow{color:#ffd982;font-size:13px;font-weight:bold}
 .hero h1{font-size:clamp(27px,5vw,46px);line-height:1.5;margin:10px 0}
-.hero h1 span{color:#ff6b85}
+.hero h1 span{color:#ffd26b}
 .hero p{color:var(--muted);max-width:700px;margin:0}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
 .btn{
  border:1px solid var(--line);background:var(--panel2);color:white;
  border-radius:12px;padding:10px 17px;font-weight:bold
 }
-.btn.primary{background:linear-gradient(135deg,var(--red),#75152d);border:0}
+.btn.primary{background:linear-gradient(135deg,var(--red),#755615);border:0}
 .btn:hover{filter:brightness(1.2)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
 .stat,.panel,.unit-card,.lesson-card{
- background:linear-gradient(145deg,#211018,#180a10);
+ background:linear-gradient(145deg,#211b10,#18130a);
  border:1px solid var(--line);border-radius:var(--radius)
 }
 .stat{padding:15px;text-align:center}
-.stat strong{display:block;font-size:25px;color:#ff8197}
+.stat strong{display:block;font-size:25px;color:#ffd981}
 .stat span{font-size:12px;color:var(--muted)}
 .progress-panel{padding:18px;margin:20px 0}
 .progress-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.progress-track{height:9px;background:#3a2029;border-radius:20px;overflow:hidden;margin-top:12px}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),#ff758e);transition:.3s}
+.progress-track{height:9px;background:#3a3120;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),#ffd575);transition:.3s}
 .section-title{font-size:23px;margin:30px 0 5px}
 .section-sub{color:var(--muted);font-size:13px;margin:0 0 18px}
 .tools{display:grid;grid-template-columns:1fr auto;gap:10px;margin:20px 0}
 .search{
- width:100%;background:#1b0d13;border:1px solid var(--line);
+ width:100%;background:#1b160d;border:1px solid var(--line);
  border-radius:12px;padding:13px;color:white;outline:none
 }
 .search:focus{border-color:var(--red2)}
 .filters{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}
 .filter{
- white-space:nowrap;border:1px solid var(--line);background:#1b0d13;
+ white-space:nowrap;border:1px solid var(--line);background:#1b160d;
  color:var(--muted);padding:8px 13px;border-radius:30px;font-size:12px
 }
-.filter.active{background:#7e1830;color:white;border-color:#b83250}
+.filter.active{background:#7e5d18;color:white;border-color:#b88e32}
 .units{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
 .unit-card{padding:17px;cursor:pointer;transition:.2s}
-.unit-card:hover,.lesson-card:hover{transform:translateY(-3px);border-color:#a8324e}
+.unit-card:hover,.lesson-card:hover{transform:translateY(-3px);border-color:#a88232}
 .unit-head{display:flex;align-items:center;gap:12px}
 .unit-icon{
  width:45px;height:45px;display:grid;place-items:center;
- background:#491526;border-radius:13px;font-size:22px
+ background:#493715;border-radius:13px;font-size:22px
 }
 .unit-card h3{margin:0;font-size:15px}
 .unit-card p{color:var(--muted);font-size:12px;margin:7px 0}
-.unit-meta{display:flex;justify-content:space-between;color:#d7b9c2;font-size:11px}
-.unit-progress{height:5px;background:#3a2029;border-radius:10px;margin-top:10px;overflow:hidden}
+.unit-meta{display:flex;justify-content:space-between;color:#d7cdb9;font-size:11px}
+.unit-progress{height:5px;background:#3a3120;border-radius:10px;margin-top:10px;overflow:hidden}
 .unit-progress span{display:block;height:100%;background:var(--red2);width:0}
 .lessons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
 .lesson-card{padding:13px;display:flex;gap:11px;align-items:center;cursor:pointer}
 .lesson-number{
  flex:none;width:34px;height:34px;border-radius:10px;
- background:#491526;display:grid;place-items:center;color:#ff9bad;font-weight:bold
+ background:#493715;display:grid;place-items:center;color:#ffe09b;font-weight:bold
 }
 .lesson-card h4{font-size:13px;margin:0}
 .lesson-card small{color:var(--muted);font-size:11px}
@@ -102,25 +102,25 @@ header{
 .viewer{padding:20px;margin:24px 0;scroll-margin-top:85px}
 .viewer-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .viewer h2{font-size:24px;line-height:1.6}
-.viewer p{color:#e1d0d5}
-.lesson-tag{font-size:11px;color:#ff9bad;background:#491526;padding:5px 10px;border-radius:20px}
-.content-block{padding:16px;margin:15px 0;background:#1b0d13;border:1px solid var(--line);border-radius:14px}
-.content-block h3{font-size:16px;margin:0 0 8px;color:#ff9bad}
+.viewer p{color:#e1dbd0}
+.lesson-tag{font-size:11px;color:#ffe09b;background:#493715;padding:5px 10px;border-radius:20px}
+.content-block{padding:16px;margin:15px 0;background:#1b160d;border:1px solid var(--line);border-radius:14px}
+.content-block h3{font-size:16px;margin:0 0 8px;color:#ffe09b}
 .content-block p{margin:5px 0}
-.content-block ul{padding-right:22px;color:#e6d7dc}
-.example{background:#10070b;border-right:3px solid var(--gold);padding:13px;border-radius:9px;color:#f3d9a8}
+.content-block ul{padding-right:22px;color:#e6e1d7}
+.example{background:#100d07;border-right:3px solid var(--gold);padding:13px;border-radius:9px;color:#f3d9a8}
 .steps{counter-reset:step;list-style:none;padding:0}
 .steps li{counter-increment:step;padding:8px 35px 8px 0;position:relative}
 .steps li:before{
  content:counter(step);position:absolute;right:0;top:8px;
- width:25px;height:25px;border-radius:8px;background:#65172d;
+ width:25px;height:25px;border-radius:8px;background:#654b17;
  display:grid;place-items:center;font-size:12px
 }
 .lesson-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
 .complete{background:#15523d;border-color:#287e60}
 .quiz{padding:20px;margin:25px 0}
 .quiz-question{padding:15px 0;border-bottom:1px solid var(--line)}
-.quiz-question label{display:block;padding:5px;color:#e9dce0;font-size:14px}
+.quiz-question label{display:block;padding:5px;color:#e9e5dc;font-size:14px}
 .quiz-result{margin-top:15px;color:#8df0c5;font-weight:bold}
 footer{border-top:1px solid var(--line);margin-top:45px;padding:25px 0;text-align:center;color:var(--muted);font-size:12px}
 .empty{text-align:center;padding:25px;color:var(--muted)}
@@ -133,6 +133,7 @@ footer{border-top:1px solid var(--line);margin-top:45px;padding:25px 0;text-alig
  .viewer{padding:14px}
 }
 </style>
+<link rel="stylesheet" href="tabbar.css">
 </head>
 
 <body>
@@ -537,5 +538,6 @@ renderUnits();
 renderLessons();
 renderQuiz();
 </script>
+<script src="tabbar.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Home page: course cards, real progress from localStorage, badges, reveal animations */
 
 const TRACKS = [
-  { id:'html',       icon:'🌐', title:'HTML',             desc:'بنەمای دروستکردنی وێبسایت',                  href:'programming.html',       total:30, color:'#ff7a45', done:()=>readArr('programmingHTMLCompleted'), last:()=>readNum('programmingHTMLLastLesson') },
+  { id:'html',       icon:'🌐', title:'HTML',             desc:'بنەمای دروستکردنی وێبسایت',                  href:'course.html?c=html',      total:30, color:'#ff7a45', done:()=>{ const d=(courseState('html').done||[]); return d.length?d:readArr('programmingHTMLCompleted'); } },
   { id:'css',        icon:'🎨', title:'CSS',              desc:'دیزاین و جوانکاری وێبسایت',                  href:'course.html?c=css',        total:12, color:'#4da3ff' },
   { id:'javascript', icon:'⚡', title:'JavaScript',       desc:'کارلێککردن و ئەپی وێب',                      href:'course.html?c=javascript', total:13, color:'#ffd23f' },
   { id:'python',     icon:'🐍', title:'Python',           desc:'زمانی ئاسان بۆ ئۆتۆمەیشن و داتا',            href:'course.html?c=python',     total:13, color:'#3ddc97' },
@@ -116,20 +116,5 @@ function setupReveal(){
   els.forEach((e,i)=>{ e.style.transitionDelay = (i%3)*70 + 'ms'; io.observe(e); });
 }
 
-function setupTabbar(){
-  const links = [...document.querySelectorAll('.tabbar a[href^="#"]')];
-  const map = links.map(a=>[a, document.querySelector(a.getAttribute('href'))]).filter(x=>x[1]);
-  if(!map.length || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver(entries=>{
-    entries.forEach(en=>{
-      if(en.isIntersecting){
-        links.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#'+en.target.id));
-      }
-    });
-  },{ rootMargin:'-40% 0px -55% 0px' });
-  map.forEach(x=>io.observe(x[1]));
-}
-
 try{ render(); }catch(e){ console.error(e); }
 setupReveal();
-setupTabbar();

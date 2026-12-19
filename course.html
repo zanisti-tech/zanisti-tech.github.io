@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100407">
+<meta name="theme-color" content="#100c04">
 <meta name="robots" content="noindex, follow">
 <meta name="description" content="وانەی هەنگاو بە هەنگاو بە زمانی کوردی لە زانستی تەکنەلۆژیا.">
 <title>وانەکان | زانستی تەکنەلۆژیا</title>
 <link rel="stylesheet" href="course.css">
+<link rel="stylesheet" href="tabbar.css">
 </head>
 <body>
 
@@ -48,6 +49,11 @@
   <span>📚</span>
 </div>
 
+<section class="lesson-table-wrap" id="lessonTableWrap">
+  <div class="lt-head"><h3>🗂️ خشتەی وانەکان</h3><span id="ltCount"></span></div>
+  <div class="lt-grid" id="lessonTable"></div>
+</section>
+
 <section class="dashboard">
 
   <aside class="panel left-panel">
@@ -87,5 +93,6 @@
 <div id="toast" role="status"></div>
 
 <script src="course.js"></script>
+<script src="tabbar.js"></script>
 </body>
 </html>

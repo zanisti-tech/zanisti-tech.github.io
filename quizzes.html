@@ -2,6 +2,7 @@
 <html lang="ku" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <meta name="theme-color" content="#0b0804">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>تاقیکردنەوەکان | زانستی تەکنەلۆژیا</title>
   <meta name="description" content="تاقیکردنەوەی خێرا بۆ فێربوونی تەکنەلۆژیا بە کوردی: HTML، کۆمپیوتەر و پرۆگرامسازی، خۆت بپێوە و ئاستی خۆت بزانە.">
@@ -9,305 +10,85 @@
   <meta property="og:title" content="تاقیکردنەوەکان | زانستی تەکنەلۆژیا">
   <meta property="og:url" content="https://zanisti-tech.github.io/quizzes.html">
   <meta property="og:image" content="https://zanisti-tech.github.io/hero-tech.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="tabbar.css">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #100b10;
-      color: #fff;
-      min-height: 100vh;
-      padding-bottom: 40px;
-    }
-
-    header {
-      padding: 22px 6%;
-      background: #1b1019;
-      border-bottom: 1px solid #492033;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    header h2 {
-      color: #ff477e;
-      font-size: 21px;
-    }
-
-    a {
-      color: #ff7198;
-      text-decoration: none;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 55px 15px 35px;
-    }
-
-    .hero h1 {
-      font-size: clamp(27px, 5vw, 42px);
-      margin-bottom: 13px;
-    }
-
-    .hero h1 span {
-      color: #ff477e;
-    }
-
-    .hero p {
-      color: #bcaeb8;
-      line-height: 1.9;
-    }
-
-    .container {
-      width: 90%;
-      max-width: 1300px;
-      margin: auto;
-    }
-
-    .section-title {
-      margin: 30px 0 18px;
-      font-size: 22px;
-    }
-
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .category {
-      background: linear-gradient(145deg, #291522, #1b1019);
-      border: 1px solid #51253a;
-      border-radius: 17px;
-      padding: 24px 15px;
-      cursor: pointer;
-      transition: .2s;
-      color: white;
-      text-align: right;
-    }
-
-    .category:hover {
-      border-color: #ff477e;
-      transform: translateY(-3px);
-    }
-
-    .category .emoji {
-      font-size: 34px;
-      display: block;
-      margin-bottom: 13px;
-    }
-
-    .category h3 {
-      margin-bottom: 8px;
-      font-size: 18px;
-    }
-
-    .category p {
-      color: #bcaeb8;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .levels {
-      display: none;
-      margin-top: 28px;
-    }
-
-    .level-buttons {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .level-btn, .main-btn {
-      border: 1px solid #693047;
-      background: #291522;
-      color: white;
-      padding: 15px 8px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 15px;
-    }
-
-    .level-btn:hover, .main-btn:hover {
-      background: #a52c57;
-    }
-
-    .quiz {
-      display: none;
-      margin-top: 30px;
-      background: #1b1019;
-      border: 1px solid #51253a;
-      border-radius: 18px;
-      padding: 23px;
-    }
-
-    .quiz-info {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      color: #ff7198;
-      margin-bottom: 20px;
-      font-size: 14px;
-    }
-
-    .progress {
-      height: 7px;
-      background: #39212e;
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 25px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: #ff477e;
-      transition: .3s;
-    }
-
-    .question {
-      font-size: 20px;
-      line-height: 1.8;
-      margin-bottom: 20px;
-    }
-
-    .answers {
-      display: grid;
-      gap: 12px;
-    }
-
-    .answer {
-      width: 100%;
-      text-align: right;
-      padding: 15px;
-      border-radius: 11px;
-      border: 1px solid #503044;
-      background: #261722;
-      color: white;
-      cursor: pointer;
-      font-size: 15px;
-      line-height: 1.7;
-    }
-
-    .answer:disabled {
-      cursor: default;
-      opacity: 1;
-    }
-
-    .answer.selected {
-      border-color: #ff477e;
-      background: #482036;
-    }
-
-    .answer.correct {
-      background: #123e2b;
-      border-color: #28c878;
-      color: #70f0ad;
-    }
-
-    .answer.wrong {
-      background: #481d29;
-      border-color: #ff536b;
-      color: #ff9aaa;
-    }
-
-    .feedback {
-      display: none;
-      padding: 15px;
-      margin-top: 18px;
-      border-radius: 12px;
-      line-height: 1.9;
-      background: #29202a;
-      color: #ddd;
-    }
-
-    .feedback.good {
-      border: 1px solid #28c878;
-    }
-
-    .feedback.bad {
-      border: 1px solid #ff536b;
-    }
-
-    .main-btn {
-      margin-top: 20px;
-      width: 100%;
-      background: #a52c57;
-      border: none;
-      font-weight: bold;
-    }
-
-    .main-btn:disabled {
-      opacity: .4;
-      cursor: not-allowed;
-    }
-
-    .result {
-      display: none;
-      text-align: center;
-      padding: 30px 15px;
-      background: #1b1019;
-      border: 1px solid #51253a;
-      border-radius: 18px;
-      margin-top: 30px;
-    }
-
-    .result h2 {
-      color: #ff7198;
-      margin-bottom: 15px;
-    }
-
-    .result .score {
-      font-size: 40px;
-      margin: 15px;
-      color: #70f0ad;
-    }
-
-    .back-btn {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 12px 25px;
-      background: #a52c57;
-      border-radius: 10px;
-      color: white;
-    }
-
-    @media(max-width: 520px) {
-      .categories {
-        grid-template-columns: 1fr;
-      }
-
-      .level-buttons {
-        grid-template-columns: 1fr;
-      }
-
-      .quiz {
-        padding: 17px;
-      }
-    }
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#0b0804;--card:#18130a;--line:rgba(255,255,255,.09);--text:#fffcf5;--muted:#c9c0ae;--accent:#ffbd2e;--accent2:#f0a020;--grad:linear-gradient(135deg,#ffd45a,#f0a020);--on:#1b1304;--good:#4be28a;--bad:#ff6b5e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.9;min-height:100vh;overflow-x:hidden;position:relative}
+body:before{content:"";position:fixed;inset:-20% -10% auto auto;width:520px;height:520px;background:radial-gradient(circle,rgba(255,189,46,.2),transparent 65%);pointer-events:none;z-index:0}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:rgba(11,8,4,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header h2{font-size:17px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header a{font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;border:1px solid rgba(255,189,46,.35);color:var(--accent)}
+.hero{position:relative;z-index:1;text-align:center;padding:44px 18px 18px;max-width:760px;margin:0 auto}
+.hero .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 14px;border-radius:99px;background:rgba(255,189,46,.12);color:var(--accent);border:1px solid rgba(255,189,46,.3);margin-bottom:12px}
+.hero h1{font-size:clamp(28px,6.5vw,46px);font-weight:900;line-height:1.5}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin-top:8px;font-size:15.5px}
+.container{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:18px 16px 40px}
+.section-title{font-size:20px;font-weight:800;margin:14px 0 16px;text-align:center}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.category{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent;text-align:right}
+.category:hover,.category:focus-visible{transform:translateY(-4px);border-color:rgba(255,189,46,.6);box-shadow:0 16px 36px rgba(255,189,46,.15)}
+.category:active{transform:scale(.97)}
+.category .cover{aspect-ratio:5/3;overflow:hidden;background:#120d04}
+.category .cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.category:hover .cover img{transform:scale(1.07)}
+.category .info{padding:12px 14px 15px}
+.category h3{font-size:16.5px;font-weight:800;line-height:1.5}
+.category p{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:2px}
+.category .count{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--accent);background:rgba(255,189,46,.1);padding:1px 10px;border-radius:99px}
+.levels,.quiz,.result{display:none;max-width:680px;margin:26px auto 0}
+.levels.show,.quiz.show,.result.show{animation:pop .45s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.level-buttons{display:grid;gap:12px}
+.level-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:17px;transition:.25s;-webkit-tap-highlight-color:transparent}
+.level-btn:hover{border-color:var(--accent);background:rgba(255,189,46,.07);transform:translateX(-4px)}
+.level-btn:active{transform:scale(.97)}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 16px 20px}
+.quiz-info{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--muted)}
+.quiz-info span:last-child{color:var(--accent)}
+.progress{height:8px;border-radius:99px;background:rgba(255,255,255,.08);margin:12px 0 18px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .5s cubic-bezier(.3,1,.4,1)}
+.question{font-size:19px;font-weight:800;line-height:1.8;margin-bottom:14px}
+.answers{display:grid;gap:10px}
+.answer{all:unset;box-sizing:border-box;cursor:pointer;padding:13px 16px;border-radius:15px;border:1.5px solid var(--line);background:rgba(255,255,255,.035);font-size:15.5px;line-height:1.7;transition:.2s;-webkit-tap-highlight-color:transparent}
+.answer:hover{border-color:rgba(255,189,46,.6)}
+.answer:active{transform:scale(.98)}
+.answer.selected{border-color:var(--accent);background:rgba(255,189,46,.14)}
+.answer.correct{border-color:var(--good);background:rgba(75,226,138,.15);animation:pulse .5s}
+.answer.wrong{border-color:var(--bad);background:rgba(255,107,94,.14);animation:shake .4s}
+@keyframes pulse{50%{transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+.feedback{display:none;margin-top:14px;padding:12px 14px;border-radius:14px;font-size:14.5px;line-height:1.8}
+.feedback.good{display:block;background:rgba(75,226,138,.12);border:1px solid rgba(75,226,138,.4)}
+.feedback.bad{display:block;background:rgba(255,107,94,.12);border:1px solid rgba(255,107,94,.4)}
+.main-btn{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;margin-top:14px;padding:14px;border-radius:16px;background:var(--grad);color:var(--on);font-weight:900;font-size:16px;box-shadow:0 10px 26px rgba(255,189,46,.3);transition:.2s;-webkit-tap-highlight-color:transparent}
+.main-btn:active{transform:scale(.97)}
+.main-btn:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+.result{text-align:center;background:var(--card);border:1px solid rgba(255,189,46,.35);border-radius:26px;padding:30px 18px}
+.result h2{font-size:23px;font-weight:900}
+.result p{color:var(--muted)}
+.result .score{font-size:56px;font-weight:900;margin:8px 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.result .main-btn+.main-btn{background:transparent;color:var(--accent);border:1.5px solid rgba(255,189,46,.5);box-shadow:none}
+@media(min-width:760px){.categories{grid-template-columns:repeat(4,1fr)}.hero{padding-top:64px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
 
 <header>
   <h2>⚡ زانستی تەکنەلۆژیا</h2>
-  <a href="index.html">← گەڕانەوە بۆ سەرەتا</a>
+  <a href="index.html">← سەرەتا</a>
 </header>
 
 <section class="hero">
+  <span class="tag">🏆 خۆت بپێوە</span>
   <h1>ناوەندی <span>تاقیکردنەوەکان</span></h1>
-  <p>
-    زانیارییەکانت تاقی بکەرەوە، ئاستەکەت بەرز بکەرەوە
-    و ببە بە شارەزای تەکنەلۆژیا.
-  </p>
+  <p>زانیارییەکانت تاقی بکەرەوە، ئاستەکەت بەرز بکەرەوە و ببە بە شارەزای تەکنەلۆژیا.</p>
 </section>
 
 <main class="container">
@@ -316,27 +97,23 @@
 
   <div class="categories" id="categories">
     <button class="category" onclick="chooseCategory('programming')">
-      <span class="emoji">💻</span>
-      <h3>پرۆگرامسازی</h3>
-      <p>HTML، CSS، JavaScript و بنەماکانی کۆدنووسین</p>
+      <span class="cover"><img src="img/quiz-programming.svg" alt="پرۆگرامسازی" width="400" height="240" loading="lazy"></span>
+      <span class="info"><h3>پرۆگرامسازی</h3><p>HTML، CSS، JavaScript و بنەماکانی کۆدنووسین</p><span class="count">٣ ئاست</span></span>
     </button>
 
     <button class="category" onclick="chooseCategory('computer')">
-      <span class="emoji">🖥️</span>
-      <h3>کۆمپیوتەر</h3>
-      <p>پارچەکانی کۆمپیوتەر و شێوازی کارکردنیان</p>
+      <span class="cover"><img src="img/quiz-computer.svg" alt="کۆمپیوتەر" width="400" height="240" loading="lazy"></span>
+      <span class="info"><h3>کۆمپیوتەر</h3><p>پارچەکانی کۆمپیوتەر و شێوازی کارکردنیان</p><span class="count">٣ ئاست</span></span>
     </button>
 
     <button class="category" onclick="chooseCategory('ai')">
-      <span class="emoji">🤖</span>
-      <h3>زیرەکی دەستکرد</h3>
-      <p>AI، فێربوونی ئامێر و تەکنەلۆژیای نوێ</p>
+      <span class="cover"><img src="img/quiz-ai.svg" alt="زیرەکی دەستکرد" width="400" height="240" loading="lazy"></span>
+      <span class="info"><h3>زیرەکی دەستکرد</h3><p>AI، فێربوونی ئامێر و تەکنەلۆژیای نوێ</p><span class="count">٣ ئاست</span></span>
     </button>
 
     <button class="category" onclick="chooseCategory('network')">
-      <span class="emoji">🌐</span>
-      <h3>تۆڕ و ئینتەرنێت</h3>
-      <p>Network، Wi-Fi و پەیوەندییەکان</p>
+      <span class="cover"><img src="img/quiz-network.svg" alt="تۆڕ و ئینتەرنێت" width="400" height="240" loading="lazy"></span>
+      <span class="info"><h3>تۆڕ و ئینتەرنێت</h3><p>Network، Wi-Fi و پەیوەندییەکان</p><span class="count">٣ ئاست</span></span>
     </button>
   </div>
 
@@ -355,24 +132,12 @@
       <span id="questionNumber"></span>
       <span id="scoreText">خاڵ: 0</span>
     </div>
-
-    <div class="progress">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
-
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
     <h3 class="question" id="questionText"></h3>
-
     <div class="answers" id="answers"></div>
-
     <div class="feedback" id="feedback"></div>
-
-    <button class="main-btn" id="checkBtn" onclick="checkAnswer()" disabled>
-      پشکنینی وەڵام
-    </button>
-
-    <button class="main-btn" id="nextBtn" onclick="nextQuestion()" style="display:none">
-      پرسیاری دواتر ←
-    </button>
+    <button class="main-btn" id="checkBtn" onclick="checkAnswer()" disabled>پشکنینی وەڵام</button>
+    <button class="main-btn" id="nextBtn" onclick="nextQuestion()" style="display:none">پرسیاری دواتر ←</button>
   </section>
 
   <section class="result" id="result">
@@ -1324,6 +1089,19 @@ function backToCategories() {
   document.getElementById("categories").scrollIntoView({behavior:"smooth"});
 }
 </script>
+<script>
+/* ئەنیمەیشن بۆ پیشاندانی بەشەکان */
+(function(){
+  ['levels','quiz','result'].forEach(function(id){
+    var el=document.getElementById(id);
+    new MutationObserver(function(){
+      var shown=el.style.display==='block';
+      el.classList.toggle('show',shown);
+    }).observe(el,{attributes:true,attributeFilter:['style']});
+  });
+})();
+</script>
+<script src="tabbar.js"></script>
 
 </body>
 </html>
