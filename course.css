@@ -363,3 +363,6 @@ button.course{color:var(--text);font-family:inherit}
 .lt-lv.adv{color:#ff8e5e;border-color:rgba(255,142,94,.45)}
 .lt-time{color:var(--muted)}
 @media(max-width:560px){.lt-grid{grid-template-columns:repeat(2,1fr);max-height:340px}}
+
+.code-head{gap:8px;align-items:center}
+.run-btn{margin-inline-start:auto;background:linear-gradient(135deg,#ffd45a,#f0a020)!important;color:#1b1304!important;font-weight:800}
