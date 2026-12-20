@@ -226,8 +226,12 @@ function runCode(button){
   const box = button.closest('.code-box');
   const l = box.querySelector('.code-head span').textContent.toLowerCase();
   const lang = l==='css' ? 'css' : (l==='html' ? 'html' : 'js');
-  try{ sessionStorage.setItem('zt-play-in', JSON.stringify({ lang:lang, code:box.querySelector('pre').textContent })); }catch(e){}
-  location.href = 'playground.html';
+  const src = box.querySelector('pre').textContent;
+  try{
+    if(lang==='js') sessionStorage.setItem('zt-js-in', src);
+    else sessionStorage.setItem('zt-play-in', JSON.stringify({ lang:lang, code:src }));
+  }catch(e){}
+  location.href = lang==='js' ? 'js-live.html' : 'playground.html';
 }
 
 function copyCode(button){

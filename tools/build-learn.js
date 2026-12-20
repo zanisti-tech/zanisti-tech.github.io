@@ -159,7 +159,7 @@ for(const [id,c] of Object.entries(COURSES)){
   built.push(id); console.log('learn/'+id+'.html', lessons.length,'lessons');
 }
 
-const urls = ['/', '/programming.html', '/computer.html', '/quizzes.html', '/playground.html', ...built.map(id=>`/learn/${id}.html`)];
+const urls = ['/', '/programming.html', '/computer.html', '/quizzes.html', '/playground.html', '/js-live.html', ...built.map(id=>`/learn/${id}.html`)];
 const sm = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u=>`  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${TODAY}</lastmod>\n  </url>`).join('\n')}
