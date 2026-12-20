@@ -111,8 +111,10 @@ function page(id, c, lessons){
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>.panel{margin:0 0 18px}.toc{padding:20px 26px;line-height:2.2}.toc ol{list-style:none;padding:0;color:#d8d2c5}.toc a{color:#ffe09b}.toc a:hover{color:#ffffff}.cta-row{margin:22px 0;display:flex;gap:10px;flex-wrap:wrap}.cta-row a{display:inline-block}details.quiz-box summary{cursor:pointer;font-weight:700;color:#ffecc2}details.quiz-box ul{padding-right:22px;margin-top:10px;color:#e8e1d4}.hero{grid-template-columns:1fr}</style>
 <link rel="stylesheet" href="../tabbar.css">
+<link rel="stylesheet" href="../header.css">
 </head>
 <body>
+<script src="../header.js"></script>
 <header class="topbar">
   <a class="brand" href="../index.html"><div class="brand-icon">⌘</div><div><h2>زانستی تەکنەلۆژیا</h2><p>فێربوون · دروستکردن · داهێنان</p></div></a>
   <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('show')" aria-label="مینیو">☰</button>
