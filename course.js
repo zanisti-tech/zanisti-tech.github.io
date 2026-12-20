@@ -59,6 +59,7 @@ function parseCourse(text){
     if(code){
       if(raw.trim().startsWith('```')){
         cur.html += '<div class="code-box"><div class="code-head"><span>'+esc(code.lang||'code')+'</span>'
+                 + (/^(html|css|js|javascript)$/i.test(code.lang||'')?'<button class="copy-btn run-btn" onclick="runCode(this)">▶ تاقی بکەرەوە</button>':'')
                  + '<button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div><pre>'
                  + esc(code.lines.join('\n'))+'</pre></div>';
         code = null;
@@ -144,6 +145,15 @@ function updateProgress(){
   const pct = Math.round(completed.size/total*100);
   document.getElementById('progressPercent').textContent = pct+'%';
   document.getElementById('progressText').textContent = completed.size+' لە '+lessons.length+' وانە تەواو کراوە';
+  let cb = document.getElementById('certBtn');
+  if(!cb){
+    cb = document.createElement('a'); cb.id='certBtn'; cb.className='action-btn';
+    cb.style.cssText='display:none;margin-top:12px;font-size:12px;padding:8px 14px;text-decoration:none;text-align:center';
+    document.getElementById('progressText').after(cb);
+  }
+  cb.href = 'certificate.html?c='+courseId;
+  cb.textContent = '🎓 بڕوانامە وەربگرە';
+  cb.style.display = (lessons.length && completed.size>=lessons.length) ? 'block' : 'none';
   document.getElementById('progressCircle').style.background =
     'conic-gradient(var(--red) '+(pct*3.6)+'deg,#453920 '+(pct*3.6)+'deg)';
 }
@@ -210,6 +220,14 @@ function welcomeHTML(){
     + '<p>ئەگەر پێشتر هیچت نەزانیبێت، کێشە نییە. وانەکان بە ڕیزبەندی بخوێنە، کۆدەکان خۆت تاقی بکەرەوە، و لە کۆتایی هەر وانەیەک پرسیارە خێراکە وەڵام بدەوە.</p>'
     + '<div class="tip">💡 پێشکەوتنەکەت لەسەر ئەم ئامێرە پاشەکەوت دەکرێت.</div>'
     + '<button class="action-btn" id="startBtn">دەست پێکردن ←</button></div>';
+}
+
+function runCode(button){
+  const box = button.closest('.code-box');
+  const l = box.querySelector('.code-head span').textContent.toLowerCase();
+  const lang = l==='css' ? 'css' : (l==='html' ? 'html' : 'js');
+  try{ sessionStorage.setItem('zt-play-in', JSON.stringify({ lang:lang, code:box.querySelector('pre').textContent })); }catch(e){}
+  location.href = 'playground.html';
 }
 
 function copyCode(button){
@@ -281,5 +299,7 @@ function renderMore(){
     }
   };
   renderLessons();
-  if(saved.last>=0 && saved.last<lessons.length) openLesson(saved.last,false);
+  const wanted = parseInt(params.get('l'),10);
+  if(wanted>=1 && wanted<=lessons.length) openLesson(wanted-1);
+  else if(saved.last>=0 && saved.last<lessons.length) openLesson(saved.last,false);
 })();

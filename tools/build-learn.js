@@ -68,7 +68,8 @@ const NAV = `<a href="../index.html">ماڵەوە</a>
     <a href="../computer.html">کۆمپیوتەر</a>
     <a href="../learn/ai.html">زیرەکی دەستکرد</a>
     <a href="../learn/network.html">تۆڕ</a>
-    <a href="../quizzes.html">تاقیکردنەوەکان</a>`;
+    <a href="../quizzes.html">تاقیکردنەوەکان</a>
+    <a href="../search.html">🔍 گەڕان</a>`;
 
 function page(id, c, lessons){
   const url = `${SITE}/learn/${id}.html`;
@@ -151,7 +152,7 @@ for(const [id,c] of Object.entries(COURSES)){
   built.push(id); console.log('learn/'+id+'.html', lessons.length,'lessons');
 }
 
-const urls = ['/', '/programming.html', '/computer.html', '/quizzes.html', ...built.map(id=>`/learn/${id}.html`)];
+const urls = ['/', '/programming.html', '/computer.html', '/quizzes.html', '/playground.html', ...built.map(id=>`/learn/${id}.html`)];
 const sm = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u=>`  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${TODAY}</lastmod>\n  </url>`).join('\n')}
