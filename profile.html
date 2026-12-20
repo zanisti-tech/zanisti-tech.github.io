@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0804">
+<meta name="robots" content="noindex, follow">
+<title>پڕۆفایلی من | زانستی تەکنەلۆژیا</title>
+<link rel="canonical" href="https://zanisti-tech.github.io/profile.html">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="stylesheet" href="tabbar.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#0b0804;--card:#18130a;--line:rgba(255,255,255,.09);--text:#fffcf5;--muted:#c9c0ae;--accent:#ffbd2e;--grad:linear-gradient(135deg,#ffd45a,#f0a020);--on:#1b1304}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.85;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-15% -10% auto auto;width:540px;height:540px;background:radial-gradient(circle,rgba(255,189,46,.18),transparent 65%);pointer-events:none}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(11,8,4,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header h2{font-size:17px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header a{font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;border:1px solid rgba(255,189,46,.35);color:var(--accent)}
+.wrap{position:relative;max-width:820px;margin:0 auto;padding:22px 16px 30px}
+.me{position:relative;text-align:center;background:linear-gradient(160deg,rgba(255,189,46,.16),rgba(255,189,46,.03));border:1px solid rgba(255,189,46,.35);border-radius:28px;padding:26px 16px 20px;overflow:hidden}
+.av{position:relative;width:96px;height:96px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:#120d04;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.av:before{content:"";position:absolute;inset:-5px;border-radius:50%;padding:4px;background:conic-gradient(from var(--a,0deg),#fff1b0,#ffbd2e,#a9650d,#fff1b0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 6s linear infinite}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes rot{to{--a:360deg}}
+.av small{position:absolute;bottom:-2px;left:-2px;width:28px;height:28px;border-radius:50%;background:var(--grad);color:var(--on);display:grid;place-items:center;font-size:13px}
+.name{background:none;border:0;outline:0;color:var(--text);font:inherit;font-weight:900;font-size:24px;text-align:center;width:100%;max-width:340px;border-bottom:1.5px dashed rgba(255,189,46,.4);padding:2px 6px}
+.lvl{display:inline-block;margin-top:8px;font-size:13px;font-weight:800;color:var(--on);background:var(--grad);padding:1px 16px;border-radius:99px}
+.xp{margin:14px auto 0;max-width:360px}
+.xp .t{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700}
+.xp .b{height:10px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:4px}
+.xp .b i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width 1s cubic-bezier(.3,1,.4,1)}
+.picker{display:none;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.picker.on{display:flex}
+.picker button{all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#120d04;border:2px solid transparent;transition:.2s}
+.picker button.sel,.picker button:hover{border-color:var(--accent);transform:scale(1.12)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:26px;font-weight:900;line-height:1.3;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12px;color:var(--muted)}
+h3.st{font-size:18px;font-weight:800;margin:22px 0 10px}
+.tr{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:9px;transition:.2s}
+.tr:hover{border-color:rgba(255,189,46,.55)}
+.tr .ic{font-size:24px;width:40px;text-align:center}
+.tr .bd{flex:1;min-width:0}
+.tr .bd b{font-size:14.5px}
+.tr .bar{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:3px}
+.tr .bar i{display:block;height:100%;background:var(--grad)}
+.tr .n{font-size:12px;color:var(--muted);white-space:nowrap}
+.tr .cert{font-size:12px;font-weight:800;color:var(--on);background:var(--grad);padding:2px 10px;border-radius:99px;white-space:nowrap}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.bd2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center;opacity:.45;filter:grayscale(.8);transition:.3s}
+.bd2.on{opacity:1;filter:none;border-color:rgba(255,189,46,.5);box-shadow:0 8px 24px rgba(255,189,46,.12)}
+.bd2 i{font-style:normal;font-size:30px;display:block}
+.bd2 b{font-size:13px;display:block}
+.bd2 small{font-size:11px;color:var(--muted);line-height:1.5;display:block}
+.sync{background:var(--card);border:1px solid rgba(255,189,46,.3);border-radius:20px;padding:16px}
+.sync p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.sync textarea{width:100%;height:90px;background:#0f0a03;border:1.5px solid var(--line);border-radius:12px;color:#ffe9b0;font:12px/1.5 Consolas,monospace;padding:10px;direction:ltr;outline:0;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 18px;border-radius:14px;font-weight:800;font-size:14px;background:var(--grad);color:var(--on);-webkit-tap-highlight-color:transparent}
+.btn.o{background:transparent;color:var(--accent);border:1.5px solid rgba(255,189,46,.5)}
+.btn.d{background:transparent;color:#ff8a7a;border:1.5px solid rgba(255,107,94,.5)}
+.btn:active{transform:scale(.95)}
+.toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--grad);color:var(--on);font-weight:800;padding:10px 22px;border-radius:99px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<header><h2>⚡ زانستی تەکنەلۆژیا</h2><a href="index.html">← سەرەتا</a></header>
+<div class="wrap">
+  <section class="me">
+    <div class="av" id="av" title="گۆڕینی وێنە"><span id="avE">🧑‍💻</span><small>✎</small></div>
+    <input class="name" id="nm" maxlength="30" placeholder="ناوی خۆت بنووسە..." aria-label="ناو">
+    <div><span class="lvl" id="lvl">ئاست: دەستپێک</span></div>
+    <div class="xp"><div class="t"><span id="xpL">٠ خاڵ</span><span id="xpN"></span></div><div class="b"><i id="xpB"></i></div></div>
+    <div class="picker" id="pk"></div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b id="sD">0</b><span>وانەی تەواوکراو</span></div>
+    <div class="stat"><b id="sC">0</b><span>کۆرسی تەواو</span></div>
+    <div class="stat"><b id="sB">0</b><span>نیشان</span></div>
+  </div>
+
+  <h3 class="st">📚 کۆرسەکانم</h3>
+  <div id="tracks"></div>
+
+  <h3 class="st">🏅 نیشانەکان</h3>
+  <div class="badges" id="badges"></div>
+
+  <h3 class="st">☁️ بردنی پێشکەوتن بۆ ئامێرێکی تر</h3>
+  <div class="sync">
+    <p>پێشکەوتنەکەت لەسەر هەمان ئامێر پاشەکەوت دەکرێت. بۆ ئەوەی لە مۆبایل یان کۆمپیوتەرێکی تر بەردەوام بیت: <b>کۆدی پاشەکەوت</b> دروست بکە، کۆپی بکە، و لە ئامێرەکەی تر لێرە بیچەسپێنە.</p>
+    <textarea id="code" placeholder="کۆدی پاشەکەوت لێرە دەردەکەوێت یان بیچەسپێنە..." spellcheck="false"></textarea>
+    <div class="row">
+      <button class="btn" id="exp">📤 دروستکردنی کۆد</button>
+      <button class="btn o" id="cp">📋 کۆپی</button>
+      <button class="btn o" id="imp">📥 هێنان</button>
+      <button class="btn d" id="rst">🗑️ سفرکردنەوە</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  var T=[['html','🌐','HTML',30],['css','🎨','CSS',12],['javascript','⚡','JavaScript',13],['python','🐍','Python',13],['sql','🗄️','SQL',10],['php','🐘','PHP',10],['ai','🧠','زیرەکی دەستکرد',12],['network','📡','تۆڕ و ئینتەرنێت',12],['computer','🖥️','کۆمپیوتەر',100]];
+  var LV=[[0,'دەستپێک'],[10,'فێرخواز'],[30,'ناوەندی'],[60,'پێشکەوتوو'],[90,'شارەزا']];
+  var AV=['🧑‍💻','👩‍💻','🦁','🦅','🐯','🚀','🧠','⚡','🌟','🔥','🎯','👑'];
+  var $=function(i){return document.getElementById(i)};
+  var ar=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+  function arr(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function cdone(id){
+    if(id==='computer') return arr('ztComputerDone').length;
+    try{var d=JSON.parse(localStorage.getItem('course:'+id)||'{}').done||[];
+      if(id==='html'&&!d.length) d=arr('programmingHTMLCompleted'); return d.length}catch(e){return 0}
+  }
+  function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2000)}
+  function render(){
+    var tot=0,all=0,cc=0;
+    $('tracks').innerHTML=T.map(function(t){
+      var n=cdone(t[0]),total=t[3],p=Math.min(100,Math.round(n/total*100)); tot+=n;all+=total; var full=n>=total; if(full) cc++;
+      var tail=full&&t[0]!=='computer'?'<span class="cert" data-c="'+t[0]+'">🎓 بڕوانامە</span>':'<span class="n">'+ar(n)+' / '+ar(total)+'</span>';
+      var href=t[0]==='computer'?'computer.html':'course.html?c='+t[0];
+      return '<a class="tr" href="'+href+'"><span class="ic">'+t[1]+'</span><span class="bd"><b>'+t[2]+'</b><span class="bar" style="display:block"><i style="width:'+p+'%;display:block"></i></span></span>'+tail+'</a>';
+    }).join('');
+    var pct=Math.round(tot/all*100), lv=LV.filter(function(l){return pct>=l[0]}).pop();
+    var next=LV.filter(function(l){return l[0]>pct})[0];
+    $('lvl').textContent='ئاست: '+lv[1];
+    $('xpL').textContent=ar(tot*10)+' خاڵ';
+    $('xpN').textContent=next?('بۆ «'+next[1]+'»: '+ar(next[0]-pct)+'٪ ماوە'):'بەرزترین ئاست 🎉';
+    var from=lv[0],to=next?next[0]:100; $('xpB').style.width=Math.min(100,Math.round((pct-from)/(to-from)*100))+'%';
+    var tn={}; T.forEach(function(t){tn[t[0]]=cdone(t[0])>=t[3]});
+    var B=[['🌱','یەکەم هەنگاو','١ وانە',tot>=1],['🔥','گەرم بوویت','١٠ وانە',tot>=10],['🚀','بەردەوام','٣٠ وانە',tot>=30],['👑','شارەزا','٧٠ وانە',tot>=70],['🌐','HTML','تەواوکردنی HTML',tn.html],['🎨','دیزاینەر','تەواوکردنی CSS',tn.css],['⚡','کۆدنووس','تەواوکردنی JS',tn.javascript],['🧠','AI','تەواوکردنی AI',tn.ai],['📡','تۆڕناس','تەواوکردنی تۆڕ',tn.network],['🏆','کۆرسی تەواو','هەر کۆرسێک',cc>0]];
+    var bn=B.filter(function(b){return b[3]}).length;
+    $('badges').innerHTML=B.map(function(b){return '<div class="bd2'+(b[3]?' on':'')+'"><i>'+b[0]+'</i><b>'+b[1]+'</b><small>'+b[2]+'</small></div>'}).join('');
+    [].forEach.call(document.querySelectorAll('.cert'),function(c){c.onclick=function(e){e.preventDefault();e.stopPropagation();location.href='certificate.html?c='+c.dataset.c}});
+    $('sD').textContent=ar(tot);$('sC').textContent=ar(cc);$('sB').textContent=ar(bn);
+  }
+  // identity
+  function get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  $('nm').value=get('zt-cert-name',''); $('avE').textContent=get('zt-avatar',AV[0]);
+  $('nm').addEventListener('input',function(){set('zt-cert-name',this.value)});
+  $('pk').innerHTML=AV.map(function(a){return '<button type="button">'+a+'</button>'}).join('');
+  $('av').onclick=function(){$('pk').classList.toggle('on')};
+  [].forEach.call($('pk').children,function(b){ if(b.textContent===$('avE').textContent) b.classList.add('sel'); b.onclick=function(){$('avE').textContent=b.textContent;set('zt-avatar',b.textContent);[].forEach.call($('pk').children,function(x){x.classList.toggle('sel',x===b)});$('pk').classList.remove('on')}});
+  // sync code
+  function keys(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(course:|ztComputer|programmingHTML|zt-cert-name|zt-avatar)/.test(k)) o[k]=localStorage.getItem(k)}return o}
+  function enc(o){return 'ZT1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+  function dec(s){s=s.trim(); if(s.indexOf('ZT1.')!==0) throw 0; return JSON.parse(decodeURIComponent(escape(atob(s.slice(4)))))}
+  $('exp').onclick=function(){$('code').value=enc(keys());toast('کۆدەکە دروست کرا ✓')};
+  $('cp').onclick=function(){var v=$('code').value||enc(keys());$('code').value=v;
+    if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(v).then(function(){toast('کۆپی کرا ✓')},function(){$('code').select();document.execCommand('copy');toast('کۆپی کرا ✓')});
+    else{$('code').select();try{document.execCommand('copy')}catch(e){}toast('کۆپی کرا ✓')}};
+  $('imp').onclick=function(){
+    try{var o=dec($('code').value); var n=0;
+      for(var k in o){ if(!/^(course:|ztComputer|programmingHTML|zt-cert-name|zt-avatar)/.test(k)) continue;
+        if(/^(course:|ztComputer|programmingHTML)/.test(k)){ // merge: keep the larger set of completed lessons
+          try{var a=JSON.parse(o[k]),b=JSON.parse(localStorage.getItem(k)||'null');
+            if(a&&a.done&&b&&b.done){a.done=Array.from(new Set(a.done.concat(b.done)));o[k]=JSON.stringify(a)}
+            else if(Array.isArray(a)&&Array.isArray(b)){o[k]=JSON.stringify(Array.from(new Set(a.concat(b))))}}catch(e){} }
+        localStorage.setItem(k,o[k]); n++; }
+      $('nm').value=get('zt-cert-name','');$('avE').textContent=get('zt-avatar',AV[0]);render();toast('هێنرا ✓ ('+ar(n)+' شت)');
+    }catch(e){toast('⚠️ کۆدەکە دروست نییە')}
+  };
+  $('rst').onclick=function(){ if(confirm('هەموو پێشکەوتنەکانت لەسەر ئەم ئامێرە دەسڕدرێنەوە. دڵنیایت؟')){ var o=keys(); for(var k in o) localStorage.removeItem(k); $('nm').value='';render();toast('سفر کرایەوە')} };
+  render();
+})();
+</script>
+<script src="tabbar.js"></script>
+</body>
+</html>
