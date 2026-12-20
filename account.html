@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0804">
+<title>هەژماری من | زانستی تەکنەلۆژیا</title>
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="stylesheet" href="tabbar.css">
+<link rel="stylesheet" href="header.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:#0b0804;color:#fffcf5;line-height:1.85;min-height:100vh;overflow-x:hidden;padding-bottom:90px}
+.wrap{max-width:900px;margin:0 auto;padding:22px 14px 30px}
+h1{font-size:clamp(25px,6vw,36px);font-weight:900;text-align:center}
+h1 span{background:linear-gradient(135deg,#ffd45a,#f0a020);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:#c9c0ae;margin:4px 0 18px;font-size:14.5px}
+.box{background:#120d04;border:1px solid rgba(255,189,46,.3);border-radius:20px;padding:18px;max-width:440px;margin:0 auto}
+label{display:block;font-weight:800;font-size:13.5px;margin:10px 0 4px;color:#ffd45a}
+input{width:100%;background:#0b0804;border:1.5px solid rgba(255,189,46,.35);border-radius:12px;color:#fffcf5;font:inherit;font-size:15px;padding:10px 12px;outline:0;direction:ltr;text-align:left}
+input.k{direction:rtl;text-align:right}
+.btn{all:unset;cursor:pointer;display:block;text-align:center;margin-top:14px;padding:10px;border-radius:14px;font-weight:900;background:linear-gradient(135deg,#ffd45a,#f0a020);color:#1b1304}.btn.alt{background:none;border:1px solid #ffbd2e;color:#ffbd2e}
+.tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{all:unset;flex:1;text-align:center;cursor:pointer;padding:7px;border-radius:12px;border:1px solid rgba(255,189,46,.4);font-weight:800;color:#ffbd2e}.tabs button.on{background:#ffbd2e;color:#1b1304}
+.msg{margin-top:12px;font-weight:800;font-size:14px;text-align:center}.hint{color:#8d8472;font-size:12.5px;margin-top:10px;text-align:center}
+</style>
+</head>
+<body>
+<script src="header.js"></script>
+<div class="wrap">
+<h1>👤 <span>هەژماری من</span></h1>
+<p class="sub">پێشکەوتنەکانت لە هەموو ئامێرێکدا هاوکات بکە.</p>
+<div class="box" id="out">
+  <div class="tabs"><button id="tl" class="on">چوونەژوورەوە</button><button id="ts">هەژماری نوێ</button></div>
+  <div id="nmw" style="display:none"><label>ناو</label><input id="nm" class="k" maxlength="40"></div>
+  <label>ئیمەیڵ</label><input id="em" type="email" autocomplete="email">
+  <label>پاسۆرد (لانیکەم ٨ پیت)</label><input id="pw" type="password" autocomplete="current-password">
+  <button class="btn" id="go">چوونەژوورەوە</button>
+  <div class="hint">پاسۆردەکەت لە داتابەیس بە شێوەی کۆدکراو هەڵدەگیرێت و من هەرگیز نایبینم.</div>
+</div>
+<div class="box" id="in" style="display:none">
+  <p id="who" style="font-weight:900;text-align:center"></p>
+  <button class="btn" id="sy">🔄 هاوکاتکردنی پێشکەوتن</button>
+  <button class="btn alt" id="lo">دەرچوون</button>
+</div>
+<div class="msg" id="msg"></div>
+</div>
+<script src="cloud.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)},mode='l';
+function say(t,ok){$('msg').textContent=t;$('msg').style.color=ok?'#4be28a':'#ff8a7e'}
+function view(u){$('out').style.display=u?'none':'block';$('in').style.display=u?'block':'none';if(u)$('who').textContent='👋 '+(u.user_metadata&&u.user_metadata.name||u.email)}
+function setMode(m){mode=m;$('tl').classList.toggle('on',m=='l');$('ts').classList.toggle('on',m=='s');$('nmw').style.display=m=='s'?'block':'none';$('go').textContent=m=='s'?'دروستکردنی هەژمار':'چوونەژوورەوە'}
+$('tl').onclick=function(){setMode('l')};$('ts').onclick=function(){setMode('s')};
+$('go').onclick=function(){
+  var e=$('em').value.trim(),p=$('pw').value; if(!e||p.length<8)return say('ئیمەیڵ و پاسۆردی ٨ پیت بنووسە');
+  say('...',1);
+  ZCloud.ready.then(function(sb){
+    return mode=='s'?sb.auth.signUp({email:e,password:p,options:{data:{name:$('nm').value.trim()||'فێرخواز'}}}):sb.auth.signInWithPassword({email:e,password:p});
+  }).then(function(r){
+    if(r.error)return say(r.error.message);
+    if(mode=='s'&&!r.data.session)return say('ئیمەیڵێکت بۆ نێردرا. دووپاتی بکەرەوە و پاشان بچۆ ژوورەوە.',1);
+    view(r.data.user);say('بەخێربێیت ✅',1);
+  }).catch(function(x){say(x.message)});
+};
+$('sy').onclick=function(){say('...',1);ZCloud.sync().then(function(n){say('هاوکات کرا ✅ ('+n+' تۆمار)',1)}).catch(function(x){say(x.message||'هەڵە')})};
+$('lo').onclick=function(){ZCloud.ready.then(function(sb){return sb.auth.signOut()}).then(function(){view(null);say('')})};
+ZCloud.user().then(view).catch(function(x){say(x.message)});
+</script>
+<script src="tabbar.js"></script>
+</body>
+</html>
