@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1d07"/><stop offset=".55" stop-color="#150f05"/><stop offset="1" stop-color="#0b0804"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd45a" stop-opacity="0"/><stop offset=".5" stop-color="#ffbd2e"/><stop offset="1" stop-color="#ffd45a" stop-opacity="0"/></linearGradient>
+<radialGradient id="g1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffbd2e" stop-opacity=".5"/><stop offset="1" stop-color="#ffbd2e" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffbd2e" stroke-opacity=".07"/></pattern>
+</defs>
+<style>
+.w1{animation:sl 14s linear infinite}.w2{animation:sl 22s linear infinite reverse}.w3{animation:sl 18s linear infinite}
+@keyframes sl{to{transform:translateX(-400px)}}
+.orb{animation:br 6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.o2{animation-delay:-3s}
+@keyframes br{50%{transform:scale(1.25);opacity:.6}}
+.gl{font:700 17px Consolas,Menlo,monospace;fill:#ffbd2e;opacity:0;animation:up 9s linear infinite}
+@keyframes up{0%{opacity:0;transform:translateY(40px)}15%{opacity:.55}80%{opacity:.35}100%{opacity:0;transform:translateY(-60px)}}
+.dt{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.gl{opacity:.3}}
+</style>
+<rect width="800" height="220" fill="url(#bg)"/>
+<rect width="800" height="220" fill="url(#grid)"/>
+<circle class="orb" cx="130" cy="60" r="120" fill="url(#g1)"/>
+<circle class="orb o2" cx="690" cy="170" r="130" fill="url(#g1)"/>
+<g fill="none" stroke="url(#w)" stroke-linecap="round" opacity=".5">
+<path class="w1" stroke-width="2.4" d="M-400 130c100-50 100 50 200 0s100-50 200 0 100 50 200 0 100-50 200 0 100 50 200 0 100-50 200 0 100 50 200 0 100-50 200 0"/>
+<path class="w2" stroke-width="1.6" opacity=".6" d="M-400 150c100 40 100-40 200 0s100 40 200 0 100-40 200 0 100 40 200 0 100-40 200 0 100 40 200 0 100-40 200 0 100 40 200 0"/>
+<path class="w3" stroke-width="1.1" opacity=".4" d="M-400 105c100-30 100 30 200 0s100-30 200 0 100 30 200 0 100-30 200 0 100 30 200 0 100-30 200 0 100 30 200 0 100-30 200 0"/>
+</g>
+<text class="gl" x="70" y="170" style="animation-delay:0s">&lt;/&gt;</text>
+<text class="gl" x="210" y="190" style="animation-delay:-2.2s">{ }</text>
+<text class="gl" x="360" y="175" style="animation-delay:-4.5s">01</text>
+<text class="gl" x="500" y="195" style="animation-delay:-6.5s">AI</text>
+<text class="gl" x="640" y="180" style="animation-delay:-1.2s">#</text>
+<text class="gl" x="745" y="190" style="animation-delay:-5.4s">&lt;/&gt;</text>
+<g fill="#ffe38a"><circle class="dt" cx="90" cy="40" r="2.2"/><circle class="dt" style="animation-delay:-1s" cx="280" cy="28" r="1.8"/><circle class="dt" style="animation-delay:-2s" cx="420" cy="52" r="2.4"/><circle class="dt" style="animation-delay:-.5s" cx="590" cy="30" r="1.8"/><circle class="dt" style="animation-delay:-1.6s" cx="740" cy="60" r="2.2"/></g>
+</svg>
