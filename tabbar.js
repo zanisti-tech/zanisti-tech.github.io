@@ -18,6 +18,7 @@
   ];
   var cur = 0;
   if(/quizzes\.html$/.test(page)) cur = 3;
+  else if(/profile\.html$|certificate\.html$/.test(page)) cur = 2;
   else if(!onIndex) cur = 1;
   var prev = cur;
   try{ var p = sessionStorage.getItem('ztTab'); if(p !== null) prev = +p; }catch(e){}
