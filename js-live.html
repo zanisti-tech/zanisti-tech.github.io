@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0804">
+<title>JavaScript ڕاستەوخۆ | کۆد بنووسە و ئەنجامەکەی ببینە - زانستی تەکنەلۆژیا</title>
+<meta name="description" content="کۆدی JavaScript بنووسە و ئەنجامەکەی ڕاستەوخۆ لە کۆنسۆڵدا ببینە، بە کوردی لە زانستی تەکنەلۆژیا.">
+<link rel="canonical" href="https://zanisti-tech.github.io/js-live.html">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="stylesheet" href="tabbar.css">
+<link rel="stylesheet" href="header.css">
+<style>
+:root{--bg:#0b0804;--card:#18130a;--line:rgba(255,255,255,.09);--text:#fffcf5;--muted:#c9c0ae;--accent:#ffbd2e;--grad:linear-gradient(135deg,#ffd45a,#f0a020);--on:#1b1304}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;min-height:100vh;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 14px 30px}
+h1{font-size:clamp(24px,5.5vw,34px);font-weight:900;line-height:1.5}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:14.5px;margin-bottom:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 18px;border-radius:14px;font-weight:800;font-size:14px;border:1.5px solid rgba(255,189,46,.45);color:var(--accent);-webkit-tap-highlight-color:transparent;transition:.2s}
+.btn.run{background:var(--grad);color:var(--on);border-color:transparent;box-shadow:0 8px 22px rgba(255,189,46,.3)}
+.btn:active{transform:scale(.95)}
+select.btn{padding-inline:12px;background:var(--card)}
+.live{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;user-select:none}
+.live input{accent-color:#ffbd2e;width:18px;height:18px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.lab{background:#120d04;color:var(--muted);font-size:12.5px;font-weight:800;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;direction:ltr}
+.lab em{font-style:normal;color:var(--accent)}
+.lab button{all:unset;cursor:pointer;color:var(--accent);font-size:12px;padding:0 6px}
+textarea{width:100%;height:320px;resize:vertical;background:transparent;color:#ffe9b0;border:0;outline:0;padding:14px;font:14px/1.7 Consolas,Menlo,'DejaVu Sans Mono',monospace;direction:ltr;text-align:left;tab-size:2;white-space:pre}
+#con{height:320px;overflow:auto;padding:10px 12px;font:13.5px/1.7 Consolas,Menlo,'DejaVu Sans Mono',monospace;direction:ltr;text-align:left;background:#0a0703}
+.ln{padding:3px 8px;border-bottom:1px solid rgba(255,255,255,.05);white-space:pre-wrap;word-break:break-word;color:#f4ecd8}
+.ln.warn{color:#ffd45a;background:rgba(255,189,46,.08)}
+.ln.err{color:#ff8a7a;background:rgba(255,107,94,.1)}
+.ln.info{color:#8fd0ff}
+.ln.num{color:#8be2a8}
+.empty{color:#7d7566;padding:20px 6px;text-align:center;font-family:inherit;direction:rtl}
+.app{padding:12px;min-height:70px;background:#fff;color:#111;direction:rtl;font-family:sans-serif}
+details{margin-top:12px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+summary{cursor:pointer;padding:10px 14px;font-weight:800;font-size:14px;color:var(--accent);background:#120d04}
+iframe{width:100%;height:160px;border:0;background:#fff;display:block}
+.hint{margin-top:14px;font-size:13px;color:var(--muted)}
+.hint a{color:var(--accent);font-weight:800}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}textarea,#con{height:430px}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap"></noscript>
+</head>
+<body>
+<script src="header.js"></script>
+<div class="wrap">
+  <h1>⚡ <span>JavaScript ڕاستەوخۆ</span></h1>
+  <p class="sub">کۆدەکەت بنووسە، ئەنجامەکە ڕاستەوخۆ لە کۆنسۆڵ دەردەکەوێت. <code dir="ltr">console.log()</code> بەکاربهێنە بۆ نیشاندانی ئەنجام.</p>
+  <div class="bar">
+    <button class="btn run" id="run">▶ جێبەجێکردن</button>
+    <label class="live"><input type="checkbox" id="auto" checked> ڕاستەوخۆ (کاتێک دەنووسیت)</label>
+    <select class="btn" id="tpl" aria-label="نموونە"></select>
+    <button class="btn" id="reset">🗑️ سڕینەوە</button>
+  </div>
+  <div class="grid">
+    <div class="pane"><div class="lab"><span>JavaScript</span><em>script.js</em></div>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div>
+    <div class="pane"><div class="lab"><span>Console</span><button id="clr">پاککردنەوە ✕</button></div>
+      <div id="con"></div></div>
+  </div>
+  <details id="appBox"><summary>🖼️ ئەنجامی لاپەڕە (بۆ DOM)</summary>
+    <iframe id="out" sandbox="allow-scripts allow-modals" title="ئەنجام"></iframe></details>
+  <p class="hint">بۆ نووسینی HTML و CSS: <a href="playground.html">شوێنی تاقیکردنەوەی HTML و CSS ←</a><br>لە ناو کۆدەکەت دەتوانیت <code dir="ltr">document.getElementById("app")</code> بەکاربهێنیت بۆ گۆڕینی لاپەڕە.</p>
+</div>
+<script>
+(function(){
+  var T={
+   'سڵاو دونیا':'console.log("سڵاو دونیا! 👋");\nconsole.log("ئەمە یەکەم کۆدی JavaScript ـمە");',
+   'گۆڕاو و ژمارە':'let name = "ڕێبین";\nconst age = 20;\nconsole.log("ناو:", name);\nconsole.log("تەمەن:", age);\nconsole.log("دوای ٥ ساڵ:", age + 5);',
+   'لووپ (for)':'for (let i = 1; i <= 5; i++) {\n  console.log("ژمارە", i, "→", i * i);\n}',
+   'فەنکشن':'function silaw(name) {\n  return "سڵاو " + name + "!";\n}\nconsole.log(silaw("کوردستان"));\nconsole.log(silaw("هەولێر"));',
+   'ئەرەی (Array)':'const fruits = ["سێو", "پرتەقاڵ", "مۆز"];\nfruits.push("هەنار");\nconsole.log(fruits);\nconsole.log("درێژی:", fruits.length);\nconsole.log(fruits.map(f => f + " 🍎"));',
+   'ئۆبجێکت':'const student = { name: "ئاسۆ", age: 19, skills: ["HTML", "CSS", "JS"] };\nconsole.log(student);\nconsole.log(student.skills.join(" + "));',
+   'گۆڕینی لاپەڕە (DOM)':'const app = document.getElementById("app");\napp.innerHTML = "<h2 style=\'color:#d98a00\'>سڵاو لە JavaScript!</h2>";\nlet n = 0;\nconst btn = document.createElement("button");\nbtn.textContent = "کلیک بکە";\nbtn.onclick = () => { n++; btn.textContent = "کلیک: " + n; console.log("کلیک", n); };\napp.appendChild(btn);',
+   'کات (setTimeout)':'console.log("دەستپێک");\nsetTimeout(() => console.log("دوای ١ چرکە ✓"), 1000);\nsetTimeout(() => console.log("دوای ٢ چرکە ✓✓"), 2000);',
+   'هەڵە':'console.log("پێش هەڵە");\nlet x = 5;\nconsole.log(y); // y پێناسە نەکراوە'
+  };
+  var $=function(i){return document.getElementById(i)};
+  var code=$('code'),con=$('con'),out=$('out'),sel=$('tpl');
+  sel.innerHTML='<option value="">📂 نموونە...</option>'+Object.keys(T).map(function(k){return '<option>'+k+'</option>'}).join('');
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function add(type,text){
+    var d=document.createElement('div'); d.className='ln '+type; d.innerHTML=esc(text);
+    var e=con.querySelector('.empty'); if(e) e.remove();
+    con.appendChild(d); con.scrollTop=con.scrollHeight;
+  }
+  function clearCon(){con.innerHTML='<div class="empty">کۆنسۆڵ بەتاڵە. «جێبەجێکردن» دابگرە.</div>'}
+  function run(){
+    clearCon();
+    var src=code.value.replace(/<\/script/gi,'<\\/script');
+    var boot='(function(){function f(a){return Array.prototype.map.call(a,function(v){if(typeof v==="string")return v;if(typeof v==="function")return "ƒ "+(v.name||"");if(v instanceof Error)return v.name+": "+v.message;try{return JSON.stringify(v,function(k,x){return x===undefined?"undefined":(typeof x==="function"?"ƒ":x)},2)}catch(e){return String(v)}}).join(" ")}'
+     +'function s(t,a){parent.postMessage({zt:1,t:t,m:f(a)},"*")}'
+     +'["log","info","warn","error"].forEach(function(k){var o=console[k];console[k]=function(){s(k,arguments);try{o.apply(console,arguments)}catch(e){}}});'
+     +'window.addEventListener("error",function(e){s("error",[e.message+(e.lineno?"  (دێڕی "+(e.lineno-1)+")":"")]);e.preventDefault()});'
+     +'window.addEventListener("unhandledrejection",function(e){s("error",["Promise: "+(e.reason&&e.reason.message||e.reason)])})})();';
+    out.srcdoc='<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font-family:sans-serif;margin:0"><div id="app" class="app" style="padding:12px"></div><scr'+'ipt>'+boot+'</scr'+'ipt><scr'+'ipt>\n'+src+'\n</scr'+'ipt></body></html>';
+    try{localStorage.setItem('zt-js',code.value)}catch(e){}
+  }
+  window.addEventListener('message',function(e){
+    var d=e.data; if(!d||!d.zt||e.source!==out.contentWindow) return;
+    add({log:'',info:'info',warn:'warn',error:'err'}[d.t]||'',(d.t==='error'?'✖ ':d.t==='warn'?'⚠ ':'')+d.m);
+  });
+  var tm; code.addEventListener('input',function(){ try{localStorage.setItem('zt-js',code.value)}catch(e){} if($('auto').checked){clearTimeout(tm);tm=setTimeout(run,700)} });
+  code.addEventListener('keydown',function(e){
+    if(e.key==='Tab'){e.preventDefault();var s=code.selectionStart;code.value=code.value.slice(0,s)+'  '+code.value.slice(code.selectionEnd);code.selectionStart=code.selectionEnd=s+2}
+    if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run()}
+  });
+  $('run').onclick=run; $('clr').onclick=clearCon;
+  sel.onchange=function(){ if(T[sel.value]){code.value=T[sel.value];run()} sel.value=''; };
+  $('reset').onclick=function(){ if(confirm('کۆدەکە بسڕدرێتەوە؟')){code.value='';clearCon();out.srcdoc='';try{localStorage.removeItem('zt-js')}catch(e){}} };
+  var inc=null; try{inc=sessionStorage.getItem('zt-js-in'); sessionStorage.removeItem('zt-js-in')}catch(e){}
+  var last=''; try{last=localStorage.getItem('zt-js')||''}catch(e){}
+  code.value=inc||last||T['سڵاو دونیا']; clearCon(); run();
+})();
+</script>
+<script src="tabbar.js"></script>
+</body>
+</html>
