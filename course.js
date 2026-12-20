@@ -263,7 +263,7 @@ function renderMore(){
   renderMore();
 
   try{
-    const res = await fetch(course.file, { cache:'no-cache' });
+    const res = await fetch(course.file, { cache:'default' });
     if(!res.ok) throw new Error(res.status);
     lessons = parseCourse(await res.text());
     if(!lessons.length) throw new Error('empty');

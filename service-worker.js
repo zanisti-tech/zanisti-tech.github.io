@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "technology-knowledge-v10";
+const CACHE_NAME = "technology-knowledge-v11";
 
 const FILES_TO_CACHE = [
   "./",
@@ -58,27 +58,32 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
-
-  const url = new URL(event.request.url);
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  const updateCache = fetch(event.request).then((response) => {
+  const save = (response) => {
     if (response && response.ok) {
       const copy = response.clone();
-      return caches.open(CACHE_NAME).then((cache) => {
-        cache.put(event.request, copy);
-        return response;
-      });
+      caches.open(CACHE_NAME).then((c) => c.put(req, copy));
     }
     return response;
-  });
+  };
 
-  event.waitUntil(updateCache.catch(() => {}));
+  // لاپەڕەکان: سەرەتا ئینتەرنێت (هەمیشە نوێ)، ئەگەر نەبوو کاش
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req).then(save).catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
+    );
+    return;
+  }
 
+  // وێنە و CSS و JS و وانەکان: لە کاشەوە زوو، و لە پشتەوە نوێ دەکرێتەوە
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return cached || updateCache;
+    caches.match(req).then((cached) => {
+      const fresh = fetch(req).then(save).catch(() => cached);
+      return cached || fresh;
     })
   );
 });
