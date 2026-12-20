@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0804">
+<title>بەڕێوەبردنی ناوەڕۆک | زانستی تەکنەلۆژیا</title>
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="stylesheet" href="tabbar.css">
+<link rel="stylesheet" href="header.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:#0b0804;color:#fffcf5;line-height:1.85;min-height:100vh;overflow-x:hidden;padding-bottom:90px}
+.wrap{max-width:900px;margin:0 auto;padding:22px 14px 30px}
+h1{font-size:clamp(25px,6vw,36px);font-weight:900;text-align:center}
+h1 span{background:linear-gradient(135deg,#ffd45a,#f0a020);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:#c9c0ae;margin:4px 0 18px;font-size:14.5px}
+
+.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}.tabs button{all:unset;cursor:pointer;padding:7px 16px;border-radius:99px;border:1px solid rgba(255,189,46,.4);font-weight:800;font-size:14px;white-space:nowrap;color:#ffbd2e}.tabs button.on{background:linear-gradient(135deg,#ffd45a,#f0a020);color:#1b1304}
+.pane{display:none}.pane.on{display:block}
+label{display:block;font-weight:800;font-size:13.5px;margin:10px 0 4px;color:#ffd45a}
+input,select,textarea{width:100%;background:#120d04;border:1.5px solid rgba(255,189,46,.35);border-radius:12px;color:#fffcf5;font:inherit;font-size:15px;padding:9px 12px;outline:0}
+textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;direction:rtl}input:focus,select:focus,textarea:focus{border-color:#ffbd2e}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{all:unset;cursor:pointer;display:inline-block;margin:12px 6px 0 0;padding:9px 20px;border-radius:14px;font-weight:900;background:linear-gradient(135deg,#ffd45a,#f0a020);color:#1b1304}.btn.alt{background:none;border:1px solid #ffbd2e;color:#ffbd2e}
+pre{background:#050302;border:1px dashed rgba(255,189,46,.4);border-radius:12px;padding:10px;margin-top:10px;white-space:pre-wrap;direction:rtl;font-size:13px;max-height:260px;overflow:auto;display:none}
+.msg{margin-top:10px;font-weight:800;font-size:14px}.hint{color:#8d8472;font-size:12.5px;margin-top:4px}
+details{margin-top:18px;background:#120d04;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 14px}summary{cursor:pointer;font-weight:900;color:#ffd45a}
+</style>
+</head>
+<body>
+<script src="header.js"></script>
+<div class="wrap">
+<h1>⚙️ <span>بەڕێوەبردنی ناوەڕۆک</span></h1>
+<p class="sub">وانە، ڤیدیۆ و سەرچاوە زیاد بکە بەبێ نووسینی کۆد.</p>
+<div class="tabs"><button class="on" data-t="l">📚 وانە</button><button data-t="v">🎬 ڤیدیۆ</button><button data-t="r">📖 سەرچاوە</button></div>
+
+<div class="pane on" id="l">
+<label>کۆرس</label><select id="lc"></select>
+<label>ناونیشانی وانە</label><input id="lt" placeholder="بۆ نموونە: فەنکشنی Arrow">
+<div class="row"><div><label>ئاست</label><select id="ll"><option>سەرەتایی</option><option>ناوەندی</option><option>پێشکەوتوو</option></select></div><div><label>کات</label><input id="lm" placeholder="١٠ خولەک"></div></div>
+<label>ناوەڕۆک (### بۆ ناونیشانی بچووک، ``` بۆ کۆد)</label><textarea id="lb"></textarea>
+<label>ڕاهێنان (دڵخواز)</label><input id="lp">
+<label>پرسیاری تاقیکردنەوە (دڵخواز)</label><input id="lq" placeholder="پرسیار">
+<div class="row"><input id="lr" placeholder="وەڵامی ڕاست"><input id="lw1" placeholder="وەڵامی هەڵە ١"></div>
+<div class="row" style="margin-top:8px"><input id="lw2" placeholder="وەڵامی هەڵە ٢"><input id="lw3" placeholder="وەڵامی هەڵە ٣"></div>
+<button class="btn" id="lgen">دروستکردن</button><button class="btn alt" id="lcopy">کۆپی</button><button class="btn alt" id="lpub">بڵاوکردنەوە لە GitHub</button>
+<pre id="lo"></pre><div class="hint">کۆپی بکە و لە کۆتایی فایلی courses/&lt;کۆرس&gt;.md دایبنێ.</div>
+</div>
+
+<div class="pane" id="v">
+<label>ناونیشان</label><input id="vt"><label>لینکی YouTube</label><input id="vy" placeholder="https://youtu.be/..." dir="ltr">
+<label>کۆرس</label><select id="vc"></select>
+<button class="btn" id="vgen">دروستکردن</button><button class="btn alt" id="vcopy">کۆپی</button><button class="btn alt" id="vpub">بڵاوکردنەوە لە GitHub</button>
+<pre id="vo"></pre><div class="hint">دەچێتە ناو videos.json.</div>
+</div>
+
+<div class="pane" id="r">
+<label>ناونیشان</label><input id="rt"><label>لینک</label><input id="ru" dir="ltr" placeholder="https://"><label>پێناسە</label><input id="rd">
+<div class="row"><div><label>بەش</label><select id="rc"><option value="programming">پرۆگرامسازی</option><option value="computer">کۆمپیوتەر</option><option value="ai">AI</option><option value="network">تۆڕ</option></select></div><div><label>جۆر</label><select id="rk"><option value="docs">بەڵگەنامە</option><option value="book">کتێب</option><option value="course">کۆرس</option><option value="tool">ئامراز</option></select></div></div>
+<button class="btn" id="rgen">دروستکردن</button><button class="btn alt" id="rcopy">کۆپی</button><button class="btn alt" id="rpub">بڵاوکردنەوە لە GitHub</button>
+<pre id="ro"></pre><div class="hint">دەچێتە ناو library.json.</div>
+</div>
+
+<details><summary>🔐 بڵاوکردنەوەی ڕاستەوخۆ (GitHub)</summary>
+<label>Repo</label><input id="gr" dir="ltr" value="ra9436090-dotcom/technology-knowledge">
+<label>Branch</label><input id="gb" dir="ltr" value="main">
+<label>Fine-grained Token (تەنها Contents: Read and write)</label><input id="gt" type="password" dir="ltr" placeholder="github_pat_...">
+<div class="hint">تۆکن تەنها لە مەتبوعەی ئەم تابە دەمێنێتەوە و هیچ کاتێک ناناردرێت جگە بۆ GitHub. دوای ئەوەی فایل گۆڕدرا، پێویستە search-index و learn/ نوێ بکرێنەوە (npm scripts)، بۆیە بۆ وانە باشترە کۆپی بکەیت.</div>
+</details>
+<div class="msg" id="msg"></div>
+</div>
+<script>
+var CS=[["html", "HTML"], ["css", "CSS"], ["javascript", "JavaScript"], ["python", "Python"], ["sql", "SQL"], ["php", "PHP"], ["ai", "زیرەکی دەستکرد"], ["network", "تۆڕ و ئینتەرنێت"]], $=function(i){return document.getElementById(i)};
+['lc','vc'].forEach(function(id){CS.forEach(function(c){var o=document.createElement('option');o.value=c[0];o.textContent=c[1];$(id).appendChild(o)})});
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button,.pane').forEach(function(x){x.classList.remove('on')});b.classList.add('on');$(b.dataset.t).classList.add('on')}});
+function say(t,ok){var m=$('msg');m.textContent=t;m.style.color=ok?'#4be28a':'#ff8a7e'}
+function show(id,t){var p=$(id);p.style.display='block';p.textContent=t}
+function copy(id){var t=$(id).textContent;if(!t)return say('سەرەتا دروستی بکە');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){say('کۆپی کرا ✅',1)},function(){say('کۆپی نەکرا، دەستی دیاری بکە')})}
+function ytid(u){var m=String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:null)}
+var cur={l:'',v:null,r:null};
+$('lgen').onclick=function(){
+  var t=$('lt').value.trim(),b=$('lb').value.trim(); if(!t||!b) return say('ناونیشان و ناوەڕۆک پێویستن');
+  var s='# '+t+'\n\n@time: '+($('lm').value||'١٠ خولەک')+'\n@level: '+$('ll').value+'\n';
+  if($('lp').value.trim()) s+='@practice: '+$('lp').value.trim()+'\n';
+  var q=$('lq').value.trim(),r=$('lr').value.trim(),w=[$('lw1').value,$('lw2').value,$('lw3').value].filter(function(x){return x.trim()});
+  if(q&&r&&w.length) s+='@quiz: '+q+' | *'+r+' | '+w.join(' | ')+'\n';
+  b=b.split('\n').map(function(x){return /^# /.test(x)?'#'+x:x}).join('\n');
+  s+='\n'+b+'\n'; cur.l=s; show('lo',s); say('ئامادەیە ✅',1)};
+$('lcopy').onclick=function(){copy('lo')};
+$('vgen').onclick=function(){var id=ytid($('vy').value.trim()),t=$('vt').value.trim(); if(!id||!t) return say('ناونیشان و لینکی دروستی YouTube پێویستن');
+  cur.v={title:t,yt:id,course:$('vc').value}; show('vo',JSON.stringify(cur.v,null,2)); say('ئامادەیە ✅',1)};
+$('vcopy').onclick=function(){copy('vo')};
+$('rgen').onclick=function(){var t=$('rt').value.trim(),u=$('ru').value.trim(); if(!t||!/^https?:\/\//.test(u)) return say('ناونیشان و لینکی دروست پێویستن');
+  cur.r={id:'u'+Date.now().toString(36),title:t,desc:$('rd').value.trim(),cat:$('rc').value,type:$('rk').value,url:u,lang:'en'}; show('ro',JSON.stringify(cur.r,null,2)); say('ئامادەیە ✅',1)};
+$('rcopy').onclick=function(){copy('ro')};
+
+function b64d(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,''))))}function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
+function gh(path,edit){
+  var tok=$('gt').value.trim(),repo=$('gr').value.trim(),br=$('gb').value.trim()||'main'; if(!tok) return say('تۆکنی GitHub بنووسە لە بەشی 🔐');
+  var u='https://api.github.com/repos/'+repo+'/contents/'+path,H={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
+  say('کار دەکات...',1);
+  fetch(u+'?ref='+br,{headers:H}).then(function(r){if(!r.ok)throw new Error('خوێندنەوە '+r.status);return r.json()}).then(function(f){
+    var nt=edit(b64d(f.content));
+    return fetch(u,{method:'PUT',headers:H,body:JSON.stringify({message:'admin: update '+path,content:b64e(nt),sha:f.sha,branch:br})});
+  }).then(function(r){if(!r.ok)throw new Error('نووسین '+r.status);say('بڵاو کرایەوە ✅ (چەند خولەکێک چاوەڕێ بکە)',1)}).catch(function(e){say('هەڵە: '+e.message)});
+}
+$('lpub').onclick=function(){if(!cur.l)return say('سەرەتا دروستی بکە');gh('courses/'+$('lc').value+'.md',function(t){return t.replace(/\s+$/,'')+'\n\n'+cur.l})};
+$('vpub').onclick=function(){if(!cur.v)return say('سەرەتا دروستی بکە');gh('videos.json',function(t){var a=JSON.parse(t||'[]');a.push(cur.v);return JSON.stringify(a,null,2)+'\n'})};
+$('rpub').onclick=function(){if(!cur.r)return say('سەرەتا دروستی بکە');gh('library.json',function(t){var a=JSON.parse(t);if(Array.isArray(a))a.push(cur.r);else{(a.items||a.resources||(a.items=[])).push(cur.r)}return JSON.stringify(a,null,2)+'\n'})};
+</script>
+<script src="tabbar.js"></script>
+</body>
+</html>

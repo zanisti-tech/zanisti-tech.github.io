@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0804">
+<title>یاریدەدەری فێربوون | زانستی تەکنەلۆژیا</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="stylesheet" href="tabbar.css">
+<link rel="stylesheet" href="header.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:#0b0804;color:#fffcf5;line-height:1.85;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:720px;margin:0 auto;padding:22px 14px 30px}
+h1{font-size:clamp(25px,6vw,34px);font-weight:900;text-align:center}
+h1 span{background:linear-gradient(135deg,#ffd45a,#f0a020);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:#c9c0ae;margin:4px 0 14px;font-size:14.5px}
+#sheet{display:flex;flex-direction:column;height:62vh;min-height:380px;background:#120d04;border:1px solid rgba(255,189,46,.4);border-radius:24px;overflow:hidden;direction:rtl}
+</style>
+</head>
+<body>
+<script src="header.js"></script>
+<div class="wrap">
+  <h1>🤖 <span>یاریدەدەری فێربوون</span></h1>
+  <p class="sub">پرسیارێک بکە و لە هەموو ٢٤٨+ وانەکاندا وەڵامەکەت دەدۆزمەوە.</p>
+  <div id="sheet"></div>
+</div>
+<script src="assistant.js"></script>
+<script>
+  var m=document.getElementById('sheet'); m.innerHTML=ZTA.shell;
+  var P=ZTA.panel({mount:m,greeting:'سڵاو 👋 پرسیارێک بنووسە، وەک «DNS چییە؟» یان «چۆن فەنکشن دروست دەکەم؟». لە وانەکاندا دەگەڕێم و بەشی پەیوەندیدار و لینکی وانەکەت نیشان دەدەم.',
+    quick:[['DNS چییە؟',function(){P.ask('DNS چییە');return null}],['Flexbox',function(){P.ask('Flexbox');return null}],['فەنکشن لە Python',function(){P.ask('فەنکشن Python');return null}],['IP address',function(){P.ask('IP address');return null}],['Neural Network',function(){P.ask('Neural Network');return null}]]});
+  var q=new URLSearchParams(location.search).get('q'); if(q) P.ask(q);
+</script>
+<script src="tabbar.js"></script>
+</body>
+</html>

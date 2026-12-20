@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0804">
+<title>پڕۆژەی کرداری | زانستی تەکنەلۆژیا</title>
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="stylesheet" href="tabbar.css">
+<link rel="stylesheet" href="header.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:#0b0804;color:#fffcf5;line-height:1.85;min-height:100vh;overflow-x:hidden;padding-bottom:90px}
+.wrap{max-width:900px;margin:0 auto;padding:22px 14px 30px}
+h1{font-size:clamp(25px,6vw,36px);font-weight:900;text-align:center}
+h1 span{background:linear-gradient(135deg,#ffd45a,#f0a020);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:#c9c0ae;margin:4px 0 18px;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:block;text-decoration:none;color:inherit;background:#120d04;border:1px solid rgba(255,189,46,.28);border-radius:20px;padding:16px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:#ffbd2e;box-shadow:0 14px 34px rgba(255,189,46,.18)}
+.card .ic{font-size:34px}.card h3{font-size:16px;font-weight:900;margin:4px 0}.card p{color:#c9c0ae;font-size:13.5px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd45a,#f0a020)}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:#ffbd2e;font-weight:800;margin-top:6px}
+</style>
+</head>
+<body>
+<script src="header.js"></script>
+<div class="wrap">
+<h1>🛠️ <span>پڕۆژەی کرداری</span></h1>
+<p class="sub">بۆ هەر کۆرسێک پڕۆژەیەکی ٧ هەنگاوی، لە سفرەوە تا کۆتایی.</p>
+<div class="grid" id="g"></div>
+</div>
+<script>
+var P=[["html", "🌐", "پۆرتفۆلیۆی HTML", "ماڵپەڕی کەسیی خۆت لە سفرەوە دروست بکە."], ["css", "🎨", "لاندینگ پەیج بە CSS", "پەڕەیەکی دیزاینی ڕیسپۆنسیڤ دروست بکە."], ["javascript", "⚡", "ئەپی To-Do بە JavaScript", "ئەپێکی کارا بۆ ئەرکەکان لەگەڵ هەڵگرتنی داتا."], ["python", "🐍", "بەڕێوەبەری نمرە بە Python", "ئەپێکی ترمینال بۆ نمرەی قوتابیان."], ["sql", "🗄️", "داتابەیسی کتێبخانە بە SQL", "داتابەیسێکی تەواو بۆ کتێبخانەی قوتابخانە."], ["php", "🐘", "فۆڕمی پەیوەندی بە PHP", "فۆڕمێکی پارێزراو لەگەڵ هەڵگرتنی نامەکان."], ["ai", "🧠", "پۆلێنکەری دەق بە AI", "مۆدێلێکی فێربوونی ئامێر بۆ پۆلێنکردنی دەق."], ["network", "📡", "پلانی تۆڕی نووسینگەیەکی بچووک", "تۆڕێکی بچووک دیزاین بکە و بەڵگەنامەی بکە."], ["computer", "🖥️", "دروستکردنی کۆمپیوتەر", "پلان و کۆکردنەوە و چارەسەری کۆمپیوتەر."]];
+var g=document.getElementById('g');
+P.forEach(function(p){
+  var id='proj-'+p[0],n=7,d=0;
+  try{var s=JSON.parse(localStorage.getItem('course:'+id)||'{}');d=(s.done||[]).length}catch(e){}
+  var a=document.createElement('a');a.className='card';a.href='course.html?c='+id;
+  a.innerHTML='<div class="ic">'+p[1]+'</div><h3>'+p[2]+'</h3><p>'+p[3]+'</p><div class="bar"><i style="width:'+Math.round(d/n*100)+'%"></i></div><div class="meta"><span>'+d+' / '+n+' هەنگاو</span><span>'+(d>=n?'✅ تەواو':'دەست پێبکە ←')+'</span></div>';
+  g.appendChild(a);
+});
+</script>
+<script src="tabbar.js"></script>
+</body>
+</html>

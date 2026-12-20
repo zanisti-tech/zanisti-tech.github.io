@@ -1,0 +1,106 @@
+/* یاریدەدەری ناوخۆیی: لە ناوەڕۆکی وانەکاندا دەگەڕێت و ڕوونیان دەکاتەوە (بێ سێرڤەر) */
+(function(){
+  var IDX=null, loading=null;
+  function norm(s){return String(s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u200c\u200d]/g,'').replace(/ي|ێ/g,'ی').replace(/ك/g,'ک').replace(/ھ|ه/g,'ە').replace(/ۆ/g,'و').replace(/ڕ/g,'ر').replace(/ڵ/g,'ل').replace(/ڤ/g,'ف').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})}
+  var STOP='چییە چی چۆن بۆچی کەی لە بە و ئەو ئەم یان کە دەکات دەکرێت ئایا هەیە نییە بۆ لەگەڵ ڕوون بکەرەوە واتە چیە what is how the a of'.split(' ').map(norm);
+  function words(q){return norm(q).split(/[\s؟?!.,،:;()"'«»]+/).filter(function(w){return w.length>1&&STOP.indexOf(w)<0})}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function loadIdx(){ if(IDX) return Promise.resolve(IDX); if(!loading) loading=fetch('search-index.json').then(function(r){return r.json()}).then(function(j){IDX=j;return j}); return loading }
+  function score(text,ws){var n=norm(text),s=0;ws.forEach(function(w){if(n.indexOf(w)>-1)s+=1+Math.min(2,(n.split(w).length-1)*.3)});return s}
+  function sentences(t){return String(t).split(/(?<=[.؟!؛:])\s+|\n+/).map(function(x){return x.trim()}).filter(function(x){return x.length>25})}
+
+  var A={};
+  A.askLocal=function(q,scopeText){
+    var ws=words(q); if(!ws.length) return Promise.resolve({html:'<p>پرسیارەکەت کورتە. وشەیەکی زیاتر بنووسە، بۆ نموونە: «DNS چییە؟»</p>'});
+    var out='',found=false;
+    if(scopeText){
+      var ss=sentences(scopeText).map(function(s){return {s:s,k:score(s,ws)}}).filter(function(x){return x.k>0}).sort(function(a,b){return b.k-a.k}).slice(0,3);
+      if(ss.length){found=true;out+='<p><b>لەم وانەیەدا:</b></p><ul>'+ss.map(function(x){return '<li>'+esc(x.s)+'</li>'}).join('')+'</ul>'}
+    }
+    return loadIdx().then(function(ix){
+      var top=ix.map(function(d){return {d:d,k:score(d.t,ws)*4+score(d.x,ws)}}).filter(function(x){return x.k>0}).sort(function(a,b){return b.k-a.k}).slice(0,found?2:4);
+      if(top.length){
+        out+='<p><b>'+(found?'وانەی پەیوەندیدار:':'ئەم وانانە وەڵامەکەت تێدایە:')+'</b></p>';
+        top.forEach(function(x){
+          var best=sentences(x.d.x).map(function(s){return {s:s,k:score(s,ws)}}).sort(function(a,b){return b.k-a.k})[0];
+          out+='<a class="zta-ref" href="course.html?c='+x.d.c+'&l='+(x.d.i+1)+'"><small>'+esc(x.d.cn)+' · وانەی '+(x.d.i+1)+'</small><b>'+esc(x.d.t)+'</b>'+(best&&best.k?'<span>'+esc(best.s.slice(0,160))+'…</span>':'')+'</a>';
+        });
+      } else if(!found) out='<p>هیچ شتێکم لەو بارەیەوە لە وانەکاندا نەدۆزییەوە 😕. وشەیەکی تر یان ئینگلیزییەکەی تاقی بکەرەوە.</p>';
+      return {html:out};
+    });
+  };
+
+  /* ---------- UI ---------- */
+  var CSS='.zta-fab{position:fixed;z-index:70;right:14px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;font-size:26px;background:linear-gradient(135deg,#ffd45a,#f0a020);box-shadow:0 10px 28px rgba(255,189,46,.5);animation:ztaP 3s ease-in-out infinite}@keyframes ztaP{50%{transform:scale(1.08)}}'
+   +'.zta-sheet{position:fixed;z-index:90;left:0;right:0;bottom:0;max-height:78vh;display:none;flex-direction:column;background:#120d04;border:1px solid rgba(255,189,46,.4);border-radius:24px 24px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.6);direction:rtl;font-family:inherit}.zta-sheet.on{display:flex;animation:ztaU .35s cubic-bezier(.2,.9,.3,1.1)}@keyframes ztaU{from{transform:translateY(60px);opacity:0}}'
+   +'@media(min-width:700px){.zta-sheet{left:auto;right:20px;bottom:20px;width:420px;border-radius:24px}.zta-fab{bottom:24px}}'
+   +'.zta-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:900;color:#ffd45a;border-bottom:1px solid rgba(255,255,255,.08)}.zta-h button{all:unset;cursor:pointer;font-size:20px;color:#c9c0ae}'
+   +'.zta-b{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-height:120px}'
+   +'.zta-m{max-width:92%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.85;color:#fffcf5}.zta-m p{margin:0 0 4px}.zta-m ul{padding-right:18px;margin:4px 0}.zta-m.bot{background:#1d160a;border:1px solid rgba(255,255,255,.08);align-self:flex-start}.zta-m.me{background:linear-gradient(135deg,#ffd45a,#f0a020);color:#1b1304;font-weight:700;align-self:flex-end}'
+   +'.zta-q{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}.zta-q button{all:unset;cursor:pointer;font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:99px;border:1px solid rgba(255,189,46,.45);color:#ffbd2e;white-space:nowrap}.zta-q button:active{transform:scale(.95)}'
+   +'.zta-f{display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.08)}.zta-f input{flex:1;min-width:0;background:#0b0804;border:1.5px solid rgba(255,189,46,.35);border-radius:14px;color:#fffcf5;font:inherit;font-size:15px;padding:9px 12px;outline:0}.zta-f button{all:unset;cursor:pointer;background:linear-gradient(135deg,#ffd45a,#f0a020);color:#1b1304;font-weight:900;padding:0 16px;border-radius:14px;display:grid;place-items:center}'
+   +'.zta-ref{display:block;margin:6px 0;padding:8px 10px;border-radius:12px;background:rgba(255,189,46,.08);border:1px solid rgba(255,189,46,.25);color:#fffcf5;text-decoration:none}.zta-ref small{display:block;color:#ffbd2e;font-weight:800;font-size:11.5px}.zta-ref b{display:block;font-size:13.5px}.zta-ref span{display:block;color:#c9c0ae;font-size:12.5px}'
+   +'.zta-opt{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;margin:5px 0;padding:7px 11px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14)}.zta-opt.ok{border-color:#4be28a;background:rgba(75,226,138,.15)}.zta-opt.no{border-color:#ff6b5e;background:rgba(255,107,94,.13)}'
+   +'.zta-note{font-size:11px;color:#8d8472;text-align:center;padding:0 12px 6px}';
+  function addCss(){if(document.getElementById('zta-css'))return;var s=document.createElement('style');s.id='zta-css';s.textContent=CSS;document.head.appendChild(s)}
+
+  /* panel: opts {mount, quick:[[label,fn]], scope:fn()->text, greeting} */
+  A.panel=function(o){
+    addCss();
+    var box=o.mount, b=box.querySelector('.zta-b'), inp=box.querySelector('input');
+    function say(html,me){var d=document.createElement('div');d.className='zta-m '+(me?'me':'bot');d.innerHTML=html;b.appendChild(d);b.scrollTop=b.scrollHeight;return d}
+    function ask(q){ if(!q.trim())return; say(esc(q),1); var t=say('…'); A.askLocal(q,o.scope&&o.scope()).then(function(r){t.innerHTML=r.html;b.scrollTop=b.scrollHeight}); }
+    box.querySelector('form').onsubmit=function(e){e.preventDefault();var v=inp.value;inp.value='';ask(v)};
+    var q=box.querySelector('.zta-q'); q.innerHTML='';
+    (o.quick||[]).forEach(function(x){var bt=document.createElement('button');bt.type='button';bt.textContent=x[0];bt.onclick=function(){say(esc(x[0]),1);var r=x[1]();if(r&&r.then)r.then(function(h){say(h)});else if(r)say(r)};q.appendChild(bt)});
+    if(o.greeting) say(o.greeting);
+    return {say:say,ask:ask};
+  };
+  A.shell='<div class="zta-b"></div><div class="zta-q"></div><div class="zta-note">یاریدەدەری ناوخۆیی: لە ناوەڕۆکی وانەکاندا دەگەڕێت، چاتبۆتی گفتوگۆکەر نییە.</div><form class="zta-f"><input placeholder="پرسیارێک بنووسە..." autocomplete="off" enterkeyhint="send"><button>ناردن</button></form>';
+
+  /* ---------- lesson-page floating assistant ---------- */
+  A.mountLesson=function(){
+    addCss();
+    var fab=document.createElement('button');fab.className='zta-fab';fab.setAttribute('aria-label','یاریدەدەر');fab.textContent='🤖';
+    var sh=document.createElement('div');sh.className='zta-sheet';sh.innerHTML='<div class="zta-h"><span>🤖 یاریدەدەری وانە</span><button aria-label="داخستن">✕</button></div>'+A.shell;
+    document.body.appendChild(fab);document.body.appendChild(sh);
+    var P=null;
+    function lessonEl(){return document.querySelector('#lessonContent .lesson-body')}
+    function text(){var e=lessonEl();return e?e.innerText:''}
+    function summary(){
+      var e=lessonEl(); if(!e) return 'یەکەم وانەیەک بکەرەوە.';
+      var h='<p><b>'+esc((e.querySelector('h2')||{}).textContent||'')+'</b></p><ul>';
+      [].forEach.call(e.querySelectorAll('h3'),function(x){
+        var n=x.nextElementSibling,s=''; while(n&&!/^H3$/.test(n.tagName)){ if(n.tagName==='P'){s=n.innerText;break} n=n.nextElementSibling }
+        var f=sentences(s)[0]||s; h+='<li><b>'+esc(x.textContent)+':</b> '+esc((f||'').slice(0,170))+'</li>';
+      });
+      h+='</ul>'; var tips=[].map.call(e.querySelectorAll('blockquote'),function(x){return x.innerText}); if(tips.length) h+='<p>💡 '+esc(tips[0])+'</p>';
+      return h;
+    }
+    function terms(){
+      var e=lessonEl(); if(!e) return ''; var set={};
+      [].forEach.call(e.querySelectorAll('strong,p code,li code'),function(x){var t=x.textContent.trim(); if(t.length>1&&t.length<40) set[t]=1});
+      var k=Object.keys(set).slice(0,14); return k.length?'<p><b>وشە و چەمکە گرنگەکان:</b></p><ul>'+k.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>':'<p>وشەی تایبەت نەدۆزرایەوە.</p>';
+    }
+    function examples(){
+      var e=lessonEl(); if(!e) return ''; var n=e.querySelectorAll('.code-box').length;
+      return n?'<p>لەم وانەیەدا '+n+' نموونەی کۆد هەیە. لە ژێر هەر کۆدێک دوگمەی «▶ تاقی بکەرەوە» دابگرە (بۆ HTML/CSS/JS)، یان «کۆپی».</p>':'<p>ئەم وانەیە نموونەی کۆدی نییە.</p>';
+    }
+    function quiz(){
+      var l=(typeof lessons!=='undefined'&&typeof currentLesson!=='undefined')?lessons[currentLesson]:null;
+      if(!l||!l.quiz) return '<p>ئەم وانەیە پرسیاری تاقیکردنەوەی نییە.</p>';
+      var id='q'+Date.now(); var d=document.createElement('div'); d.innerHTML='<p><b>'+esc(l.quiz.q)+'</b></p>';
+      l.quiz.opts.forEach(function(o){var bt=document.createElement('button');bt.type='button';bt.className='zta-opt';bt.textContent=o.text;bt.onclick=function(){
+        [].forEach.call(d.querySelectorAll('.zta-opt'),function(x){x.disabled=true});
+        if(o.right){bt.classList.add('ok');P.say('🎉 ڕاستە!')}else{bt.classList.add('no');var r=l.quiz.opts.filter(function(x){return x.right})[0];P.say('وەڵامی ڕاست: <b>'+esc(r.text)+'</b>')}};d.appendChild(bt)});
+      return d.innerHTML?(function(){var w=document.createElement('div');w.className='zta-m bot';w.appendChild(d);document.querySelector('.zta-sheet .zta-b').appendChild(w);document.querySelector('.zta-sheet .zta-b').scrollTop=1e6;return null})():null;
+    }
+    fab.onclick=function(){
+      sh.classList.add('on'); fab.style.display='none';
+      if(!P) P=A.panel({mount:sh,scope:text,greeting:'سڵاو 👋 من یاریدەدەری وانەکەم. دەتوانیت پرسیار بکەیت یان یەکێک لە دوگمەکانی خوارەوە دابگریت.',
+        quick:[['📝 کورتەی وانە',summary],['🔑 وشە گرنگەکان',terms],['💻 نموونەکان',examples],['🧪 تاقیم بکەرەوە',quiz]]});
+    };
+    sh.querySelector('.zta-h button').onclick=function(){sh.classList.remove('on');fab.style.display=''};
+  };
+  window.ZTA=A;
+})();

@@ -8,7 +8,16 @@ const COURSES = {
   sql:        { file:'courses/sql.md',        icon:'🗄️', title:'SQL',               desc:'بەڕێوەبردنی داتابەیس: خوێندنەوە، زیادکردن، نوێکردنەوە و پەیوەستکردنی خشتەکان.', group:'programming' },
   php:        { file:'courses/php.md',        icon:'🐘', title:'PHP',               desc:'دروستکردنی سیستەمی وێب لە لای سێرڤەر: فۆڕم، داتابەیس و ئاسایش.', group:'programming' },
   ai:         { file:'courses/ai.md',         icon:'🧠', title:'زیرەکی دەستکرد',    desc:'لە بنەماوە تا مۆدێلە زمانییەکان: فێربوونی ئامێر، داتا، ئەخلاق و بەکارهێنانی AI.', group:'other' },
-  network:    { file:'courses/network.md',    icon:'🌐', title:'تۆڕ و ئینتەرنێت',   desc:'تۆڕی کۆمپیوتەر لە سفرەوە: IP، DNS، Wi-Fi، پرۆتۆکۆڵەکان و ئاسایشی تۆڕ.', group:'other' }
+  network:    { file:'courses/network.md',    icon:'🌐', title:'تۆڕ و ئینتەرنێت',   desc:'تۆڕی کۆمپیوتەر لە سفرەوە: IP، DNS، Wi-Fi، پرۆتۆکۆڵەکان و ئاسایشی تۆڕ.', group:'other' },
+  'proj-html': { file:'courses/proj-html.md', icon:'🌐', title:'پڕۆژە: پۆرتفۆلیۆی HTML', desc:'ماڵپەڕی کەسیی خۆت لە سفرەوە دروست بکە.', group:'projects' },
+  'proj-css': { file:'courses/proj-css.md', icon:'🎨', title:'پڕۆژە: لاندینگ پەیج بە CSS', desc:'پەڕەیەکی دیزاینی ڕیسپۆنسیڤ دروست بکە.', group:'projects' },
+  'proj-javascript': { file:'courses/proj-javascript.md', icon:'⚡', title:'پڕۆژە: ئەپی To-Do بە JavaScript', desc:'ئەپێکی کارا بۆ ئەرکەکان لەگەڵ هەڵگرتنی داتا.', group:'projects' },
+  'proj-python': { file:'courses/proj-python.md', icon:'🐍', title:'پڕۆژە: بەڕێوەبەری نمرە بە Python', desc:'ئەپێکی ترمینال بۆ نمرەی قوتابیان.', group:'projects' },
+  'proj-sql': { file:'courses/proj-sql.md', icon:'🗄️', title:'پڕۆژە: داتابەیسی کتێبخانە بە SQL', desc:'داتابەیسێکی تەواو بۆ کتێبخانەی قوتابخانە.', group:'projects' },
+  'proj-php': { file:'courses/proj-php.md', icon:'🐘', title:'پڕۆژە: فۆڕمی پەیوەندی بە PHP', desc:'فۆڕمێکی پارێزراو لەگەڵ هەڵگرتنی نامەکان.', group:'projects' },
+  'proj-ai': { file:'courses/proj-ai.md', icon:'🧠', title:'پڕۆژە: پۆلێنکەری دەق بە AI', desc:'مۆدێلێکی فێربوونی ئامێر بۆ پۆلێنکردنی دەق.', group:'projects' },
+  'proj-network': { file:'courses/proj-network.md', icon:'📡', title:'پڕۆژە: پلانی تۆڕی نووسینگەیەکی بچووک', desc:'تۆڕێکی بچووک دیزاین بکە و بەڵگەنامەی بکە.', group:'projects' },
+  'proj-computer': { file:'courses/proj-computer.md', icon:'🖥️', title:'پڕۆژە: دروستکردنی کۆمپیوتەر', desc:'پلان و کۆکردنەوە و چارەسەری کۆمپیوتەر.', group:'projects' }
 };
 
 const params = new URLSearchParams(location.search);
