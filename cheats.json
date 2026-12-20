@@ -1,0 +1,307 @@
+[
+ {
+  "id": "html",
+  "icon": "🌐",
+  "title": "HTML",
+  "items": [
+   [
+    "<h1>…<h6>",
+    "سەردێڕ"
+   ],
+   [
+    "<p>",
+    "پەرەگراف"
+   ],
+   [
+    "<a href=\"url\">",
+    "لینک"
+   ],
+   [
+    "<img src=\"a.jpg\" alt=\"\">",
+    "وێنە"
+   ],
+   [
+    "<ul><li>",
+    "لیستی بێ ژمارە"
+   ],
+   [
+    "<ol><li>",
+    "لیستی ژمارەدار"
+   ],
+   [
+    "<div> / <span>",
+    "کۆنتەینەری بلۆک / ناو دێڕ"
+   ],
+   [
+    "<form><input><button>",
+    "فۆڕم"
+   ],
+   [
+    "<table><tr><td>",
+    "خشتە"
+   ],
+   [
+    "<header> <nav> <main> <footer>",
+    "تاگە سیمانتیکەکان"
+   ],
+   [
+    "<meta name=\"viewport\" ...>",
+    "بۆ ڕیسپۆنسیڤ لە مۆبایل"
+   ]
+  ]
+ },
+ {
+  "id": "css",
+  "icon": "🎨",
+  "title": "CSS",
+  "items": [
+   [
+    "color / background",
+    "ڕەنگی دەق / پاشبنەما"
+   ],
+   [
+    "margin / padding",
+    "دەرەوە / ناوەوەی بۆکس"
+   ],
+   [
+    "display:flex; gap:10px",
+    "Flexbox"
+   ],
+   [
+    "display:grid; grid-template-columns:1fr 1fr",
+    "Grid"
+   ],
+   [
+    "border-radius:12px",
+    "گۆشەی خڕ"
+   ],
+   [
+    "@media (max-width:600px){…}",
+    "ڕیسپۆنسیڤ"
+   ],
+   [
+    ":hover",
+    "کاتێک ماوس دەچێتە سەری"
+   ],
+   [
+    "transition:.3s",
+    "جوڵەی نەرم"
+   ],
+   [
+    "position:absolute / fixed / sticky",
+    "شوێنی توخم"
+   ],
+   [
+    "var(--main)",
+    "گۆڕاوی CSS"
+   ]
+  ]
+ },
+ {
+  "id": "js",
+  "icon": "⚡",
+  "title": "JavaScript",
+  "items": [
+   [
+    "let x = 5; const y = 2;",
+    "گۆڕاو"
+   ],
+   [
+    "function f(a){ return a*2 }",
+    "فەنکشن"
+   ],
+   [
+    "const f = a => a*2",
+    "Arrow function"
+   ],
+   [
+    "if (x>3) {…} else {…}",
+    "مەرج"
+   ],
+   [
+    "for (let i=0;i<5;i++){…}",
+    "لووپ"
+   ],
+   [
+    "arr.push(3); arr.map(f)",
+    "کارکردن لەگەڵ ئەرەی"
+   ],
+   [
+    "document.querySelector('.a')",
+    "دۆزینەوەی توخمی لاپەڕە"
+   ],
+   [
+    "el.addEventListener('click', f)",
+    "ڕووداو"
+   ],
+   [
+    "localStorage.setItem('k','v')",
+    "پاشەکەوت لە وێبگەڕ"
+   ],
+   [
+    "fetch(url).then(r=>r.json())",
+    "داواکاری تۆڕ"
+   ],
+   [
+    "console.log(x)",
+    "نیشاندانی ئەنجام"
+   ]
+  ]
+ },
+ {
+  "id": "python",
+  "icon": "🐍",
+  "title": "Python",
+  "items": [
+   [
+    "name = 'Aso'",
+    "گۆڕاو"
+   ],
+   [
+    "print(f'سڵاو {name}')",
+    "چاپکردن لەگەڵ گۆڕاو"
+   ],
+   [
+    "def f(a): return a*2",
+    "فەنکشن"
+   ],
+   [
+    "for i in range(5):",
+    "لووپ"
+   ],
+   [
+    "if x > 3: … elif … else:",
+    "مەرج"
+   ],
+   [
+    "lst = [1,2,3]; lst.append(4)",
+    "لیست"
+   ],
+   [
+    "d = {'a':1}; d['b']=2",
+    "Dictionary"
+   ],
+   [
+    "with open('a.txt') as f:",
+    "خوێندنەوەی فایل"
+   ],
+   [
+    "try: … except Exception as e:",
+    "بەڕێوەبردنی هەڵە"
+   ],
+   [
+    "import json",
+    "هێنانی مۆدیول"
+   ]
+  ]
+ },
+ {
+  "id": "sql",
+  "icon": "🗄️",
+  "title": "SQL",
+  "items": [
+   [
+    "SELECT * FROM t;",
+    "هەموو ڕیزەکان"
+   ],
+   [
+    "SELECT a,b FROM t WHERE a>5;",
+    "فلتەر"
+   ],
+   [
+    "ORDER BY a DESC LIMIT 10",
+    "ڕیزکردن و سنوور"
+   ],
+   [
+    "INSERT INTO t(a,b) VALUES(1,'x');",
+    "زیادکردن"
+   ],
+   [
+    "UPDATE t SET a=2 WHERE id=1;",
+    "نوێکردنەوە"
+   ],
+   [
+    "DELETE FROM t WHERE id=1;",
+    "سڕینەوە"
+   ],
+   [
+    "SELECT COUNT(*), AVG(a) FROM t GROUP BY b;",
+    "کۆکردنەوە"
+   ],
+   [
+    "SELECT … FROM a JOIN b ON a.id=b.a_id;",
+    "بەستنەوەی خشتەکان"
+   ],
+   [
+    "CREATE TABLE t(id INTEGER PRIMARY KEY, name TEXT);",
+    "دروستکردنی خشتە"
+   ]
+  ]
+ },
+ {
+  "id": "git",
+  "icon": "🌿",
+  "title": "Git",
+  "items": [
+   [
+    "git init",
+    "دەستپێکردنی ڕیپۆ"
+   ],
+   [
+    "git add . && git commit -m \"msg\"",
+    "پاشەکەوتکردنی گۆڕانکاری"
+   ],
+   [
+    "git status / git log --oneline",
+    "دۆخ و مێژوو"
+   ],
+   [
+    "git branch x && git checkout x",
+    "لقی نوێ"
+   ],
+   [
+    "git merge x",
+    "تێکەڵکردنی لق"
+   ],
+   [
+    "git push origin main",
+    "ناردن بۆ GitHub"
+   ],
+   [
+    "git pull",
+    "هێنانی نوێترین"
+   ]
+  ]
+ },
+ {
+  "id": "net",
+  "icon": "📡",
+  "title": "تۆڕ",
+  "items": [
+   [
+    "ping 8.8.8.8",
+    "تاقیکردنەوەی پەیوەندی"
+   ],
+   [
+    "traceroute / tracert host",
+    "ڕێگای packet"
+   ],
+   [
+    "ipconfig / ip a",
+    "IP ی ئامێر"
+   ],
+   [
+    "nslookup domain / dig domain",
+    "DNS"
+   ],
+   [
+    "ss -tuln / netstat -an",
+    "پۆرتە کراوەکان"
+   ],
+   [
+    "192.168.1.0/24 → 254 host",
+    "نموونەی subnet"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,191 @@
+[
+ {
+  "id": 1,
+  "title": "MDN Web Docs",
+  "desc": "بەڵگەنامەی فەرمی و تەواوی HTML و CSS و JavaScript، باشترین سەرچاوەی ڕاستەوخۆ بۆ هەر تاگ و فەنکشنێک.",
+  "cat": "programming",
+  "type": "docs",
+  "url": "https://developer.mozilla.org/",
+  "lang": "EN"
+ },
+ {
+  "id": 2,
+  "title": "javascript.info",
+  "desc": "فێربوونی JavaScript لە سەرەتاوە تا پێشکەوتوو، بە نموونە و مەشق.",
+  "cat": "programming",
+  "type": "book",
+  "url": "https://javascript.info/",
+  "lang": "EN"
+ },
+ {
+  "id": 3,
+  "title": "Eloquent JavaScript",
+  "desc": "کتێبی ئازادی JavaScript (بەشێوەی ئۆنلاین) بۆ ئەوانەی دەیانەوێت بە قووڵی تێبگەن.",
+  "cat": "programming",
+  "type": "book",
+  "url": "https://eloquentjavascript.net/",
+  "lang": "EN"
+ },
+ {
+  "id": 4,
+  "title": "web.dev Learn",
+  "desc": "خولی ئازادی Google بۆ HTML، CSS و ڕیسپۆنسیڤ و دەستگەیشتن (accessibility).",
+  "cat": "programming",
+  "type": "course",
+  "url": "https://web.dev/learn/",
+  "lang": "EN"
+ },
+ {
+  "id": 5,
+  "title": "Flexbox Froggy",
+  "desc": "یارییەک بۆ فێربوونی CSS Flexbox بە شێوەی یاری.",
+  "cat": "programming",
+  "type": "tool",
+  "url": "https://flexboxfroggy.com/",
+  "lang": "EN"
+ },
+ {
+  "id": 6,
+  "title": "CSS Grid Garden",
+  "desc": "یارییەک بۆ فێربوونی CSS Grid.",
+  "cat": "programming",
+  "type": "tool",
+  "url": "https://cssgridgarden.com/",
+  "lang": "EN"
+ },
+ {
+  "id": 7,
+  "title": "Python Tutorial (فەرمی)",
+  "desc": "فێرکارییە فەرمییەکەی Python لە ماڵپەڕی docs.python.org.",
+  "cat": "programming",
+  "type": "docs",
+  "url": "https://docs.python.org/3/tutorial/",
+  "lang": "EN"
+ },
+ {
+  "id": 8,
+  "title": "Automate the Boring Stuff with Python",
+  "desc": "کتێبی ئازادی Python بۆ ئۆتۆمەیشن و کاری ڕۆژانە.",
+  "cat": "programming",
+  "type": "book",
+  "url": "https://automatetheboringstuff.com/",
+  "lang": "EN"
+ },
+ {
+  "id": 9,
+  "title": "SQLBolt",
+  "desc": "مەشقی دەستبەجێی SQL لەناو وێبگەڕ، هەنگاو بە هەنگاو.",
+  "cat": "programming",
+  "type": "tool",
+  "url": "https://sqlbolt.com/",
+  "lang": "EN"
+ },
+ {
+  "id": 10,
+  "title": "PHP Manual",
+  "desc": "ڕێبەری فەرمی PHP بە نموونەی زۆرەوە.",
+  "cat": "programming",
+  "type": "docs",
+  "url": "https://www.php.net/manual/en/",
+  "lang": "EN"
+ },
+ {
+  "id": 11,
+  "title": "Pro Git",
+  "desc": "کتێبی ئازادی Git و GitHub: لە بنەماوە تا کاری تیمی.",
+  "cat": "programming",
+  "type": "book",
+  "url": "https://git-scm.com/book/en/v2",
+  "lang": "EN"
+ },
+ {
+  "id": 12,
+  "title": "Learn Git Branching",
+  "desc": "یاری و مەشقی دیداری بۆ فێربوونی Git.",
+  "cat": "programming",
+  "type": "tool",
+  "url": "https://learngitbranching.js.org/",
+  "lang": "EN"
+ },
+ {
+  "id": 13,
+  "title": "freeCodeCamp",
+  "desc": "خولی ئازادی پرۆگرامسازی لەگەڵ پڕۆژەی کرداری و بڕوانامە.",
+  "cat": "programming",
+  "type": "course",
+  "url": "https://www.freecodecamp.org/",
+  "lang": "EN"
+ },
+ {
+  "id": 14,
+  "title": "CS50 (Harvard)",
+  "desc": "خولی بەناوبانگی زانستی کۆمپیوتەر، ئازاد بۆ هەمووان.",
+  "cat": "computer",
+  "type": "course",
+  "url": "https://cs50.harvard.edu/x/",
+  "lang": "EN"
+ },
+ {
+  "id": 15,
+  "title": "Khan Academy: Computing",
+  "desc": "وانەی کۆمپیوتەر و ئینتەرنێت بە شێوەیەکی سادە.",
+  "cat": "computer",
+  "type": "course",
+  "url": "https://www.khanacademy.org/computing",
+  "lang": "EN"
+ },
+ {
+  "id": 16,
+  "title": "The Linux Command Line",
+  "desc": "کتێبی ئازادی فەرمانەکانی Linux و terminal.",
+  "cat": "computer",
+  "type": "book",
+  "url": "https://linuxcommand.org/tlcl.php",
+  "lang": "EN"
+ },
+ {
+  "id": 17,
+  "title": "Google Machine Learning Crash Course",
+  "desc": "خولی خێرای فێربوونی ئامێر لە Google.",
+  "cat": "ai",
+  "type": "course",
+  "url": "https://developers.google.com/machine-learning/crash-course",
+  "lang": "EN"
+ },
+ {
+  "id": 18,
+  "title": "fast.ai",
+  "desc": "خولی پراکتیکی Deep Learning بۆ پرۆگرامەران.",
+  "cat": "ai",
+  "type": "course",
+  "url": "https://course.fast.ai/",
+  "lang": "EN"
+ },
+ {
+  "id": 19,
+  "title": "Cloudflare Learning Center",
+  "desc": "ڕوونکردنەوەی سادەی DNS و HTTPS و DDoS و VPN و زۆر بابەتی تۆڕ.",
+  "cat": "network",
+  "type": "docs",
+  "url": "https://www.cloudflare.com/learning/",
+  "lang": "EN"
+ },
+ {
+  "id": 20,
+  "title": "Wireshark Documentation",
+  "desc": "بەڵگەنامەی فەرمی Wireshark بۆ شیکردنەوەی packet.",
+  "cat": "network",
+  "type": "docs",
+  "url": "https://www.wireshark.org/docs/",
+  "lang": "EN"
+ },
+ {
+  "id": 21,
+  "title": "Beej's Guide to Network Programming",
+  "desc": "ڕێبەری ئازاد بۆ تێگەیشتن لە socket و تۆڕ لە ئاستی پرۆگرام.",
+  "cat": "network",
+  "type": "book",
+  "url": "https://beej.us/guide/bgnet/",
+  "lang": "EN"
+ }
+]

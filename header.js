@@ -2,14 +2,14 @@
 (function(){
   var inLearn=/\/learn\//.test(location.pathname), r=inLearn?'../':'';
   var page=location.pathname.split('/').pop()||'index.html';
-  var sub={'index.html':'فێربوون · دروستکردن · داهێنان','programming.html':'پرۆگرامسازی','quizzes.html':'تاقیکردنەوەکان','computer.html':'کۆمپیوتەر','search.html':'گەڕان','playground.html':'HTML و CSS','js-live.html':'JavaScript ڕاستەوخۆ','profile.html':'پڕۆفایلی من','certificate.html':'بڕوانامە','course.html':'وانەکان'};
+  var sub={'index.html':'فێربوون · دروستکردن · داهێنان','programming.html':'پرۆگرامسازی','quizzes.html':'تاقیکردنەوەکان','computer.html':'کۆمپیوتەر','search.html':'گەڕان','library.html':'کتێبخانە','projects.html':'پڕۆژەکان','videos.html':'ڤیدیۆکان','assistant.html':'یاریدەدەر','admin.html':'بەڕێوەبردن','playground.html':'HTML و CSS','js-live.html':'JavaScript ڕاستەوخۆ','profile.html':'پڕۆفایلی من','certificate.html':'بڕوانامە','course.html':'وانەکان'};
   var s=sub[page]||(inLearn?'وانەکان':'فێربوونی تەکنەلۆژیا بە کوردی');
   var ic={
     search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
     user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
     code:'<svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>'
   };
-  var links=[['وانەکان','programming.html'],['تاقیکردنەوە','quizzes.html'],['کۆمپیوتەر','computer.html'],['HTML و CSS','playground.html'],['JavaScript','js-live.html'],['گەڕان','search.html'],['پڕۆفایل','profile.html']];
+  var links=[['وانەکان','programming.html'],['تاقیکردنەوە','quizzes.html'],['کۆمپیوتەر','computer.html'],['HTML و CSS','playground.html'],['JavaScript','js-live.html'],['کتێبخانە','library.html'],['پڕۆژەکان','projects.html'],['ڤیدیۆ','videos.html'],['یاریدەدەر','assistant.html'],['گەڕان','search.html'],['پڕۆفایل','profile.html']];
   var h=document.createElement('header'); h.className='zt-head';
   h.innerHTML='<img class="zt-bg" src="'+r+'img/header-anim.svg" alt="" aria-hidden="true">'
    +'<div class="zt-in"><a class="zt-brand" href="'+r+'index.html" aria-label="زانستی تەکنەلۆژیا">'
