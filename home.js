@@ -7,8 +7,8 @@ const TRACKS = [
   { id:'python',     icon:'🐍', title:'Python',           desc:'زمانی ئاسان بۆ ئۆتۆمەیشن و داتا',            href:'course.html?c=python',     total:13, color:'#3ddc97' },
   { id:'sql',        icon:'🗄️', title:'SQL',              desc:'بەڕێوەبردنی داتابەیس و داتا',                href:'course.html?c=sql',        total:10, color:'#b388ff' },
   { id:'php',        icon:'🐘', title:'PHP',              desc:'دروستکردنی سیستەمی وێب لە لای سێرڤەر',        href:'course.html?c=php',        total:10, color:'#8c9eff' },
-  { id:'ai',         icon:'🧠', title:'زیرەکی دەستکرد',   desc:'لە بنەماوە تا مۆدێلە زمانییەکان',            href:'course.html?c=ai',         total:12, color:'#ff5fa2' },
-  { id:'network',    icon:'📡', title:'تۆڕ و ئینتەرنێت',  desc:'IP، DNS، Wi-Fi و ئاسایشی تۆڕ',               href:'course.html?c=network',    total:12, color:'#27d3e6' },
+  { id:'ai',         icon:'🧠', title:'زیرەکی دەستکرد',   desc:'لە بنەماوە تا مۆدێلە زمانییەکان',            href:'course.html?c=ai',         total:30, color:'#ff5fa2' },
+  { id:'network',    icon:'📡', title:'تۆڕ و ئینتەرنێت',  desc:'IP، DNS، Wi-Fi و ئاسایشی تۆڕ',               href:'course.html?c=network',    total:30, color:'#27d3e6' },
   { id:'computer',   icon:'🖥️', title:'کۆمپیوتەر',        desc:'پارچە، سیستەم، ئاسایش و چارەسەری کێشە',   href:'computer.html',            total:100, color:'#ff8a65', done:()=>readArr('ztComputerDone'), last:()=>-1 }
 ];
 
@@ -50,21 +50,34 @@ function render(){
   document.getElementById('statTracks').textContent = tracks.length;
   document.getElementById('statLessons').textContent = total;
 
-  // cards
-  document.getElementById('tracks').innerHTML = tracks.map(t => {
-    const p = Math.round(t.n/t.total*100);
-    return '<a class="track reveal" href="'+t.href+'" data-id="'+t.id+'" style="--c:'+t.color+'">'
-      + '<div class="track-icon">'+t.icon+'</div>'
-      + '<h3>'+t.title+'</h3>'
-      + '<p>'+t.desc+'</p>'
-      + '<div class="track-meta"><span>'+t.total+' وانە</span><span>'+(t.n ? t.n+' تەواو · '+p+'٪' : 'دەست پێ بکە')+'</span></div>'
-      + '<div class="bar"><i style="width:'+p+'%"></i></div>'
-      + '</a>';
+  // fields (4 big cards): programming = six courses merged
+  const by = id => tracks.find(t=>t.id===id);
+  const prog = ['html','css','javascript','python','sql','php'].map(by);
+  const FIELDS = [
+    { key:'programming', icon:'💻', title:'پرۆگرامسازی', cover:'img/quiz-programming.svg', href:'programming.html', c:'#ffbd2e',
+      desc:'شەش کۆرس لە یەک شوێن: لە HTML تا داتابەیس و سێرڤەر، بە نموونەی کۆد و تاقیکردنەوەی ڕاستەوخۆ.', parts:prog },
+    { key:'computer', icon:'🖥️', title:'کۆمپیوتەر', cover:'img/quiz-computer.svg', href:'computer.html', c:'#ff9a3d',
+      desc:'ئەکادیمیای تەواوی کۆمپیوتەر: پارچە، سیستەم، ئاسایش و چارەسەری کێشە، لە ١٠ یەکە.', parts:[by('computer')] },
+    { key:'ai', icon:'🧠', title:'زیرەکی دەستکرد', cover:'img/quiz-ai.svg', href:'course.html?c=ai', c:'#ffd45a',
+      desc:'لە مێژوو و ML تا Neural Network و LLM و Agent، لەگەڵ کۆدی Python و پڕۆژەی کۆتایی.', parts:[by('ai')] },
+    { key:'network', icon:'📡', title:'تۆڕ و ئینتەرنێت', cover:'img/quiz-network.svg', href:'course.html?c=network', c:'#f0a020',
+      desc:'IP و DNS و Subnetting و Routing و Firewall و VPN و ئاسایش، تا دیزاینی تۆڕی ڕێکخراوە.', parts:[by('network')] }
+  ];
+  document.getElementById('tracks').innerHTML = FIELDS.map(f => {
+    const tot = f.parts.reduce((a,t)=>a+t.total,0), n = f.parts.reduce((a,t)=>a+t.n,0);
+    const p = Math.round(n/tot*100);
+    const chips = f.parts.length>1 ? '<div class="f-chips">'+f.parts.map(t=>'<a href="'+t.href+'" data-id="'+t.id+'" class="f-chip'+(t.n>=t.total?' ok':'')+'">'+t.icon+' '+t.title+'<small>'+t.total+'</small></a>').join('')+'</div>' : '';
+    return '<article class="field reveal" style="--c:'+f.c+'">'
+      + '<div class="f-cover"><img src="'+f.cover+'" alt="" loading="lazy" width="400" height="240"><span class="f-ico">'+f.icon+'</span></div>'
+      + '<div class="f-body"><h3><a class="f-link" href="'+f.href+'" data-id="'+f.key+'">'+f.title+'</a></h3>'
+      + '<p>'+f.desc+'</p>'
+      + '<div class="f-stats"><span>📚 '+(f.parts.length>1?f.parts.length+' کۆرس · ':'')+tot+' وانە</span><span>'+(n?n+' تەواو · '+p+'٪':'دەست پێ بکە ←')+'</span></div>'
+      + '<div class="bar"><i style="width:'+p+'%"></i></div>'+chips+'</div></article>';
   }).join('');
 
   // remember which course was opened last
-  document.querySelectorAll('.track').forEach(a=>{
-    a.addEventListener('click',()=>{ try{ localStorage.setItem('zt:lastTrack', a.dataset.id); }catch(e){} });
+  document.querySelectorAll('.f-link,.f-chip').forEach(a=>{
+    a.addEventListener('click',()=>{ try{ const id=a.dataset.id; if(id && id!=='programming') localStorage.setItem('zt:lastTrack', id); }catch(e){} });
   });
 
   // overall ring + level
