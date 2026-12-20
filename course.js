@@ -264,7 +264,6 @@ function renderMore(){
   document.getElementById('courseDesc').textContent = course.desc;
   document.getElementById('courseIcon').textContent = course.icon;
   document.getElementById('academyTitle').textContent = 'ئەکادیمیای '+course.title;
-  renderMore();
 
   try{
     const res = await fetch(course.file, { cache:'default' });
