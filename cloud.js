@@ -32,6 +32,15 @@
       });
     });
   };
+  /* خۆتۆمارکردن و چوونەژوورەوە (بێ ئیمەیڵی دووپاتکردنەوە) */
+  function tr(m){m=String(m||'');if(/invalid login/i.test(m))return 'ئیمەیڵ یان پاسۆرد هەڵەیە';if(/rate limit/i.test(m))return 'هەوڵی زۆر. دواتر هەوڵ بدەرەوە';if(/failed to fetch|network/i.test(m))return 'ئینتەرنێت نییە';return m}
+  Z.signIn=function(email,pw){return Z.ready.then(function(sb){return sb.auth.signInWithPassword({email:email,password:pw})}).then(function(r){if(r.error)throw new Error(tr(r.error.message));try{localStorage.setItem('zt-welcome-done','1')}catch(e){}return r.data.user})};
+  Z.signUp=function(name,email,pw){
+    return fetch(URL_+'/functions/v1/signup',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({email:email,password:pw,name:name})})
+      .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
+      .then(function(x){ if(x.s==409){var e=new Error(x.j.error);e.exists=true;throw e} if(x.s>=400)throw new Error(x.j.error||'هەڵە'); return Z.signIn(email,pw)});
+  };
+  Z.tr=tr;
   window.ZCloud=Z;
 
   /* هاوکاتکردنی خۆکار: ئەگەر چووبیتە ژوورەوە، هەموو شتێک پاشەکەوت دەکرێت و لە هەر ئامێرێک دەگەڕێتەوە */

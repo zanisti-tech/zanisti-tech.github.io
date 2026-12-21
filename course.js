@@ -164,7 +164,7 @@ function updateProgress(){
   cb.textContent = '🎓 بڕوانامە وەربگرە';
   cb.style.display = (lessons.length && completed.size>=lessons.length) ? 'block' : 'none';
   document.getElementById('progressCircle').style.background =
-    'conic-gradient(var(--red) '+(pct*3.6)+'deg,#453920 '+(pct*3.6)+'deg)';
+    'conic-gradient(var(--red) '+(pct*3.6)+'deg,#223543 '+(pct*3.6)+'deg)';
 }
 
 function quizHTML(q){

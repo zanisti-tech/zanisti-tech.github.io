@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0b0804">
+<meta name="theme-color" content="#071a2e">
 <title>JavaScript ڕاستەوخۆ | کۆد بنووسە و ئەنجامەکەی ببینە - زانستی تەکنەلۆژیا</title>
 <meta name="description" content="کۆدی JavaScript بنووسە و ئەنجامەکەی ڕاستەوخۆ لە کۆنسۆڵدا ببینە، بە کوردی لە زانستی تەکنەلۆژیا.">
 <link rel="canonical" href="https://zanisti-tech.github.io/js-live.html">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="tabbar.css">
 <link rel="stylesheet" href="header.css">
 <style>
-:root{--bg:#0b0804;--card:#18130a;--line:rgba(255,255,255,.09);--text:#fffcf5;--muted:#c9c0ae;--accent:#ffbd2e;--grad:linear-gradient(135deg,#ffd45a,#f0a020);--on:#1b1304}
+:root{--bg:#071a2e;--card:#16466d;--line:rgba(255,255,255,.09);--text:#f4f8fc;--muted:#a9c3da;--accent:#00bfff;--grad:linear-gradient(135deg,#4fd4ff,#0096d1);--on:#071a2e}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;min-height:100vh;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -20,28 +20,28 @@ h1{font-size:clamp(24px,5.5vw,34px);font-weight:900;line-height:1.5}
 h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);font-size:14.5px;margin-bottom:12px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.btn{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 18px;border-radius:14px;font-weight:800;font-size:14px;border:1.5px solid rgba(255,189,46,.45);color:var(--accent);-webkit-tap-highlight-color:transparent;transition:.2s}
-.btn.run{background:var(--grad);color:var(--on);border-color:transparent;box-shadow:0 8px 22px rgba(255,189,46,.3)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 18px;border-radius:14px;font-weight:800;font-size:14px;border:1.5px solid rgba(0,191,255,.45);color:var(--accent);-webkit-tap-highlight-color:transparent;transition:.2s}
+.btn.run{background:var(--grad);color:var(--on);border-color:transparent;box-shadow:0 8px 22px rgba(0,191,255,.3)}
 .btn:active{transform:scale(.95)}
 select.btn{padding-inline:12px;background:var(--card)}
 .live{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;user-select:none}
-.live input{accent-color:#ffbd2e;width:18px;height:18px}
+.live input{accent-color:#00bfff;width:18px;height:18px}
 .grid{display:grid;grid-template-columns:1fr;gap:12px}
 .pane{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.lab{background:#120d04;color:var(--muted);font-size:12.5px;font-weight:800;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;direction:ltr}
+.lab{background:#123b5d;color:var(--muted);font-size:12.5px;font-weight:800;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;direction:ltr}
 .lab em{font-style:normal;color:var(--accent)}
 .lab button{all:unset;cursor:pointer;color:var(--accent);font-size:12px;padding:0 6px}
-textarea{width:100%;height:320px;resize:vertical;background:transparent;color:#ffe9b0;border:0;outline:0;padding:14px;font:14px/1.7 Consolas,Menlo,'DejaVu Sans Mono',monospace;direction:ltr;text-align:left;tab-size:2;white-space:pre}
-#con{height:320px;overflow:auto;padding:10px 12px;font:13.5px/1.7 Consolas,Menlo,'DejaVu Sans Mono',monospace;direction:ltr;text-align:left;background:#0a0703}
-.ln{padding:3px 8px;border-bottom:1px solid rgba(255,255,255,.05);white-space:pre-wrap;word-break:break-word;color:#f4ecd8}
-.ln.warn{color:#ffd45a;background:rgba(255,189,46,.08)}
+textarea{width:100%;height:320px;resize:vertical;background:transparent;color:#b5ecff;border:0;outline:0;padding:14px;font:14px/1.7 Consolas,Menlo,'DejaVu Sans Mono',monospace;direction:ltr;text-align:left;tab-size:2;white-space:pre}
+#con{height:320px;overflow:auto;padding:10px 12px;font:13.5px/1.7 Consolas,Menlo,'DejaVu Sans Mono',monospace;direction:ltr;text-align:left;background:#03070a}
+.ln{padding:3px 8px;border-bottom:1px solid rgba(255,255,255,.05);white-space:pre-wrap;word-break:break-word;color:#d9e8f3}
+.ln.warn{color:#4fd4ff;background:rgba(0,191,255,.08)}
 .ln.err{color:#ff8a7a;background:rgba(255,107,94,.1)}
 .ln.info{color:#8fd0ff}
 .ln.num{color:#8be2a8}
 .empty{color:#7d7566;padding:20px 6px;text-align:center;font-family:inherit;direction:rtl}
 .app{padding:12px;min-height:70px;background:#fff;color:#111;direction:rtl;font-family:sans-serif}
 details{margin-top:12px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
-summary{cursor:pointer;padding:10px 14px;font-weight:800;font-size:14px;color:var(--accent);background:#120d04}
+summary{cursor:pointer;padding:10px 14px;font-weight:800;font-size:14px;color:var(--accent);background:#123b5d}
 iframe{width:100%;height:160px;border:0;background:#fff;display:block}
 .hint{margin-top:14px;font-size:13px;color:var(--muted)}
 .hint a{color:var(--accent);font-weight:800}
@@ -82,7 +82,7 @@ iframe{width:100%;height:160px;border:0;background:#fff;display:block}
    'فەنکشن':'function silaw(name) {\n  return "سڵاو " + name + "!";\n}\nconsole.log(silaw("کوردستان"));\nconsole.log(silaw("هەولێر"));',
    'ئەرەی (Array)':'const fruits = ["سێو", "پرتەقاڵ", "مۆز"];\nfruits.push("هەنار");\nconsole.log(fruits);\nconsole.log("درێژی:", fruits.length);\nconsole.log(fruits.map(f => f + " 🍎"));',
    'ئۆبجێکت':'const student = { name: "ئاسۆ", age: 19, skills: ["HTML", "CSS", "JS"] };\nconsole.log(student);\nconsole.log(student.skills.join(" + "));',
-   'گۆڕینی لاپەڕە (DOM)':'const app = document.getElementById("app");\napp.innerHTML = "<h2 style=\'color:#d98a00\'>سڵاو لە JavaScript!</h2>";\nlet n = 0;\nconst btn = document.createElement("button");\nbtn.textContent = "کلیک بکە";\nbtn.onclick = () => { n++; btn.textContent = "کلیک: " + n; console.log("کلیک", n); };\napp.appendChild(btn);',
+   'گۆڕینی لاپەڕە (DOM)':'const app = document.getElementById("app");\napp.innerHTML = "<h2 style=\'color:#008cc0\'>سڵاو لە JavaScript!</h2>";\nlet n = 0;\nconst btn = document.createElement("button");\nbtn.textContent = "کلیک بکە";\nbtn.onclick = () => { n++; btn.textContent = "کلیک: " + n; console.log("کلیک", n); };\napp.appendChild(btn);',
    'کات (setTimeout)':'console.log("دەستپێک");\nsetTimeout(() => console.log("دوای ١ چرکە ✓"), 1000);\nsetTimeout(() => console.log("دوای ٢ چرکە ✓✓"), 2000);',
    'هەڵە':'console.log("پێش هەڵە");\nlet x = 5;\nconsole.log(y); // y پێناسە نەکراوە'
   };

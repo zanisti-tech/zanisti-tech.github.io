@@ -3,38 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0b0804">
+<meta name="theme-color" content="#071a2e">
 <title>شوێنی تاقیکردنەوەی کۆد | زانستی تەکنەلۆژیا</title>
 <meta name="description" content="HTML و CSS و JavaScript بنووسە و ئەنجامەکەی ڕاستەوخۆ ببینە، بە کوردی لە زانستی تەکنەلۆژیا.">
 <link rel="canonical" href="https://zanisti-tech.github.io/playground.html">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="stylesheet" href="tabbar.css">
 <style>
-:root{--bg:#0b0804;--card:#18130a;--line:rgba(255,255,255,.09);--text:#fffcf5;--muted:#c9c0ae;--accent:#ffbd2e;--grad:linear-gradient(135deg,#ffd45a,#f0a020);--on:#1b1304}
+:root{--bg:#071a2e;--card:#16466d;--line:rgba(255,255,255,.09);--text:#f4f8fc;--muted:#a9c3da;--accent:#00bfff;--grad:linear-gradient(135deg,#4fd4ff,#0096d1);--on:#071a2e}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;min-height:100vh;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(11,8,4,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(7,26,46,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 header h2{font-size:17px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-header a{font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;border:1px solid rgba(255,189,46,.35);color:var(--accent)}
+header a{font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;border:1px solid rgba(0,191,255,.35);color:var(--accent)}
 .wrap{max-width:1100px;margin:0 auto;padding:18px 14px 30px}
 h1{font-size:clamp(24px,5.5vw,34px);font-weight:900;line-height:1.5}
 h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);font-size:14.5px;margin-bottom:12px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.btn{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 18px;border-radius:14px;font-weight:800;font-size:14px;border:1.5px solid rgba(255,189,46,.45);color:var(--accent);-webkit-tap-highlight-color:transparent;transition:.2s}
-.btn.run{background:var(--grad);color:var(--on);border-color:transparent;box-shadow:0 8px 22px rgba(255,189,46,.3)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 18px;border-radius:14px;font-weight:800;font-size:14px;border:1.5px solid rgba(0,191,255,.45);color:var(--accent);-webkit-tap-highlight-color:transparent;transition:.2s}
+.btn.run{background:var(--grad);color:var(--on);border-color:transparent;box-shadow:0 8px 22px rgba(0,191,255,.3)}
 .btn:active{transform:scale(.95)}
 select.btn{padding-inline:12px;background:var(--card)}
 .grid{display:grid;grid-template-columns:1fr;gap:12px}
 .ed{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.tabs{display:flex;background:#120d04;border-bottom:1px solid var(--line)}
+.tabs{display:flex;background:#123b5d;border-bottom:1px solid var(--line)}
 .tab{all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 4px;font-weight:800;font-size:13.5px;color:var(--muted);border-bottom:3px solid transparent;direction:ltr}
-.tab.on{color:var(--accent);border-bottom-color:var(--accent);background:rgba(255,189,46,.06)}
-textarea{display:none;width:100%;height:300px;resize:vertical;background:transparent;color:#ffe9b0;border:0;outline:0;padding:14px;font:14px/1.7 Consolas,Menlo,'DejaVu Sans Mono',monospace;direction:ltr;text-align:left;tab-size:2;white-space:pre}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent);background:rgba(0,191,255,.06)}
+textarea{display:none;width:100%;height:300px;resize:vertical;background:transparent;color:#b5ecff;border:0;outline:0;padding:14px;font:14px/1.7 Consolas,Menlo,'DejaVu Sans Mono',monospace;direction:ltr;text-align:left;tab-size:2;white-space:pre}
 textarea.on{display:block}
 .out{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:340px;display:flex;flex-direction:column}
-.out .lab{background:#120d04;color:var(--muted);font-size:12.5px;font-weight:700;padding:7px 14px}
+.out .lab{background:#123b5d;color:var(--muted);font-size:12.5px;font-weight:700;padding:7px 14px}
 iframe{flex:1;width:100%;min-height:320px;border:0;background:#fff}
 @media(min-width:900px){.grid{grid-template-columns:1fr 1fr}textarea{height:420px}iframe{min-height:420px}}
 </style>
@@ -50,7 +50,7 @@ iframe{flex:1;width:100%;min-height:320px;border:0;background:#fff}
 <header><h2>⚡ زانستی تەکنەلۆژیا</h2><a href="programming.html">← پرۆگرامسازی</a></header>
 <div class="wrap">
   <h1>💻 شوێنی <span>HTML و CSS</span></h1>
-  <p class="sub">کۆدەکەت بنووسە و ئەنجامەکە ڕاستەوخۆ دەبینیت. بۆ JavaScript: <a href="js-live.html" style="color:#ffbd2e;font-weight:800">JavaScript ڕاستەوخۆ ←</a></p>
+  <p class="sub">کۆدەکەت بنووسە و ئەنجامەکە ڕاستەوخۆ دەبینیت. بۆ JavaScript: <a href="js-live.html" style="color:#00bfff;font-weight:800">JavaScript ڕاستەوخۆ ←</a></p>
   <div class="bar">
     <button class="btn run" id="run">▶ جێبەجێکردن</button>
     <select class="btn" id="tpl" aria-label="نموونە">
@@ -72,8 +72,8 @@ iframe{flex:1;width:100%;min-height:320px;border:0;background:#fff}
 <script>
 (function(){
   var T={
-    hello:{html:'<h1>سڵاو دونیا! 👋</h1>\n<p>ئەمە یەکەم لاپەڕەی منە.</p>',css:'body{font-family:sans-serif;text-align:center;padding:40px;background:#fff8e1}\nh1{color:#d98a00}',js:''},
-    card:{html:'<div class="card">\n  <div class="avatar">Z</div>\n  <h2>زانستی تەکنەلۆژیا</h2>\n  <p>فێربوونی کۆد بە کوردی</p>\n  <button>دەست پێ بکە</button>\n</div>',css:'body{display:grid;place-items:center;min-height:90vh;margin:0;background:#0b0804;font-family:sans-serif}\n.card{background:#18130a;color:#fff;padding:30px;border-radius:24px;text-align:center;border:1px solid #ffbd2e55;box-shadow:0 20px 50px #ffbd2e22}\n.avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#ffd45a,#f0a020);color:#1b1304;font-size:34px;font-weight:900;display:grid;place-items:center;margin:0 auto 10px}\nbutton{background:#ffbd2e;border:0;padding:10px 24px;border-radius:12px;font-weight:700;cursor:pointer}',js:''}
+    hello:{html:'<h1>سڵاو دونیا! 👋</h1>\n<p>ئەمە یەکەم لاپەڕەی منە.</p>',css:'body{font-family:sans-serif;text-align:center;padding:40px;background:#e2f1fe}\nh1{color:#008cc0}',js:''},
+    card:{html:'<div class="card">\n  <div class="avatar">Z</div>\n  <h2>زانستی تەکنەلۆژیا</h2>\n  <p>فێربوونی کۆد بە کوردی</p>\n  <button>دەست پێ بکە</button>\n</div>',css:'body{display:grid;place-items:center;min-height:90vh;margin:0;background:#071a2e;font-family:sans-serif}\n.card{background:#16466d;color:#fff;padding:30px;border-radius:24px;text-align:center;border:1px solid #00bfff55;box-shadow:0 20px 50px #00bfff22}\n.avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#4fd4ff,#0096d1);color:#071a2e;font-size:34px;font-weight:900;display:grid;place-items:center;margin:0 auto 10px}\nbutton{background:#00bfff;border:0;padding:10px 24px;border-radius:12px;font-weight:700;cursor:pointer}',js:''}
   };
   var H=document.getElementById('html'),C=document.getElementById('css'),out=document.getElementById('out');
   function set(t){H.value=t.html||'';C.value=t.css||''; run(); save();}

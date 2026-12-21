@@ -3,30 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0b0804">
+<meta name="theme-color" content="#071a2e">
 <meta name="robots" content="noindex, follow">
 <title>بڕوانامە | زانستی تەکنەلۆژیا</title>
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="stylesheet" href="tabbar.css">
 <style>
-:root{--bg:#0b0804;--card:#18130a;--line:rgba(255,255,255,.09);--text:#fffcf5;--muted:#c9c0ae;--accent:#ffbd2e;--grad:linear-gradient(135deg,#ffd45a,#f0a020);--on:#1b1304}
+:root{--bg:#071a2e;--card:#16466d;--line:rgba(255,255,255,.09);--text:#f4f8fc;--muted:#a9c3da;--accent:#00bfff;--grad:linear-gradient(135deg,#4fd4ff,#0096d1);--on:#071a2e}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.9;min-height:100vh;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
 header h2{font-size:17px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-header a{font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;border:1px solid rgba(255,189,46,.35);color:var(--accent)}
+header a{font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;border:1px solid rgba(0,191,255,.35);color:var(--accent)}
 .wrap{max-width:760px;margin:0 auto;padding:24px 16px 30px;text-align:center}
 h1{font-size:clamp(24px,5.5vw,34px);font-weight:900}
 h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .msg{color:var(--muted);margin:8px 0 16px}
-.form{background:var(--card);border:1px solid rgba(255,189,46,.3);border-radius:20px;padding:16px;margin:14px 0}
-.form input{width:100%;background:#0f0a03;border:1.5px solid rgba(255,189,46,.4);border-radius:14px;color:var(--text);font:inherit;font-size:17px;padding:11px 14px;text-align:center;outline:0}
-.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;margin:10px 4px 0;padding:12px 26px;border-radius:15px;background:var(--grad);color:var(--on);font-weight:900;font-size:15.5px;box-shadow:0 10px 26px rgba(255,189,46,.3)}
-.btn.o{background:transparent;color:var(--accent);border:1.5px solid rgba(255,189,46,.5);box-shadow:none}
+.form{background:var(--card);border:1px solid rgba(0,191,255,.3);border-radius:20px;padding:16px;margin:14px 0}
+.form input{width:100%;background:#0a2239;border:1.5px solid rgba(0,191,255,.4);border-radius:14px;color:var(--text);font:inherit;font-size:17px;padding:11px 14px;text-align:center;outline:0}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-block;margin:10px 4px 0;padding:12px 26px;border-radius:15px;background:var(--grad);color:var(--on);font-weight:900;font-size:15.5px;box-shadow:0 10px 26px rgba(0,191,255,.3)}
+.btn.o{background:transparent;color:var(--accent);border:1.5px solid rgba(0,191,255,.5);box-shadow:none}
 .btn:active{transform:scale(.96)}
-canvas{width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,189,46,.35);box-shadow:0 20px 50px rgba(0,0,0,.5);margin-top:8px}
-.lock{background:var(--card);border:1px dashed rgba(255,189,46,.45);border-radius:20px;padding:26px 16px}
+canvas{width:100%;height:auto;border-radius:16px;border:1px solid rgba(0,191,255,.35);box-shadow:0 20px 50px rgba(0,0,0,.5);margin-top:8px}
+.lock{background:var(--card);border:1px dashed rgba(0,191,255,.45);border-radius:20px;padding:26px 16px}
 .lock .big{font-size:54px}
 .pbar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:12px auto;max-width:340px}
 .pbar i{display:block;height:100%;background:var(--grad);border-radius:99px}
@@ -65,24 +65,24 @@ canvas{width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,189,4
   function star(x,y,s){cx.beginPath();cx.moveTo(x,y-s);cx.quadraticCurveTo(x+s*.15,y-s*.15,x+s,y);cx.quadraticCurveTo(x+s*.15,y+s*.15,x,y+s);cx.quadraticCurveTo(x-s*.15,y+s*.15,x-s,y);cx.quadraticCurveTo(x-s*.15,y-s*.15,x,y-s);cx.fill();}
   function draw(){
     var W=1600,H=1130;
-    var bg=cx.createRadialGradient(W/2,H*.4,100,W/2,H/2,W*.75); bg.addColorStop(0,'#1d150a'); bg.addColorStop(1,'#060504'); cx.fillStyle=bg; cx.fillRect(0,0,W,H);
-    var g=cx.createLinearGradient(0,0,W,H); g.addColorStop(0,'#fff1b0'); g.addColorStop(.4,'#ffc83d'); g.addColorStop(.75,'#e5951a'); g.addColorStop(1,'#a9650d');
+    var bg=cx.createRadialGradient(W/2,H*.4,100,W/2,H/2,W*.75); bg.addColorStop(0,'#0b161c'); bg.addColorStop(1,'#060504'); cx.fillStyle=bg; cx.fillRect(0,0,W,H);
+    var g=cx.createLinearGradient(0,0,W,H); g.addColorStop(0,'#c4f0ff'); g.addColorStop(.4,'#33c9ff'); g.addColorStop(.75,'#0a9fd6'); g.addColorStop(1,'#00709e');
     cx.strokeStyle=g; cx.lineWidth=10; cx.strokeRect(40,40,W-80,H-80);
     cx.lineWidth=2.5; cx.strokeRect(66,66,W-132,H-132);
     cx.fillStyle=g; star(66,66,26); star(W-66,66,26); star(66,H-66,26); star(W-66,H-66,26);
     cx.textAlign='center'; cx.direction='rtl'; cx.textBaseline='alphabetic';
-    cx.fillStyle='#e9c778'; cx.font='500 30px Arial'; cx.fillText('SCIENCE OF TECHNOLOGY',W/2,170);
+    cx.fillStyle='#8cc9e6'; cx.font='500 30px Arial'; cx.fillText('SCIENCE OF TECHNOLOGY',W/2,170);
     cx.fillStyle=g; cx.font='900 80px '+F; cx.fillText('زانستی تەکنەلۆژیا',W/2,265);
     cx.font='900 100px '+F; cx.fillText('بڕوانامەی تەواوکردن',W/2,430);
-    cx.fillStyle='#c9c0ae'; cx.font='500 40px '+F; cx.fillText('ئەم بڕوانامەیە دەدرێت بە',W/2,540);
-    var name=(nm.value.trim()||'ناوی تۆ'); cx.fillStyle='#fffcf5'; var fs=110; cx.font='900 '+fs+'px '+F;
+    cx.fillStyle='#a9c3da'; cx.font='500 40px '+F; cx.fillText('ئەم بڕوانامەیە دەدرێت بە',W/2,540);
+    var name=(nm.value.trim()||'ناوی تۆ'); cx.fillStyle='#f4f8fc'; var fs=110; cx.font='900 '+fs+'px '+F;
     while(cx.measureText(name).width>1150&&fs>50){fs-=4;cx.font='900 '+fs+'px '+F}
     cx.fillText(name,W/2,690);
     cx.strokeStyle=g; cx.lineWidth=3; cx.beginPath(); cx.moveTo(W/2-420,725); cx.lineTo(W/2+420,725); cx.stroke();
-    cx.fillStyle='#c9c0ae'; cx.font='500 40px '+F; cx.fillText('بۆ تەواوکردنی هەموو وانەکانی کۆرسی',W/2,810);
+    cx.fillStyle='#a9c3da'; cx.font='500 40px '+F; cx.fillText('بۆ تەواوکردنی هەموو وانەکانی کۆرسی',W/2,810);
     cx.fillStyle=g; cx.font='900 92px '+F; cx.fillText(NAMES[id],W/2,925);
     var d=new Date(); var dt=d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0');
-    cx.fillStyle='#e9c778'; cx.font='500 34px Arial'; cx.fillText(dt+'  ·  zanisti-tech.github.io',W/2,1030);
+    cx.fillStyle='#8cc9e6'; cx.font='500 34px Arial'; cx.fillText(dt+'  ·  zanisti-tech.github.io',W/2,1030);
     document.getElementById('dl').href=cv.toDataURL('image/png');
   }
   function go(){ draw(); }
