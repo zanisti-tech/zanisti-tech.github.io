@@ -26,13 +26,14 @@ h1 span{background:linear-gradient(135deg,#ffd45a,#f0a020);-webkit-background-cl
 <script src="header.js"></script>
 <div class="wrap">
   <h1>🤖 <span>یاریدەدەری فێربوون</span></h1>
-  <p class="sub">پرسیارێک بکە و لە هەموو ٢٤٨+ وانەکاندا وەڵامەکەت دەدۆزمەوە.</p>
+  <p class="sub">پرسیارێک بکە و یاریدەدەرەکە بە AI وەڵامت دەداتەوە.</p>
   <div id="sheet"></div>
 </div>
+<script src="cloud.js"></script>
 <script src="assistant.js"></script>
 <script>
   var m=document.getElementById('sheet'); m.innerHTML=ZTA.shell;
-  var P=ZTA.panel({mount:m,greeting:'سڵاو 👋 پرسیارێک بنووسە، وەک «DNS چییە؟» یان «چۆن فەنکشن دروست دەکەم؟». لە وانەکاندا دەگەڕێم و بەشی پەیوەندیدار و لینکی وانەکەت نیشان دەدەم.',
+  var P=ZTA.panel({mount:m,greeting:'سڵاو 👋 پرسیارێک بنووسە، وەک «DNS چییە؟» یان «جیاوازی let و const چییە؟». دەبێت بچیتە ژوورەوە.',
     quick:[['DNS چییە؟',function(){P.ask('DNS چییە');return null}],['Flexbox',function(){P.ask('Flexbox');return null}],['فەنکشن لە Python',function(){P.ask('فەنکشن Python');return null}],['IP address',function(){P.ask('IP address');return null}],['Neural Network',function(){P.ask('Neural Network');return null}]]});
   var q=new URLSearchParams(location.search).get('q'); if(q) P.ask(q);
 </script>
