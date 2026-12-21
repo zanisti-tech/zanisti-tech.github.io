@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "technology-knowledge-v16";
+const CACHE_NAME = "technology-knowledge-v17";
 
 const FILES_TO_CACHE = [
   "./",
@@ -86,12 +86,20 @@ self.addEventListener("fetch", (event) => {
   // لاپەڕەکان: سەرەتا ئینتەرنێت (هەمیشە نوێ)، ئەگەر نەبوو کاش
   if (req.mode === "navigate") {
     event.respondWith(
-      fetch(req).then(save).catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
+      fetch(req, { cache: "no-cache" }).then(save).catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
     );
     return;
   }
 
-  // وێنە و CSS و JS و وانەکان: لە کاشەوە زوو، و لە پشتەوە نوێ دەکرێتەوە
+  // JS و CSS و JSON: سەرەتا ئینتەرنێت (هەمیشە نوێ)، ئەگەر نەبوو کاش
+  if (/\.(js|css|json|md)$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(req, { cache: "no-cache" }).then(save).catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // وێنە و فۆنت: لە کاشەوە زوو، و لە پشتەوە نوێ دەکرێتەوە
   event.respondWith(
     caches.match(req).then((cached) => {
       const fresh = fetch(req).then(save).catch(() => cached);

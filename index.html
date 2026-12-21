@@ -131,6 +131,33 @@
   <div class="tracks" id="tracks"></div>
 </section>
 
+<!-- ========== TOOLS ========== -->
+<section class="container section" id="tools">
+  <header class="section-head reveal">
+    <h2>ئامراز و تایبەتمەندییەکان</h2>
+    <p>هەموو شتێک بۆ فێربوونی باشتر، لە یەک شوێن.</p>
+  </header>
+  <div class="zt-tools">
+    <a href="account.html"><i>👤</i><b>هەژمار و هاوکاتکردن</b><small>پێشکەوتن لە هەموو ئامێرێک</small></a>
+    <a href="projects.html"><i>🛠️</i><b>پڕۆژەی کرداری</b><small>٩ پڕۆژە، ٧ هەنگاوی</small></a>
+    <a href="library.html"><i>📖</i><b>کتێبخانە و چیتشیت</b><small>سەرچاوەی ئازاد</small></a>
+    <a href="videos.html"><i>🎬</i><b>ڤیدیۆ</b><small>فێربوون بە ڤیدیۆ</small></a>
+    <a href="assistant.html"><i>🤖</i><b>یاریدەدەر</b><small>پرسیار بکە لە وانەکان</small></a>
+    <a href="playground.html"><i>▶️</i><b>تاقیگە</b><small>HTML, CSS و JavaScript</small></a>
+    <a href="certificate.html"><i>🎓</i><b>بڕوانامە</b><small>دوای تەواوکردن</small></a>
+    <a href="search.html"><i>🔎</i><b>گەڕان</b><small>لە هەموو وانەکان</small></a>
+  </div>
+</section>
+<style>
+.zt-tools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.zt-tools{grid-template-columns:repeat(4,1fr)}}
+.zt-tools a{display:block;text-decoration:none;color:inherit;background:#120d04;border:1px solid rgba(255,189,46,.28);border-radius:18px;padding:14px;transition:.25s}
+.zt-tools a:hover{transform:translateY(-3px);border-color:#ffbd2e}
+.zt-tools i{font-style:normal;font-size:28px;display:block}
+.zt-tools b{display:block;font-size:14.5px;font-weight:900;margin-top:2px}
+.zt-tools small{display:block;color:#c9c0ae;font-size:12px;line-height:1.5}
+</style>
+
 <!-- ========== ROADMAP ========== -->
 <section class="container section" id="path">
   <header class="section-head reveal">
