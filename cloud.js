@@ -1,6 +1,7 @@
 /* پەیوەندی بە Supabase: هەژمار، هاوکاتکردنی پێشکەوتن، پرسیار و وەڵام.
    تەنها کلیلی گشتی لێرەیە؛ ئاسایش لە سیاسەتەکانی RLS ی داتابەیسدایە. */
 (function(){
+  if(window.ZCloud) return;
   var URL_='https://zmokluibqbxhfuxtfjkx.supabase.co', KEY='sb_publishable_NBBgKyQkJZCnXbteUzjFmg_nTxtWXTE';
   var Z={ready:null,sb:null};
   Z.ready=new Promise(function(res,rej){
@@ -32,4 +33,22 @@
     });
   };
   window.ZCloud=Z;
+
+  /* هاوکاتکردنی خۆکار: ئەگەر چووبیتە ژوورەوە، هەموو شتێک پاشەکەوت دەکرێت و لە هەر ئامێرێک دەگەڕێتەوە */
+  var hasSess=false;
+  try{for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)))hasSess=true}}catch(e){}
+  if(hasSess){
+    var t=null,busy=false;
+    function push(){ if(busy)return; busy=true; Z.sync().catch(function(){}).then(function(){busy=false}) }
+    try{
+      var orig=Storage.prototype.setItem;
+      Storage.prototype.setItem=function(k,v){ orig.call(this,k,v); if(this===localStorage&&RX.test(k)){clearTimeout(t);t=setTimeout(push,2500)} };
+    }catch(e){}
+    document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'){clearTimeout(t);push()} });
+    var key='zt-autosync-'+location.pathname, before=JSON.stringify(Z.local());
+    Z.sync().then(function(){
+      /* ئەگەر داتای نوێ لە ئامێرێکی تر هاتبوو، یەکجار پەڕەکە نوێ دەکەینەوە */
+      if(JSON.stringify(Z.local())!==before && !sessionStorage.getItem(key)){ sessionStorage.setItem(key,'1'); location.reload() }
+    }).catch(function(){});
+  }
 })();

@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "technology-knowledge-v17";
+const CACHE_NAME = "technology-knowledge-v20";
 
 const FILES_TO_CACHE = [
   "./",
