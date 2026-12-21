@@ -85,6 +85,7 @@
 
   /* ---------- lesson-page floating assistant ---------- */
   A.mountLesson=function(){
+    if(window.__ztaMounted)return; window.__ztaMounted=1;
     addCss();
     var fab=document.createElement('button');fab.className='zta-fab';fab.setAttribute('aria-label','یاریدەدەر');fab.textContent='🤖';
     var sh=document.createElement('div');sh.className='zta-sheet';sh.innerHTML='<div class="zta-h"><span>🤖 یاریدەدەری وانە</span><button aria-label="داخستن">✕</button></div>'+A.shell;
@@ -120,12 +121,37 @@
         if(o.right){bt.classList.add('ok');P.say('🎉 ڕاستە!')}else{bt.classList.add('no');var r=l.quiz.opts.filter(function(x){return x.right})[0];P.say('وەڵامی ڕاست: <b>'+esc(r.text)+'</b>')}};d.appendChild(bt)});
       return d.innerHTML?(function(){var w=document.createElement('div');w.className='zta-m bot';w.appendChild(d);document.querySelector('.zta-sheet .zta-b').appendChild(w);document.querySelector('.zta-sheet .zta-b').scrollTop=1e6;return null})():null;
     }
+    var inLesson=!!document.getElementById('lessonContent');
     fab.onclick=function(){
+      if(fab.__moved){fab.__moved=false;return}
       sh.classList.add('on'); fab.style.display='none';
-      if(!P) P=A.panel({mount:sh,scope:text,greeting:'سڵاو 👋 هەر پرسیارێکت هەیە لەسەر ئەم وانەیە یان تەکنەلۆژیا بیپرسە.',
-        quick:[['📝 کورتەی وانە',summary],['🔑 وشە گرنگەکان',terms],['💻 نموونەکان',examples],['🧪 تاقیم بکەرەوە',quiz]]});
+      if(!P) P=A.panel({mount:sh,scope:inLesson?text:null,
+        greeting:inLesson?'سڵاو 👋 هەر پرسیارێکت هەیە لەسەر ئەم وانەیە یان تەکنەلۆژیا بیپرسە.':'سڵاو 👋 هەر پرسیارێکت هەیە لەسەر پرۆگرامسازی، کۆمپیوتەر، AI یان تۆڕ بیپرسە.',
+        quick:inLesson?[['📝 کورتەی وانە',summary],['🔑 وشە گرنگەکان',terms],['💻 نموونەکان',examples],['🧪 تاقیم بکەرەوە',quiz]]
+          :[['DNS چییە؟',function(){P.ask('DNS چییە');return null}],['let و const',function(){P.ask('جیاوازی let و const چییە');return null}],['API چییە؟',function(){P.ask('API چییە');return null}],['SQL چییە؟',function(){P.ask('SQL چییە');return null}]]});
     };
+    /* ڕاکێشان: بەکارهێنەر دەتوانێت دوگمەکە بۆ هەر شوێنێک ببات، و لە نزیکترین لێوی چەپ یان ڕاست دەلکێت */
+    (function(){
+      var KEY='zt-fab-pos', sz=54, m=10;
+      function clamp(y){return Math.max(m+60,Math.min(window.innerHeight-sz-m,y))}
+      function place(side,y){fab.style.top=clamp(y)+'px';fab.style.bottom='auto';fab.style.transition='left .25s,right .25s';
+        if(side==='l'){fab.style.left=m+'px';fab.style.right='auto'}else{fab.style.right=m+'px';fab.style.left='auto'}}
+      try{var p=JSON.parse(localStorage.getItem(KEY)||'null'); if(p&&typeof p.y==='number') place(p.side,p.y*window.innerHeight)}catch(e){}
+      var drag=null;
+      fab.style.touchAction='none';
+      fab.addEventListener('pointerdown',function(e){var r=fab.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top,sx:e.clientX,sy:e.clientY,on:false};try{fab.setPointerCapture(e.pointerId)}catch(x){}});
+      fab.addEventListener('pointermove',function(e){ if(!drag)return;
+        if(!drag.on&&Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)<8)return;
+        drag.on=true; fab.style.transition='none'; fab.style.animation='none'; fab.style.right='auto'; fab.style.bottom='auto';
+        fab.style.left=Math.max(m,Math.min(window.innerWidth-sz-m,e.clientX-drag.dx))+'px'; fab.style.top=clamp(e.clientY-drag.dy)+'px'; e.preventDefault()});
+      function end(){ if(!drag)return; var d=drag; drag=null; if(!d.on)return; fab.__moved=true; setTimeout(function(){fab.__moved=false},350);
+        var r=fab.getBoundingClientRect(), side=(r.left+sz/2)<window.innerWidth/2?'l':'r', y=r.top;
+        place(side,y); try{localStorage.setItem(KEY,JSON.stringify({side:side,y:clamp(y)/window.innerHeight}))}catch(e){} }
+      fab.addEventListener('pointerup',end); fab.addEventListener('pointercancel',end);
+      window.addEventListener('resize',function(){try{var p=JSON.parse(localStorage.getItem(KEY)||'null'); if(p)place(p.side,p.y*window.innerHeight)}catch(e){}});
+    })();
     sh.querySelector('.zta-h button').onclick=function(){sh.classList.remove('on');fab.style.display=''};
   };
+  A.mountFloating=A.mountLesson;
   window.ZTA=A;
 })();
