@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "technology-knowledge-v23";
+const CACHE_NAME = "technology-knowledge-v24";
 
 const FILES_TO_CACHE = [
   "./",
@@ -40,7 +40,8 @@ const FILES_TO_CACHE = [
   "./welcome.js",
   "./certificate.html",
   "./profile.html",
-  "./img/hero-brain.svg",
+  "./img/hero-photo.jpg",
+  "./img/field-quiz.svg",
   "./img/quiz-programming.svg",
   "./img/quiz-computer.svg",
   "./img/quiz-ai.svg",

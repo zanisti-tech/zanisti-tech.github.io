@@ -62,17 +62,19 @@ function render(){
       desc:'لە مێژوو و ML تا Neural Network و LLM و Agent، لەگەڵ کۆدی Python و پڕۆژەی کۆتایی.', parts:[by('ai')] },
     { key:'network', icon:'📡', title:'تۆڕ و ئینتەرنێت', cover:'img/quiz-network.svg', href:'course.html?c=network', c:'#0096d1',
       desc:'IP و DNS و Subnetting و Routing و Firewall و VPN و ئاسایش، تا دیزاینی تۆڕی ڕێکخراوە.', parts:[by('network')] }
+    ,{ key:'quiz', icon:'🎯', title:'خۆت تاقی بکەرەوە', cover:'img/field-quiz.svg', href:'quizzes.html', c:'#8fe3ff', quiz:true,
+      desc:'تاقیکردنەوەی خێرا بۆ هەموو بوارەکان: بزانە چەندت فێر بووە.', parts:[] }
   ];
   document.getElementById('tracks').innerHTML = FIELDS.map(f => {
     const tot = f.parts.reduce((a,t)=>a+t.total,0), n = f.parts.reduce((a,t)=>a+t.n,0);
-    const p = Math.round(n/tot*100);
+    const p = tot?Math.round(n/tot*100):0;
     const chips = f.parts.length>1 ? '<div class="f-chips">'+f.parts.map(t=>'<a href="'+t.href+'" data-id="'+t.id+'" class="f-chip'+(t.n>=t.total?' ok':'')+'">'+t.icon+' '+t.title+'<small>'+t.total+'</small></a>').join('')+'</div>' : '';
     return '<article class="field reveal" data-ico="'+f.icon+'" style="--c:'+f.c+'">'
       + '<div class="f-cover"><img src="'+f.cover+'" alt="" loading="lazy" width="400" height="240"><span class="f-ico">'+f.icon+'</span></div>'
       + '<div class="f-body"><h3><a class="f-link" href="'+f.href+'" data-id="'+f.key+'">'+f.title+'</a></h3>'
       + '<p>'+f.desc+'</p>'
-      + '<div class="f-stats"><span>📚 '+(f.parts.length>1?f.parts.length+' کۆرس · ':'')+tot+' وانە</span><span>'+(n?n+' تەواو · '+p+'٪':'دەست پێ بکە ←')+'</span></div>'
-      + '<div class="bar"><i style="width:'+p+'%"></i></div>'+chips+'</div></article>';
+      + (f.quiz?'<div class="f-stats"><span>📝 چەندین پرسیار</span><span>دەست پێ بکە ←</span></div>':'<div class="f-stats"><span>📚 '+(f.parts.length>1?f.parts.length+' کۆرس · ':'')+tot+' وانە</span><span>'+(n?n+' تەواو · '+p+'٪':'دەست پێ بکە ←')+'</span></div>'
+      + '<div class="bar"><i style="width:'+p+'%"></i></div>')+chips+'</div></article>';
   }).join('');
 
   // remember which course was opened last
