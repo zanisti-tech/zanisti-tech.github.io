@@ -58,13 +58,19 @@ $('tl').onclick=function(){setMode('l')};$('ts').onclick=function(){setMode('s')
 $('go').onclick=function(){
   var e=$('em').value.trim(),p=$('pw').value; if(!e||p.length<8)return say('ئیمەیڵ و پاسۆردی ٨ پیت بنووسە');
   say('...',1);
-  ZCloud.ready.then(function(sb){
-    return mode=='s'?sb.auth.signUp({email:e,password:p,options:{data:{name:$('nm').value.trim()||'فێرخواز'}}}):sb.auth.signInWithPassword({email:e,password:p});
-  }).then(function(r){
-    if(r.error)return say(r.error.message);
-    if(mode=='s'&&!r.data.session)return say('ئیمەیڵێکت بۆ نێردرا. دووپاتی بکەرەوە و پاشان بچۆ ژوورەوە.',1);
+  var SB='https://zmokluibqbxhfuxtfjkx.supabase.co';
+  function tr(m){m=String(m||'');if(/invalid login/i.test(m))return 'ئیمەیڵ یان پاسۆرد هەڵەیە';if(/rate limit/i.test(m))return 'هەوڵی زۆر. دواتر هەوڵ بدەرەوە';if(/failed to fetch|network/i.test(m))return 'ئینتەرنێت نییە';return m}
+  function login(sb){return sb.auth.signInWithPassword({email:e,password:p}).then(function(r){
+    if(r.error)return say(tr(r.error.message));
     view(r.data.user);say('بەخێربێیت ✅',1);
-  }).catch(function(x){say(x.message)});
+    ZCloud.sync().catch(function(){});
+  })}
+  ZCloud.ready.then(function(sb){
+    if(mode!='s')return login(sb);
+    return fetch(SB+'/functions/v1/signup',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_NBBgKyQkJZCnXbteUzjFmg_nTxtWXTE'},body:JSON.stringify({email:e,password:p,name:$('nm').value.trim()})})
+      .then(function(r){return r.json().then(function(j){return {s:r.status,j:j}})})
+      .then(function(x){ if(x.s==409){setMode('l');return say(x.j.error)} if(x.s>=400)return say(x.j.error||'هەڵە'); return login(sb)});
+  }).catch(function(x){say(tr(x.message))});
 };
 $('sy').onclick=function(){say('...',1);ZCloud.sync().then(function(n){say('هاوکات کرا ✅ ('+n+' تۆمار)',1)}).catch(function(x){say(x.message||'هەڵە')})};
 $('lo').onclick=function(){ZCloud.ready.then(function(sb){return sb.auth.signOut()}).then(function(){view(null);say('')})};
