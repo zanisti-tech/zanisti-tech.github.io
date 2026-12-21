@@ -67,7 +67,7 @@ function render(){
     const tot = f.parts.reduce((a,t)=>a+t.total,0), n = f.parts.reduce((a,t)=>a+t.n,0);
     const p = Math.round(n/tot*100);
     const chips = f.parts.length>1 ? '<div class="f-chips">'+f.parts.map(t=>'<a href="'+t.href+'" data-id="'+t.id+'" class="f-chip'+(t.n>=t.total?' ok':'')+'">'+t.icon+' '+t.title+'<small>'+t.total+'</small></a>').join('')+'</div>' : '';
-    return '<article class="field reveal" style="--c:'+f.c+'">'
+    return '<article class="field reveal" data-ico="'+f.icon+'" style="--c:'+f.c+'">'
       + '<div class="f-cover"><img src="'+f.cover+'" alt="" loading="lazy" width="400" height="240"><span class="f-ico">'+f.icon+'</span></div>'
       + '<div class="f-body"><h3><a class="f-link" href="'+f.href+'" data-id="'+f.key+'">'+f.title+'</a></h3>'
       + '<p>'+f.desc+'</p>'
