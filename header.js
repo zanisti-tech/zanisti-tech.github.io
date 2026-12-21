@@ -18,6 +18,14 @@
    +'<div class="zt-act"><a class="zt-ic" href="'+r+'search.html" aria-label="گەڕان">'+ic.search+'</a><a class="zt-ic" href="'+r+'profile.html" aria-label="پڕۆفایل">'+ic.user+'</a></div></div>'
    +'<nav class="zt-nav" aria-label="مینیو">'+links.map(function(l){return '<a href="'+r+l[1]+'"'+(l[1]===page?' class="on"':'')+'>'+l[0]+'</a>'}).join('')+'</nav>';
   document.body.insertBefore(h,document.body.firstChild);
+  /* یاریدەدەری لەسەر شاشە لەسەر هەموو پەڕەکان (جگە لە پەڕەی یاریدەدەر خۆی) */
+  try{
+    if(!inLearn && page!=='assistant.html' && page!=='admin.html' && !window.__ztaMounted){
+      var a=document.createElement('script'); a.src=r+'assistant.js';
+      a.onload=function(){ if(window.ZTA) ZTA.mountFloating() };
+      document.head.appendChild(a);
+    }
+  }catch(e){}
   /* ئەگەر بەکارهێنەر چووبێتە ژوورەوە، هاوکاتکردنی خۆکار لەسەر هەموو پەڕەکان کار بکە */
   try{
     var on=false; for(var i=0;i<localStorage.length;i++){ if(/^sb-.*-auth-token$/.test(localStorage.key(i))) on=true }
