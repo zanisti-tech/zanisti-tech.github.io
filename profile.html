@@ -65,6 +65,13 @@ h3.st{font-size:18px;font-weight:800;margin:22px 0 10px}
 .btn:active{transform:scale(.95)}
 .toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--grad);color:var(--on);font-weight:800;padding:10px 22px;border-radius:99px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
+.acct{background:var(--card,#123b5d);border:1px solid rgba(0,191,255,.3);border-radius:18px;padding:14px;margin:14px 0}
+.acct p{color:#a9c3da;font-size:14px;margin-bottom:10px}
+.acct .ar{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+.acct .ar span{color:#a9c3da;min-width:78px}.acct .ar b{flex:1;min-width:0;overflow-wrap:anywhere}
+.acct .mini{all:unset;cursor:pointer;font-size:12px;font-weight:800;padding:3px 12px;border-radius:99px;border:1px solid #00bfff;color:#4fd4ff}
+.acct input{width:100%;box-sizing:border-box;margin:10px 0 0;background:#071a2e;border:1.5px solid rgba(0,191,255,.4);border-radius:12px;color:#f4f8fc;font:inherit;padding:9px 12px;outline:0}
+.acct .hint{font-size:13px;font-weight:800;margin-top:8px;min-height:16px}
 </style>
 <link rel="stylesheet" href="header.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,10 +86,23 @@ h3.st{font-size:18px;font-weight:800;margin:22px 0 10px}
 <div class="wrap">
   <section class="me">
     <div class="av" id="av" title="گۆڕینی وێنە"><span id="avE">🧑‍💻</span><small>✎</small></div>
-    <input class="name" id="nm" maxlength="30" placeholder="ناوی خۆت بنووسە..." aria-label="ناو">
+    <div class="name" id="nm" style="font-size:22px;font-weight:900;text-align:center;border:0;background:none"></div>
     <div><span class="lvl" id="lvl">ئاست: دەستپێک</span></div>
     <div class="xp"><div class="t"><span id="xpL">٠ خاڵ</span><span id="xpN"></span></div><div class="b"><i id="xpB"></i></div></div>
     <div class="picker" id="pk"></div>
+  </section>
+
+
+  <section class="acct" id="acct">
+    <div id="acG"><p>هەژمارت نییە یان نەچوویتە ژوورەوە. هەژمار پێشکەوتنەکانت لە هەموو ئامێرێک پاشەکەوت دەکات.</p><a class="btn" href="account.html" style="text-decoration:none;display:inline-block">چوونەژوورەوە / دروستکردنی هەژمار</a></div>
+    <div id="acU" style="display:none">
+      <div class="ar"><span>👤 ناو</span><b id="acN"></b><button class="mini" id="acNe">گۆڕین</button></div>
+      <div class="ar"><span>✉️ ئیمەیڵ</span><b id="acE" dir="ltr"></b></div>
+      <div class="ar"><span>🔑 پاسۆرد</span><b dir="ltr">••••••••</b><button class="mini" id="acPe">گۆڕین</button></div>
+      <div id="acPf" style="display:none"><input id="acPn" type="password" placeholder="پاسۆردی نوێ (٨ پیت یان زیاتر)" autocomplete="new-password"><button class="btn" id="acPs">پاشەکەوتکردن</button></div>
+      <button class="btn d" id="acOut" style="margin-top:12px">دەرچوون</button>
+    </div>
+    <div class="hint" id="acM"></div>
   </section>
 
   <div class="stats">
@@ -97,19 +117,9 @@ h3.st{font-size:18px;font-weight:800;margin:22px 0 10px}
   <h3 class="st">🏅 نیشانەکان</h3>
   <div class="badges" id="badges"></div>
 
-  <h3 class="st">☁️ بردنی پێشکەوتن بۆ ئامێرێکی تر</h3>
-  <div class="sync">
-    <p>پێشکەوتنەکەت لەسەر هەمان ئامێر پاشەکەوت دەکرێت. بۆ ئەوەی لە مۆبایل یان کۆمپیوتەرێکی تر بەردەوام بیت: <b>کۆدی پاشەکەوت</b> دروست بکە، کۆپی بکە، و لە ئامێرەکەی تر لێرە بیچەسپێنە.</p>
-    <textarea id="code" placeholder="کۆدی پاشەکەوت لێرە دەردەکەوێت یان بیچەسپێنە..." spellcheck="false"></textarea>
-    <div class="row">
-      <button class="btn" id="exp">📤 دروستکردنی کۆد</button>
-      <button class="btn o" id="cp">📋 کۆپی</button>
-      <button class="btn o" id="imp">📥 هێنان</button>
-      <button class="btn d" id="rst">🗑️ سفرکردنەوە</button>
-    </div>
-  </div>
 </div>
 <div class="toast" id="toast"></div>
+<script src="cloud.js"></script>
 <script>
 (function(){
   var T=[['html','🌐','HTML',30],['css','🎨','CSS',12],['javascript','⚡','JavaScript',13],['python','🐍','Python',13],['sql','🗄️','SQL',10],['php','🐘','PHP',10],['ai','🧠','زیرەکی دەستکرد',30],['network','📡','تۆڕ و ئینتەرنێت',30],['computer','🖥️','کۆمپیوتەر',100]];
@@ -148,31 +158,25 @@ h3.st{font-size:18px;font-weight:800;margin:22px 0 10px}
   // identity
   function get(k,d){try{return localStorage.getItem(k)||d}catch(e){return d}}
   function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  $('nm').value=get('zt-cert-name',''); $('avE').textContent=get('zt-avatar',AV[0]);
-  $('nm').addEventListener('input',function(){set('zt-cert-name',this.value)});
+  $('avE').textContent=get('zt-avatar',AV[0]);
+  $('nm').textContent=get('zt-cert-name','')||'میوان';
   $('pk').innerHTML=AV.map(function(a){return '<button type="button">'+a+'</button>'}).join('');
   $('av').onclick=function(){$('pk').classList.toggle('on')};
   [].forEach.call($('pk').children,function(b){ if(b.textContent===$('avE').textContent) b.classList.add('sel'); b.onclick=function(){$('avE').textContent=b.textContent;set('zt-avatar',b.textContent);[].forEach.call($('pk').children,function(x){x.classList.toggle('sel',x===b)});$('pk').classList.remove('on')}});
-  // sync code
-  function keys(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^(course:|ztComputer|programmingHTML|zt-cert-name|zt-avatar)/.test(k)) o[k]=localStorage.getItem(k)}return o}
-  function enc(o){return 'ZT1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
-  function dec(s){s=s.trim(); if(s.indexOf('ZT1.')!==0) throw 0; return JSON.parse(decodeURIComponent(escape(atob(s.slice(4)))))}
-  $('exp').onclick=function(){$('code').value=enc(keys());toast('کۆدەکە دروست کرا ✓')};
-  $('cp').onclick=function(){var v=$('code').value||enc(keys());$('code').value=v;
-    if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(v).then(function(){toast('کۆپی کرا ✓')},function(){$('code').select();document.execCommand('copy');toast('کۆپی کرا ✓')});
-    else{$('code').select();try{document.execCommand('copy')}catch(e){}toast('کۆپی کرا ✓')}};
-  $('imp').onclick=function(){
-    try{var o=dec($('code').value); var n=0;
-      for(var k in o){ if(!/^(course:|ztComputer|programmingHTML|zt-cert-name|zt-avatar)/.test(k)) continue;
-        if(/^(course:|ztComputer|programmingHTML)/.test(k)){ // merge: keep the larger set of completed lessons
-          try{var a=JSON.parse(o[k]),b=JSON.parse(localStorage.getItem(k)||'null');
-            if(a&&a.done&&b&&b.done){a.done=Array.from(new Set(a.done.concat(b.done)));o[k]=JSON.stringify(a)}
-            else if(Array.isArray(a)&&Array.isArray(b)){o[k]=JSON.stringify(Array.from(new Set(a.concat(b))))}}catch(e){} }
-        localStorage.setItem(k,o[k]); n++; }
-      $('nm').value=get('zt-cert-name','');$('avE').textContent=get('zt-avatar',AV[0]);render();toast('هێنرا ✓ ('+ar(n)+' شت)');
-    }catch(e){toast('⚠️ کۆدەکە دروست نییە')}
-  };
-  $('rst').onclick=function(){ if(confirm('هەموو پێشکەوتنەکانت لەسەر ئەم ئامێرە دەسڕدرێنەوە. دڵنیایت؟')){ var o=keys(); for(var k in o) localStorage.removeItem(k); $('nm').value='';render();toast('سفر کرایەوە')} };
+  // هەژمار
+  function msg(t,ok){var m=$('acM');m.textContent=t;m.style.color=ok?'#4be28a':'#ff8a7e'}
+  function showUser(u){
+    var n=(u.user_metadata&&u.user_metadata.name)||'فێرخواز';
+    $('acG').style.display='none';$('acU').style.display='block';
+    $('acN').textContent=n;$('acE').textContent=u.email;$('nm').textContent=n;set('zt-cert-name',n);
+  }
+  ZCloud.user().then(function(u){ if(u) showUser(u) }).catch(function(){});
+  $('acNe').onclick=function(){var n=prompt('ناوی نوێ:',$('acN').textContent); if(!n||n.trim().length<2)return; n=n.trim().slice(0,40);
+    ZCloud.sb.auth.updateUser({data:{name:n}}).then(function(r){ if(r.error)return msg(r.error.message); showUser(r.data.user); ZCloud.sb.from('profiles').update({display_name:n}).eq('id',r.data.user.id).then(function(){}); msg('ناو گۆڕدرا ✅',1)})};
+  $('acPe').onclick=function(){var f=$('acPf');f.style.display=f.style.display==='none'?'block':'none'};
+  $('acPs').onclick=function(){var p=$('acPn').value; if(p.length<8)return msg('پاسۆرد دەبێت لانیکەم ٨ پیت بێت');
+    ZCloud.sb.auth.updateUser({password:p}).then(function(r){ if(r.error)return msg(r.error.message); $('acPn').value='';$('acPf').style.display='none';msg('پاسۆرد گۆڕدرا ✅',1)})};
+  $('acOut').onclick=function(){ if(!confirm('دەتەوێت دەربچیت؟'))return; ZCloud.sb.auth.signOut().then(function(){location.reload()})};
   render();
 })();
 </script>

@@ -104,7 +104,7 @@ function page(id, c, lessons){
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(c.desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/hero-tech.jpg">
+<meta property="og:image" content="${SITE}/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../icon-192.png">
 <link rel="stylesheet" href="../course.css">
