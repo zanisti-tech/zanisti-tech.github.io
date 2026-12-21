@@ -57,8 +57,8 @@ canvas{width:100%;height:auto;border-radius:16px;border:1px solid rgba(0,191,255
     return;
   }
   var saved=''; try{saved=localStorage.getItem('zt-cert-name')||''}catch(e){}
-  app.innerHTML='<h1>🎓 پیرۆزە! بڕوانامەی <span>'+NAMES[id]+'</span></h1><p class="msg">ناوی خۆت بنووسە بۆ ئەوەی لەسەر بڕوانامەکە دابنرێت.</p>'
-   +'<div class="form"><input id="nm" maxlength="40" placeholder="ناوی تەواوت..." value="'+saved.replace(/"/g,'&quot;')+'"></div>'
+  app.innerHTML='<h1>🎓 پیرۆزە! بڕوانامەی <span>'+NAMES[id]+'</span></h1><p class="msg">'+(saved?'ناوی هەژمارەکەت لەسەر بڕوانامەکە نووسراوە. ناوەکە لە پڕۆفایل دەگۆڕدرێت.':'ناوی خۆت بنووسە بۆ ئەوەی لەسەر بڕوانامەکە دابنرێت.')+'</p>'
+   +'<div class="form"'+(saved?' style="display:none"':'')+'><input id="nm" maxlength="40" placeholder="ناوی تەواوت..." value="'+saved.replace(/"/g,'&quot;')+'"></div>'
    +'<canvas id="cv" width="1600" height="1130"></canvas><div><a class="btn" id="dl" download="zanisti-certificate.png">⬇ داگرتن (وێنە)</a><a class="btn o" href="course.html?c='+id+'">← گەڕانەوە</a></div>';
   var cv=document.getElementById('cv'), cx=cv.getContext('2d'), nm=document.getElementById('nm');
   var F="'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif";
