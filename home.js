@@ -1,15 +1,15 @@
 /* Home page: course cards, real progress from localStorage, badges, reveal animations */
 
 const TRACKS = [
-  { id:'html',       icon:'🌐', title:'HTML',             desc:'بنەمای دروستکردنی وێبسایت',                  href:'course.html?c=html',      total:30, color:'#ff7a45', done:()=>{ const d=(courseState('html').done||[]); return d.length?d:readArr('programmingHTMLCompleted'); } },
+  { id:'html',       icon:'🌐', title:'HTML',             desc:'بنەمای دروستکردنی وێبسایت',                  href:'course.html?c=html',      total:30, color:'#4ed0f6', done:()=>{ const d=(courseState('html').done||[]); return d.length?d:readArr('programmingHTMLCompleted'); } },
   { id:'css',        icon:'🎨', title:'CSS',              desc:'دیزاین و جوانکاری وێبسایت',                  href:'course.html?c=css',        total:12, color:'#4da3ff' },
-  { id:'javascript', icon:'⚡', title:'JavaScript',       desc:'کارلێککردن و ئەپی وێب',                      href:'course.html?c=javascript', total:13, color:'#ffd23f' },
+  { id:'javascript', icon:'⚡', title:'JavaScript',       desc:'کارلێککردن و ئەپی وێب',                      href:'course.html?c=javascript', total:13, color:'#49a5f5' },
   { id:'python',     icon:'🐍', title:'Python',           desc:'زمانی ئاسان بۆ ئۆتۆمەیشن و داتا',            href:'course.html?c=python',     total:13, color:'#3ddc97' },
   { id:'sql',        icon:'🗄️', title:'SQL',              desc:'بەڕێوەبردنی داتابەیس و داتا',                href:'course.html?c=sql',        total:10, color:'#b388ff' },
   { id:'php',        icon:'🐘', title:'PHP',              desc:'دروستکردنی سیستەمی وێب لە لای سێرڤەر',        href:'course.html?c=php',        total:10, color:'#8c9eff' },
   { id:'ai',         icon:'🧠', title:'زیرەکی دەستکرد',   desc:'لە بنەماوە تا مۆدێلە زمانییەکان',            href:'course.html?c=ai',         total:30, color:'#ff5fa2' },
   { id:'network',    icon:'📡', title:'تۆڕ و ئینتەرنێت',  desc:'IP، DNS، Wi-Fi و ئاسایشی تۆڕ',               href:'course.html?c=network',    total:30, color:'#27d3e6' },
-  { id:'computer',   icon:'🖥️', title:'کۆمپیوتەر',        desc:'پارچە، سیستەم، ئاسایش و چارەسەری کێشە',   href:'computer.html',            total:100, color:'#ff8a65', done:()=>readArr('ztComputerDone'), last:()=>-1 }
+  { id:'computer',   icon:'🖥️', title:'کۆمپیوتەر',        desc:'پارچە، سیستەم، ئاسایش و چارەسەری کێشە',   href:'computer.html',            total:100, color:'#6ddbf7', done:()=>readArr('ztComputerDone'), last:()=>-1 }
 ];
 
 function readArr(key){
@@ -54,13 +54,13 @@ function render(){
   const by = id => tracks.find(t=>t.id===id);
   const prog = ['html','css','javascript','python','sql','php'].map(by);
   const FIELDS = [
-    { key:'programming', icon:'💻', title:'پرۆگرامسازی', cover:'img/quiz-programming.svg', href:'programming.html', c:'#ffbd2e',
+    { key:'programming', icon:'💻', title:'پرۆگرامسازی', cover:'img/quiz-programming.svg', href:'programming.html', c:'#00bfff',
       desc:'شەش کۆرس لە یەک شوێن: لە HTML تا داتابەیس و سێرڤەر، بە نموونەی کۆد و تاقیکردنەوەی ڕاستەوخۆ.', parts:prog },
-    { key:'computer', icon:'🖥️', title:'کۆمپیوتەر', cover:'img/quiz-computer.svg', href:'computer.html', c:'#ff9a3d',
+    { key:'computer', icon:'🖥️', title:'کۆمپیوتەر', cover:'img/quiz-computer.svg', href:'computer.html', c:'#47bdf5',
       desc:'ئەکادیمیای تەواوی کۆمپیوتەر: پارچە، سیستەم، ئاسایش و چارەسەری کێشە، لە ١٠ یەکە.', parts:[by('computer')] },
-    { key:'ai', icon:'🧠', title:'زیرەکی دەستکرد', cover:'img/quiz-ai.svg', href:'course.html?c=ai', c:'#ffd45a',
+    { key:'ai', icon:'🧠', title:'زیرەکی دەستکرد', cover:'img/quiz-ai.svg', href:'course.html?c=ai', c:'#4fd4ff',
       desc:'لە مێژوو و ML تا Neural Network و LLM و Agent، لەگەڵ کۆدی Python و پڕۆژەی کۆتایی.', parts:[by('ai')] },
-    { key:'network', icon:'📡', title:'تۆڕ و ئینتەرنێت', cover:'img/quiz-network.svg', href:'course.html?c=network', c:'#f0a020',
+    { key:'network', icon:'📡', title:'تۆڕ و ئینتەرنێت', cover:'img/quiz-network.svg', href:'course.html?c=network', c:'#0096d1',
       desc:'IP و DNS و Subnetting و Routing و Firewall و VPN و ئاسایش، تا دیزاینی تۆڕی ڕێکخراوە.', parts:[by('network')] }
   ];
   document.getElementById('tracks').innerHTML = FIELDS.map(f => {

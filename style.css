@@ -246,7 +246,7 @@ a {
   filter: drop-shadow(0 0 12px currentColor);
 }
 
-.orange { color: #ff8b18; }
+.orange { color: #24aef3; }
 .blue { color: #209cff; }
 .purple { color: #d44cff; }
 .cyan { color: #00bfff; }
@@ -310,7 +310,7 @@ a {
 
 .trophy {
   font-size: 75px;
-  filter: drop-shadow(0 0 15px #ffb300);
+  filter: drop-shadow(0 0 15px #0d8ff2);
 }
 
 /* SHORTCUTS */
@@ -684,7 +684,7 @@ footer {
 }
 
 .course-icon.orange {
-  background: #47200d;
+  background: #103744;
 }
 
 .course-icon.blue {
