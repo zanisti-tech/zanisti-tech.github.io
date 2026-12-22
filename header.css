@@ -45,3 +45,16 @@ html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paus
 html.lite .aurora,html.lite .float-chip{display:none!important}
 html.lite *,html.lite *:before,html.lite *:after{animation-duration:0s!important;animation-iteration-count:1!important;box-shadow:none!important}
 .progress-section,.footer,.section+.section{content-visibility:auto;contain-intrinsic-size:auto 520px}
+
+/* ===== ڕووکاری بەرنامە ===== */
+html{overscroll-behavior-y:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+p,li,pre,code,td,input,textarea,[contenteditable],.lesson,.lesson *,.zta-msg,.zta-msg *{-webkit-user-select:text;user-select:text}
+img{-webkit-user-drag:none}
+@media(display-mode:standalone){
+  .footer{display:none}
+  body>header.zt-head{padding-top:calc(env(safe-area-inset-top,0px) + 14px)!important}
+}
+.zt-install{position:fixed;z-index:70;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom,0px));background:#123b5d;border:1px solid #00bfff66;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;color:#f4f8fc;font:600 14px/1.5 inherit;box-shadow:0 10px 30px #0008;direction:rtl}
+.zt-install b{flex:1}.zt-install button{border:0;border-radius:10px;padding:9px 14px;font:700 13px inherit;background:#00bfff;color:#04223a}
+.zt-install .x{background:transparent;color:#9fb6cc;padding:6px 8px}
