@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "technology-knowledge-v28";
+const CACHE_NAME = "technology-knowledge-v29";
 
 const FILES_TO_CACHE = [
   "./",
@@ -55,7 +55,7 @@ const FILES_TO_CACHE = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(FILES_TO_CACHE))
+      .then((cache) => Promise.all(FILES_TO_CACHE.map((u) => cache.add(new Request(u, { cache: "reload" })).catch(() => {}))))
       .then(() => self.skipWaiting())
   );
 });
@@ -86,18 +86,27 @@ self.addEventListener("fetch", (event) => {
     return response;
   };
 
-  // لاپەڕەکان: سەرەتا ئینتەرنێت (هەمیشە نوێ)، ئەگەر نەبوو کاش
-  if (req.mode === "navigate") {
-    event.respondWith(
-      fetch(req, { cache: "no-cache" }).then(save).catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
-    );
+  // وەڵامی ئینتەرنێت بە کاتی سنووردار؛ ئەگەر هێواش بوو کاش بەکاربێت (خێرا)
+  const timed = (ms) => new Promise((res) => {
+    const cached = caches.match(req, { ignoreSearch: req.mode === "navigate" });
+    const net = fetch(req, { cache: "no-cache" }).then(save);
+    const t = setTimeout(() => cached.then((c) => c && res(c)), ms);
+    net.then((r) => { clearTimeout(t); res(r); }).catch(() => cached.then((c) => res(c || caches.match("./index.html"))));
+  });
+
+  // لاپەڕەکان و داتا: ئینتەرنێت (ئەگەر لە 1.5 چرکە زیاتر خایاند کاش)
+  if (req.mode === "navigate" || /\.(json|md)$/.test(url.pathname)) {
+    event.respondWith(timed(1500));
     return;
   }
 
-  // JS و CSS و JSON: سەرەتا ئینتەرنێت (هەمیشە نوێ)، ئەگەر نەبوو کاش
-  if (/\.(js|css|json|md)$/.test(url.pathname)) {
+  // JS و CSS: یەکسەر لە کاش، لە پشتەوە نوێ دەکرێتەوە (هەر وەشانێک کاشی تازە دەبێت)
+  if (/\.(js|css)$/.test(url.pathname)) {
     event.respondWith(
-      fetch(req, { cache: "no-cache" }).then(save).catch(() => caches.match(req))
+      caches.match(req).then((cached) => {
+        const fresh = fetch(req, { cache: "no-cache" }).then(save).catch(() => cached);
+        return cached || fresh;
+      })
     );
     return;
   }
