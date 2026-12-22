@@ -1,5 +1,8 @@
 /* سەرەوەی هاوبەش */
 (function(){
+  var idle=window.requestIdleCallback?function(f){requestIdleCallback(f,{timeout:1500})}:function(f){setTimeout(f,600)};
+  try{ var d=document.documentElement; if((navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=3)) d.classList.add('lite');
+    document.addEventListener('visibilitychange',function(){d.classList.toggle('paused',document.hidden)}) }catch(e){}
   var inLearn=/\/learn\//.test(location.pathname), r=inLearn?'../':'';
   var page=location.pathname.split('/').pop()||'index.html';
   var sub={'index.html':'فێربوون · دروستکردن · داهێنان','programming.html':'پرۆگرامسازی','quizzes.html':'تاقیکردنەوەکان','computer.html':'کۆمپیوتەر','search.html':'گەڕان','library.html':'کتێبخانە','projects.html':'پڕۆژەکان','videos.html':'ڤیدیۆکان','assistant.html':'یاریدەدەر','admin.html':'بەڕێوەبردن','account.html':'هەژمارەکەم','playground.html':'HTML و CSS','js-live.html':'JavaScript ڕاستەوخۆ','profile.html':'پڕۆفایلی من','certificate.html':'بڕوانامە','course.html':'وانەکان'};
@@ -19,18 +22,26 @@
    +'<nav class="zt-nav" aria-label="مینیو">'+links.map(function(l){return '<a href="'+r+l[1]+'"'+(l[1]===page?' class="on"':'')+'>'+l[0]+'</a>'}).join('')+'</nav>';
   document.body.insertBefore(h,document.body.firstChild);
   /* پەنجەرەی بەخێرهاتن (تەنها بۆ ئەوانەی هەژمارەکەیان نییە) */
-  try{ if(!document.querySelector('script[src$="welcome.js"]')){ var w=document.createElement('script'); w.src=r+'welcome.js'; document.head.appendChild(w) } }catch(e){}
+  idle(function(){ try{ if(!document.querySelector('script[src$="welcome.js"]')){ var w=document.createElement('script'); w.src=r+'welcome.js'; document.head.appendChild(w) } }catch(e){} });
   /* یاریدەدەری لەسەر شاشە لەسەر هەموو پەڕەکان (جگە لە پەڕەی یاریدەدەر خۆی) */
   try{
     if(!inLearn && page!=='assistant.html' && page!=='admin.html' && !window.__ztaMounted){
-      var a=document.createElement('script'); a.src=r+'assistant.js';
+      idle(function(){ var a=document.createElement('script'); a.src=r+'assistant.js';
       a.onload=function(){ if(window.ZTA) ZTA.mountFloating() };
-      document.head.appendChild(a);
+      document.head.appendChild(a); });
     }
   }catch(e){}
   /* ئەگەر بەکارهێنەر چووبێتە ژوورەوە، هاوکاتکردنی خۆکار لەسەر هەموو پەڕەکان کار بکە */
   try{
     var on=false; for(var i=0;i<localStorage.length;i++){ if(/^sb-.*-auth-token$/.test(localStorage.key(i))) on=true }
     if(on && !window.ZCloud && !document.querySelector('script[src$="cloud.js"]')){ var s=document.createElement('script'); s.src=r+'cloud.js'; document.head.appendChild(s) }
+  }catch(e){}
+  /* پێشوەخت بارکردنی لاپەڕە کاتێک پەنجە دەنێیت: کردنەوەی یەکسەر */
+  try{
+    var seen={};
+    var pre=function(e){ var a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.target==='_blank')return;
+      var u=new URL(a.href,location.href); if(u.origin!==location.origin||seen[u.pathname+u.search]||u.pathname===location.pathname||!/\.html$|\/$/.test(u.pathname))return;
+      seen[u.pathname+u.search]=1; var l=document.createElement('link'); l.rel='prefetch'; l.href=u.pathname+u.search; document.head.appendChild(l) };
+    document.addEventListener('touchstart',pre,{passive:true}); document.addEventListener('mouseover',pre,{passive:true});
   }catch(e){}
 })();

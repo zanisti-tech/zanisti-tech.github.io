@@ -32,3 +32,16 @@ body>header:not(.zt-head){display:none!important}
 /* پاراستن لە ستایلی header ی کۆنی هەر لاپەڕەیەک */
 body>header.zt-head{position:relative!important;top:auto!important;display:block!important;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 26px!important;background:#071a2e!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:1px solid rgba(0,191,255,.3)!important;z-index:5!important;height:auto!important}
 @media(min-width:960px){body>header.zt-head{padding-bottom:22px!important}}
+
+/* ===== خێرایی و نەرمی ===== */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+a,button,select,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
+*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.zt-tabbar{background:rgba(9,30,52,.97)!important}
+html.paused *,html.paused *:before,html.paused *:after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important;scroll-behavior:auto!important}}
+html.lite .aurora,html.lite .float-chip{display:none!important}
+html.lite *,html.lite *:before,html.lite *:after{animation-duration:0s!important;animation-iteration-count:1!important;box-shadow:none!important}
+.progress-section,.footer,.section+.section{content-visibility:auto;contain-intrinsic-size:auto 520px}
