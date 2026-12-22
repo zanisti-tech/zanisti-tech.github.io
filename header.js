@@ -44,4 +44,17 @@
       seen[u.pathname+u.search]=1; var l=document.createElement('link'); l.rel='prefetch'; l.href=u.pathname+u.search; document.head.appendChild(l) };
     document.addEventListener('touchstart',pre,{passive:true}); document.addEventListener('mouseover',pre,{passive:true});
   }catch(e){}
+  /* دامەزراندن وەک بەرنامە */
+  try{
+    var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+    if(!standalone && !inLearn && !localStorage.getItem('zt-install-no') ){
+      var dp=null, show=function(txt,btn){ if(document.querySelector('.zt-install'))return;
+        var d=document.createElement('div'); d.className='zt-install'; d.innerHTML='<b>'+txt+'</b>'+(btn?'<button class="go">دامەزراندن</button>':'')+'<button class="x" aria-label="داخستن">✕</button>';
+        document.body.appendChild(d);
+        d.querySelector('.x').onclick=function(){ d.remove(); try{localStorage.setItem('zt-install-no','1')}catch(e){} };
+        var g=d.querySelector('.go'); if(g) g.onclick=function(){ dp.prompt(); d.remove() } };
+      window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); dp=e; setTimeout(function(){show('وەک بەرنامە دایبمەزرێنە',true)},4000) });
+      if(/iphone|ipad|ipod/i.test(navigator.userAgent)) setTimeout(function(){show('بۆ بەرنامە: دوگمەی هاوبەشکردن (⬆️) ← «Add to Home Screen»',false)},6000);
+    }
+  }catch(e){}
 })();
