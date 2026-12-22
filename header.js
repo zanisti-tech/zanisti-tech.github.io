@@ -1,7 +1,7 @@
 /* سەرەوەی هاوبەش */
 (function(){
   var idle=window.requestIdleCallback?function(f){requestIdleCallback(f,{timeout:1500})}:function(f){setTimeout(f,600)};
-  try{ var d=document.documentElement; if((navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=3)) d.classList.add('lite');
+  try{ var d=document.documentElement; if((navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=3)) d.classList.add('lite'),d.setAttribute('data-lite','1');
     document.addEventListener('visibilitychange',function(){d.classList.toggle('paused',document.hidden)}) }catch(e){}
   var inLearn=/\/learn\//.test(location.pathname), r=inLearn?'../':'';
   var page=location.pathname.split('/').pop()||'index.html';

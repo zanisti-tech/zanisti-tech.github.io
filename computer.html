@@ -1,9 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="ku" dir="rtl">
+<html lang="ku" dir="rtl" data-dark>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="theme.js"></script>
   <link rel="manifest" href="manifest.json">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -72,13 +73,13 @@ header{
 .section-sub{color:var(--muted);font-size:13px;margin:0 0 18px}
 .tools{display:grid;grid-template-columns:1fr auto;gap:10px;margin:20px 0}
 .search{
- width:100%;background:#123b5d;border:1px solid var(--line);
+ width:100%;background:var(--zcard,#123b5d);border:1px solid var(--line);
  border-radius:12px;padding:13px;color:white;outline:none
 }
 .search:focus{border-color:var(--red2)}
 .filters{display:flex;gap:8px;overflow:auto;padding:3px 0 12px}
 .filter{
- white-space:nowrap;border:1px solid var(--line);background:#123b5d;
+ white-space:nowrap;border:1px solid var(--line);background:var(--zcard,#123b5d);
  color:var(--muted);padding:8px 13px;border-radius:30px;font-size:12px
 }
 .filter.active{background:#1d5279;color:white;border-color:#397eb1}
@@ -99,7 +100,7 @@ header{
 .lesson-card{padding:13px;display:flex;gap:11px;align-items:center;cursor:pointer}
 .lesson-number{
  flex:none;width:34px;height:34px;border-radius:10px;
- background:#1f5a87;display:grid;place-items:center;color:#8fe3ff;font-weight:bold
+ background:#1f5a87;display:grid;place-items:center;color:var(--act,#8fe3ff);font-weight:bold
 }
 .lesson-card h4{font-size:13px;margin:0}
 .lesson-card small{color:var(--muted);font-size:11px}
@@ -109,9 +110,9 @@ header{
 .viewer-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .viewer h2{font-size:24px;line-height:1.6}
 .viewer p{color:#d1dae0}
-.lesson-tag{font-size:11px;color:#8fe3ff;background:#1f5a87;padding:5px 10px;border-radius:20px}
-.content-block{padding:16px;margin:15px 0;background:#123b5d;border:1px solid var(--line);border-radius:14px}
-.content-block h3{font-size:16px;margin:0 0 8px;color:#8fe3ff}
+.lesson-tag{font-size:11px;color:var(--act,#8fe3ff);background:#1f5a87;padding:5px 10px;border-radius:20px}
+.content-block{padding:16px;margin:15px 0;background:var(--zcard,#123b5d);border:1px solid var(--line);border-radius:14px}
+.content-block h3{font-size:16px;margin:0 0 8px;color:var(--act,#8fe3ff)}
 .content-block p{margin:5px 0}
 .content-block ul{padding-right:22px;color:#d8e0e5}
 .example{background:#070c10;border-right:3px solid var(--gold);padding:13px;border-radius:9px;color:#acd4ef}

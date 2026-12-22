@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script src="theme.js"></script>
   <link rel="manifest" href="manifest.json">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,17 +21,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:#071a2e;color:#f4f8fc;line-height:1.85;min-height:100vh;overflow-x:hidden;padding-bottom:90px}
+body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:var(--zbg,#071a2e);color:var(--ztx,#f4f8fc);line-height:1.85;min-height:100vh;overflow-x:hidden;padding-bottom:90px}
 .wrap{max-width:900px;margin:0 auto;padding:22px 14px 30px}
 h1{font-size:clamp(25px,6vw,36px);font-weight:900;text-align:center}
-h1 span{background:linear-gradient(135deg,#4fd4ff,#0096d1);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{text-align:center;color:#a9c3da;margin:4px 0 18px;font-size:14.5px}
-.box{background:#123b5d;border:1px solid rgba(0,191,255,.3);border-radius:20px;padding:18px;max-width:440px;margin:0 auto}
-label{display:block;font-weight:800;font-size:13.5px;margin:10px 0 4px;color:#4fd4ff}
-input{width:100%;background:#071a2e;border:1.5px solid rgba(0,191,255,.35);border-radius:12px;color:#f4f8fc;font:inherit;font-size:15px;padding:10px 12px;outline:0;direction:ltr;text-align:left}
+h1 span{background:linear-gradient(135deg,var(--act,#4fd4ff),var(--ac-d,#0096d1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--ztx2,#a9c3da);margin:4px 0 18px;font-size:14.5px}
+.box{background:var(--zcard,#123b5d);border:1px solid rgba(var(--acr,0,191,255),.3);border-radius:20px;padding:18px;max-width:440px;margin:0 auto}
+label{display:block;font-weight:800;font-size:13.5px;margin:10px 0 4px;color:var(--act,#4fd4ff)}
+input{width:100%;background:var(--zbg,#071a2e);border:1.5px solid rgba(var(--acr,0,191,255),.35);border-radius:12px;color:var(--ztx,#f4f8fc);font:inherit;font-size:15px;padding:10px 12px;outline:0;direction:ltr;text-align:left}
 input.k{direction:rtl;text-align:right}
-.btn{all:unset;cursor:pointer;display:block;text-align:center;margin-top:14px;padding:10px;border-radius:14px;font-weight:900;background:linear-gradient(135deg,#4fd4ff,#0096d1);color:#071a2e}.btn.alt{background:none;border:1px solid #00bfff;color:#00bfff}
-.tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{all:unset;flex:1;text-align:center;cursor:pointer;padding:7px;border-radius:12px;border:1px solid rgba(0,191,255,.4);font-weight:800;color:#00bfff}.tabs button.on{background:#00bfff;color:#071a2e}
+.btn{all:unset;cursor:pointer;display:block;text-align:center;margin-top:14px;padding:10px;border-radius:14px;font-weight:900;background:linear-gradient(135deg,var(--act,#4fd4ff),var(--ac-d,#0096d1));color:#071a2e}.btn.alt{background:none;border:1px solid var(--ac,#00bfff);color:var(--ac,#00bfff)}
+.tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{all:unset;flex:1;text-align:center;cursor:pointer;padding:7px;border-radius:12px;border:1px solid rgba(var(--acr,0,191,255),.4);font-weight:800;color:var(--ac,#00bfff)}.tabs button.on{background:var(--ac,#00bfff);color:#071a2e}
 .msg{margin-top:12px;font-weight:800;font-size:14px;text-align:center}.hint{color:#7f9db8;font-size:12.5px;margin-top:10px;text-align:center}
 </style>
 </head>

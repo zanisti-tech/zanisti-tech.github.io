@@ -1,22 +1,22 @@
 /* شریتی خوارەوە - ztTabbar */
 .zt-tabbar{
-  --zt-gold:#00bfff;--zt-gold2:#0096d1;
+  --zt-gold:var(--ac,#00bfff);--zt-gold2:var(--ac-d,#0096d1);
   position:fixed;z-index:60;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));
   transform:translateX(-50%);width:min(440px,calc(100% - 24px));
-  display:grid;grid-template-columns:repeat(4,1fr);direction:rtl;
+  display:grid;grid-template-columns:repeat(5,1fr);direction:rtl;
   padding:8px;border-radius:28px;
   background:rgba(9,16,21,.78);
   -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
-  border:1px solid rgba(0,191,255,.22);
+  border:1px solid rgba(var(--acr,0,191,255),.22);
   box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);
   font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;
   animation:ztRise .6s cubic-bezier(.2,.9,.3,1.2) both;
 }
 @keyframes ztRise{from{opacity:0;transform:translate(-50%,40px)}to{opacity:1;transform:translate(-50%,0)}}
 .zt-ind{
-  position:absolute;top:8px;bottom:8px;right:8px;width:calc((100% - 16px)/4);
-  border-radius:21px;background:linear-gradient(135deg,#4fd4ff,#0096d1);
-  box-shadow:0 8px 22px rgba(0,191,255,.45),0 0 0 1px rgba(255,255,255,.2) inset;
+  position:absolute;top:8px;bottom:8px;right:8px;width:calc((100% - 16px)/5);
+  border-radius:21px;background:linear-gradient(135deg,var(--act,#4fd4ff),var(--ac-d,#0096d1));
+  box-shadow:0 8px 22px rgba(var(--acr,0,191,255),.45),0 0 0 1px rgba(255,255,255,.2) inset;
   transform:translateX(calc(var(--i,0) * -100%));
   transition:transform .55s cubic-bezier(.34,1.45,.45,1);
   pointer-events:none;
@@ -26,7 +26,7 @@
 .zt-tabbar a{
   position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:2px;padding:8px 2px 7px;border-radius:21px;color:#b9af9b;text-decoration:none;
-  font-size:11.5px;font-weight:700;line-height:1.4;overflow:hidden;
+  font-size:10.5px;font-weight:700;line-height:1.4;overflow:hidden;
   -webkit-tap-highlight-color:transparent;transition:color .3s,transform .18s;
 }
 .zt-tabbar a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.34,1.7,.5,1)}
@@ -36,7 +36,7 @@
 .zt-tabbar a:active{transform:scale(.9)}
 .zt-tabbar a.bounce svg{animation:ztBounce .55s cubic-bezier(.3,1.6,.5,1)}
 @keyframes ztBounce{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-9px) scale(1.25) rotate(-8deg)}70%{transform:translateY(1px) scale(.95) rotate(4deg)}100%{transform:translateY(-2px) scale(1.12)}}
-.zt-rip{position:absolute;border-radius:50%;background:rgba(0,191,255,.45);transform:scale(0);animation:ztRip .6s ease-out forwards;pointer-events:none}
+.zt-rip{position:absolute;border-radius:50%;background:rgba(var(--acr,0,191,255),.45);transform:scale(0);animation:ztRip .6s ease-out forwards;pointer-events:none}
 @keyframes ztRip{to{transform:scale(1);opacity:0}}
 body.zt-has-tabbar{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 @media(min-width:960px){.zt-tabbar{display:none}body.zt-has-tabbar{padding-bottom:0}}

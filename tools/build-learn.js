@@ -91,10 +91,11 @@ function page(id, c, lessons){
     ${l.quiz?`<details class="quiz-box"><summary>🧪 ${inline(l.quiz.q)}</summary><ul>${l.quiz.opts.map(o=>`<li>${inline(o.text)}${o.right?' ✅':''}</li>`).join('')}</ul></details>`:''}
   </div></article>`).join('\n');
   return `<!DOCTYPE html>
-<html lang="ckb" dir="rtl">
+<html lang="ckb" dir="rtl" data-dark>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script src="../theme.js"></script>
 <link rel="manifest" href="../manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -115,7 +116,7 @@ function page(id, c, lessons){
 <link rel="icon" type="image/png" href="../icon-192.png">
 <link rel="stylesheet" href="../course.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<style>.panel{margin:0 0 18px}.toc{padding:20px 26px;line-height:2.2}.toc ol{list-style:none;padding:0;color:#c3d6e8}.toc a{color:#8fe3ff}.toc a:hover{color:#ffffff}.cta-row{margin:22px 0;display:flex;gap:10px;flex-wrap:wrap}.cta-row a{display:inline-block}details.quiz-box summary{cursor:pointer;font-weight:700;color:#d3f4ff}details.quiz-box ul{padding-right:22px;margin-top:10px;color:#dce8f3}.hero{grid-template-columns:1fr}</style>
+<style>.panel{margin:0 0 18px}.toc{padding:20px 26px;line-height:2.2}.toc ol{list-style:none;padding:0;color:var(--ztx2,#c3d6e8)}.toc a{color:var(--act,#8fe3ff)}.toc a:hover{color:#ffffff}.cta-row{margin:22px 0;display:flex;gap:10px;flex-wrap:wrap}.cta-row a{display:inline-block}details.quiz-box summary{cursor:pointer;font-weight:700;color:var(--act,#d3f4ff)}details.quiz-box ul{padding-right:22px;margin-top:10px;color:#dce8f3}.hero{grid-template-columns:1fr}</style>
 <link rel="stylesheet" href="../tabbar.css">
 <link rel="stylesheet" href="../header.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
