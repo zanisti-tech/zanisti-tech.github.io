@@ -249,7 +249,7 @@ a {
 .orange { color: #24aef3; }
 .blue { color: #209cff; }
 .purple { color: #d44cff; }
-.cyan { color: #00bfff; }
+.cyan { color: var(--ac,#00bfff); }
 
 .course-card h3 {
   font-size: 19px;
