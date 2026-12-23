@@ -8,7 +8,7 @@ const SITE = 'https://zanisti-tech.github.io';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const COURSES = {
-  html:       { icon:'🌐', title:'HTML',            kw:'HTML, فێربوونی HTML، وێبسایت، HTML5، فۆڕم', desc:'فێربوونی HTML بە کوردی لە سفرەوە: تێگ، لینک، وێنە، خشتە، فۆڕم، Semantic HTML و پڕۆژەی کۆتایی، بە ٣٠ وانە و نموونەی کۆد.' },
+  html:       { icon:'🌐', title:'HTML',            kw:'HTML, فێربوونی HTML، وێبسایت، HTML5، فۆڕم', desc:'فێربوونی HTML بە کوردی لە سفرەوە: تێگ، لینک، وێنە، خشتە، فۆڕم، Semantic HTML و پڕۆژەی کۆتایی، بە ٢٤ وانە و نموونەی کۆد.' },
   css:        { icon:'🎨', title:'CSS',             kw:'CSS, فێربوونی CSS، دیزاینی وێب، Flexbox, Grid',            desc:'فێربوونی CSS بە کوردی: ڕەنگ، فۆنت، Box Model، Flexbox، Grid و ڕیسپۆنسیڤ لە سفرەوە، بە نموونەی کۆد و ئەرکی کرداری.' },
   javascript: { icon:'⚡', title:'JavaScript',      kw:'JavaScript, فێربوونی JavaScript، DOM، پرۆگرامسازی وێب',    desc:'فێربوونی JavaScript بە کوردی: گۆڕاو، فەنکشن، Array، Object، DOM، ڕووداو، fetch و پڕۆژەی کۆتایی، بە نموونەی کۆد.' },
   python:     { icon:'🐍', title:'Python',          kw:'Python, فێربوونی Python، پرۆگرامسازی، OOP',                desc:'فێربوونی Python بە کوردی لە سفرەوە: مەرج، گەڕانەوە، لیست، Dictionary، فەنکشن، فایل، OOP و پڕۆژەی کۆتایی.' },

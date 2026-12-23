@@ -13,8 +13,9 @@
   var RX=/^(course:|ztComputer|programmingHTML|zt-cert-name|zt-avatar)/;
   Z.local=function(){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(RX.test(k))o[k]=localStorage.getItem(k)}return o};
   function merge(a,b){ /* پێشکەوتن: یەکخستنی وانە تەواوکراوەکان */
-    var o=Object.assign({},b);
+    var o=Object.assign({},b); if(o['course:html']&&window.ZTmigrate) o['course:html']=ZTmigrate(o['course:html']);
     Object.keys(a).forEach(function(k){
+      if(k==='course:html'&&window.ZTmigrate){a[k]=ZTmigrate(a[k]);if(k in o)o[k]=ZTmigrate(o[k])}
       if(!(k in o)){o[k]=a[k];return}
       try{var x=JSON.parse(a[k]),y=JSON.parse(o[k]);
         if(x&&y&&Array.isArray(x.done)&&Array.isArray(y.done)){var s={};x.done.concat(y.done).forEach(function(n){s[n]=1});y.done=Object.keys(s).map(Number).sort(function(p,q){return p-q});if(x.last!=null)y.last=x.last;o[k]=JSON.stringify(y)}
