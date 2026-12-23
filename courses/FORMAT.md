@@ -9,7 +9,7 @@ Meta lines (one per line, anywhere inside the lesson, outside code blocks):
     @level: سەرەتایی            (one of: سەرەتایی / ناوەندی / پێشکەوتوو)
     @practice: one paragraph describing a hands-on task for the learner
     @quiz: question? | *the correct answer | wrong answer | wrong answer | wrong answer
-           (exactly one option starts with * ; 3 or 4 options total; a single line)
+           (exactly one option starts with * ; 3 or 4 options total; a single line; repeat the line for more questions, 3 per lesson)
 
 Body (Markdown subset):
 

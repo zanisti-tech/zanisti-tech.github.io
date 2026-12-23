@@ -43,14 +43,14 @@ function parseCourse(text){
       continue;
     }
     const line = raw.trim(); let m;
-    if((m = line.match(/^# (.+)/))){ flush(); cur = { title:m[1], time:'', level:'سەرەتایی', practice:'', quiz:null, html:'' }; out.push(cur); continue; }
+    if((m = line.match(/^# (.+)/))){ flush(); cur = { title:m[1], time:'', level:'سەرەتایی', practice:'', quizzes:[], html:'' }; out.push(cur); continue; }
     if(!cur) continue;
     if(line.startsWith('```')){ flush(); code = { lang:line.slice(3).trim(), lines:[] }; continue; }
     if((m = line.match(/^@(time|level|practice|quiz):\s*(.*)$/))){
       flush();
       if(m[1]==='quiz'){
         const parts = m[2].split('|').map(x=>x.trim()).filter(Boolean);
-        if(parts.length>=3) cur.quiz = { q:parts[0], opts:parts.slice(1).map(p=>({ text:p.replace(/^\*/,''), right:p.startsWith('*') })) };
+        if(parts.length>=3) cur.quizzes.push({ q:parts[0], opts:parts.slice(1).map(p=>({ text:p.replace(/^\*/,''), right:p.startsWith('*') })) });
       } else cur[m[1]] = m[2];
       continue;
     }
@@ -89,7 +89,7 @@ function page(id, c, lessons){
     <h2>${inline(l.title)}</h2>
     ${l.html}
     ${l.practice?`<div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>${inline(l.practice)}</p></div>`:''}
-    ${l.quiz?`<details class="quiz-box"><summary>🧪 ${inline(l.quiz.q)}</summary><ul>${l.quiz.opts.map(o=>`<li>${inline(o.text)}${o.right?' ✅':''}</li>`).join('')}</ul></details>`:''}
+    ${l.quizzes.map(q=>`<details class="quiz-box"><summary>🧪 ${inline(q.q)}</summary><ul>${q.opts.map(o=>`<li>${inline(o.text)}${o.right?' ✅':''}</li>`).join('')}</ul></details>`).join('')}
   </div></article>`).join('\n');
   return `<!DOCTYPE html>
 <html lang="ckb" dir="rtl" data-dark>
@@ -140,7 +140,7 @@ function page(id, c, lessons){
     <div class="hero-content">
       <h1>فێربوونی <span>${inline(c.title)}</span> بە کوردی ${c.icon}</h1>
       <p>${esc(c.desc)}</p>
-      <div class="hero-stats"><div class="hero-stat"><b>${lessons.length}</b>وانە</div><div class="hero-stat"><b>${lessons.filter(l=>l.quiz).length}</b>پرسیار</div><div class="hero-stat"><b>بەخۆڕایی</b>بۆ هەمووان</div></div>
+      <div class="hero-stats"><div class="hero-stat"><b>${lessons.length}</b>وانە</div><div class="hero-stat"><b>${lessons.reduce((n,l)=>n+l.quizzes.length,0)}</b>پرسیار</div><div class="hero-stat"><b>بەخۆڕایی</b>بۆ هەمووان</div></div>
       <div class="cta-row"><a class="action-btn" href="../course.html?c=${id}">🚀 دەستپێکردن بە شێوەی کارلێککار (پێشکەوتن و پرسیار)</a></div>
     </div>
   </section>

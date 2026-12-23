@@ -396,3 +396,13 @@ button.course{color:var(--text);font-family:inherit}
   .lt-card{display:grid!important;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:right}
   .lt-card .lt-num{grid-row:span 2}
 }
+
+.quiz-item+.quiz-item{margin-top:18px;border-top:1px solid rgba(var(--w,255,255,255),.1);padding-top:14px}
+.quiz-score{margin-top:14px;font-weight:900;text-align:center}
+
+.ex-box{margin-top:20px;padding:16px;border-radius:14px;border:1px solid rgba(75,226,138,.35);background:rgba(75,226,138,.06)}
+.ex-box h3{margin:0 0 8px}
+.ex-box textarea{display:block;width:100%;box-sizing:border-box;direction:ltr;text-align:left;font:14px/1.6 Consolas,monospace;background:hsl(calc(216 + var(--dh,0)),50.0%,3.9%);color:hsl(calc(210 + var(--dh,0)),54.5%,95.7%);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px;margin:10px 0;resize:vertical}
+.ex-box pre{direction:ltr;text-align:left;font-size:12px;overflow:auto;background:hsl(calc(216 + var(--dh,0)),50.0%,3.9%);color:hsl(calc(209 + var(--dh,0)),44.6%,83.7%);padding:8px;border-radius:8px}
+.ex-res{list-style:none;padding:0;margin:10px 0 0;font-size:13px;line-height:2}
+.ex-res li.no{color:#ffb4b4}.ex-res li.ok{color:#9bf0be}
