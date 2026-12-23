@@ -67,7 +67,7 @@ html.zt-light .lt-card .lt-num{background:linear-gradient(180deg,#e6e9f5,#cbd2e8
 
 /* ناو وانە: بێ چوارچێوەی ناو چوارچێوە، نووسینی یەکسان */
 .lesson-content,.lesson-body{background:none!important;border:0!important;box-shadow:none!important}
-.lesson-content{padding:0!important}.lesson-body{padding-inline:2px!important}
+.lesson-content{padding:0!important}.lesson-body{padding-inline:10px!important}
 .lesson-body :is(p,li){font-size:15.5px!important;line-height:2!important}
 .lesson-body>h2{font-size:24px!important;line-height:1.5}
 .lesson-body .code-box{border-radius:22px!important;overflow:hidden;border:1px solid rgba(255,255,255,.14)!important;box-shadow:0 20px 38px -18px #000}
