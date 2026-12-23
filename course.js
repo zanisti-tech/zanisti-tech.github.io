@@ -138,7 +138,7 @@ function renderTable(){
   g.innerHTML = '';
   lessons.forEach((l,i)=>{
     const b = document.createElement('button');
-    b.className = 'lt-card' + (i===currentLesson?' active':'') + (completed.has(i)?' done':'');
+    b.className = 'lt-card' + (i===currentLesson?' active':'') + (completed.has(i)?' done':'') + (i===lessons.findIndex((x,k)=>!completed.has(k))?' next':'');
     b.innerHTML = '<span class="lt-num">'+(completed.has(i)?'✓':i+1)+'</span>'
       + '<span class="lt-title">'+inline(l.title)+'</span>'
       + '<span class="lt-foot"><span class="lt-lv '+lvClass(l.level)+'">'+inline(l.level||'')+'</span>'
