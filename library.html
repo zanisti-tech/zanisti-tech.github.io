@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--bg:var(--zbg,#071a2e);--card:#16466d;--line:rgba(var(--w,255,255,255),.09);--text:var(--ztx,#f4f8fc);--muted:#a9c3da;--accent:var(--ac,#00bfff);--grad:linear-gradient(135deg,var(--act,#4fd4ff),var(--ac-d,#0096d1));--on:var(--zbg,#071a2e)}
+:root{--bg:var(--zbg,hsl(calc(211 + var(--dh,0)),73.6%,10.4%));--card:hsl(calc(207 + var(--dh,0)),66.4%,25.7%);--line:rgba(var(--w,255,255,255),.09);--text:var(--ztx,hsl(calc(210 + var(--dh,0)),57.1%,97.3%));--muted:hsl(calc(208 + var(--dh,0)),39.8%,75.9%);--accent:var(--ac,hsl(calc(195 + var(--dh,0)),100.0%,calc(50.0% + var(--dl,0%))));--grad:linear-gradient(135deg,var(--act,hsl(calc(195 + var(--dh,0)),100.0%,calc(65.5% + var(--dl,0%)))),var(--ac-d,hsl(calc(197 + var(--dh,0)),100.0%,calc(41.0% + var(--dl,0%)))));--on:var(--zbg,hsl(calc(211 + var(--dh,0)),73.6%,10.4%))}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.85;min-height:100vh;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -32,7 +32,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;max-width:420px;margin:0 auto 14px}
 .seg button{all:unset;cursor:pointer;flex:1;text-align:center;padding:8px 6px;border-radius:12px;font-weight:800;font-size:14px;color:var(--muted);transition:.25s}
 .seg button.on{background:var(--grad);color:var(--on)}
-.box{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid rgba(var(--acr,0,191,255),.35);border-radius:16px;padding:2px 14px;margin-bottom:10px}
+.box{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid hsla(calc(195 + var(--dh,0)),100%,calc(50% + var(--dl,0%)),.35);border-radius:16px;padding:2px 14px;margin-bottom:10px}
 .box input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:15.5px;padding:10px 0}
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}
 .chip{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;padding:3px 14px;border-radius:99px;border:1px solid var(--line);color:var(--muted);transition:.2s}
@@ -40,10 +40,10 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .list{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:760px){.list{grid-template-columns:1fr 1fr}}
 .it{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px 14px;transition:.25s;display:flex;flex-direction:column;gap:4px}
-.it:hover{border-color:rgba(var(--acr,0,191,255),.55);transform:translateY(-3px)}
+.it:hover{border-color:hsla(calc(195 + var(--dh,0)),100%,calc(50% + var(--dl,0%)),.55);transform:translateY(-3px)}
 .it .tg{display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:800}
 .it .tg b{padding:0 10px;border-radius:99px;background:var(--grad);color:var(--on)}
-.it .tg i{font-style:normal;padding:0 10px;border-radius:99px;border:1px solid rgba(var(--acr,0,191,255),.4);color:var(--accent)}
+.it .tg i{font-style:normal;padding:0 10px;border-radius:99px;border:1px solid hsla(calc(195 + var(--dh,0)),100%,calc(50% + var(--dl,0%)),.4);color:var(--accent)}
 .it h3{font-size:17px;font-weight:800;direction:ltr;text-align:right}
 .it p{font-size:13.5px;color:var(--muted);line-height:1.8;flex:1}
 .it .go{font-weight:800;font-size:13.5px;color:var(--accent)}
@@ -51,15 +51,15 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .it .fv.on{filter:none;opacity:1;transform:scale(1.15)}
 .empty{text-align:center;color:var(--muted);padding:30px 0}
 .cs{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:12px;overflow:hidden}
-.cs summary{cursor:pointer;padding:12px 16px;font-weight:900;font-size:17px;background:var(--zcard,#123b5d)}
+.cs summary{cursor:pointer;padding:12px 16px;font-weight:900;font-size:17px;background:var(--zcard,hsl(calc(207 + var(--dh,0)),67.6%,21.8%))}
 .cs summary::marker{color:var(--accent)}
 .cs table{width:100%;border-collapse:collapse}
 .cs td{padding:8px 14px;border-top:1px solid var(--line);font-size:13.5px;vertical-align:top}
-.cs td:first-child{direction:ltr;text-align:left;font:12.5px/1.6 Consolas,Menlo,monospace;color:var(--act,#b5ecff);cursor:pointer;width:55%;word-break:break-word}
-.cs td:first-child:active{background:rgba(var(--acr,0,191,255),.15)}
+.cs td:first-child{direction:ltr;text-align:left;font:12.5px/1.6 Consolas,Menlo,monospace;color:var(--act,hsl(calc(195 + var(--dh,0)),100.0%,85.5%));cursor:pointer;width:55%;word-break:break-word}
+.cs td:first-child:active{background:hsla(calc(195 + var(--dh,0)),100%,calc(50% + var(--dl,0%)),.15)}
 .toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--grad);color:var(--on);font-weight:800;padding:8px 20px;border-radius:99px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
-.note{font-size:12px;color:#7f9db8;text-align:center;margin-top:18px}
+.note{font-size:12px;color:hsl(calc(208 + var(--dh,0)),28.6%,61.0%);text-align:center;margin-top:18px}
 </style>
 </head>
 <body>

@@ -21,18 +21,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:var(--zbg,#071a2e);color:var(--ztx,#f4f8fc);line-height:1.85;min-height:100vh;overflow-x:hidden;padding-bottom:90px}
+body{font-family:'Noto Sans Arabic','Vazirmatn',Tahoma,Arial,sans-serif;background:var(--zbg,hsl(calc(211 + var(--dh,0)),73.6%,10.4%));color:var(--ztx,hsl(calc(210 + var(--dh,0)),57.1%,97.3%));line-height:1.85;min-height:100vh;overflow-x:hidden;padding-bottom:90px}
 .wrap{max-width:900px;margin:0 auto;padding:22px 14px 30px}
 h1{font-size:clamp(25px,6vw,36px);font-weight:900;text-align:center}
-h1 span{background:linear-gradient(135deg,var(--act,#4fd4ff),var(--ac-d,#0096d1));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{text-align:center;color:var(--ztx2,#a9c3da);margin:4px 0 18px;font-size:14.5px}
-.box{background:var(--zcard,#123b5d);border:1px solid rgba(var(--acr,0,191,255),.3);border-radius:20px;padding:18px;max-width:440px;margin:0 auto}
-label{display:block;font-weight:800;font-size:13.5px;margin:10px 0 4px;color:var(--act,#4fd4ff)}
-input{width:100%;background:var(--zbg,#071a2e);border:1.5px solid rgba(var(--acr,0,191,255),.35);border-radius:12px;color:var(--ztx,#f4f8fc);font:inherit;font-size:15px;padding:10px 12px;outline:0;direction:ltr;text-align:left}
+h1 span{background:linear-gradient(135deg,var(--act,hsl(calc(195 + var(--dh,0)),100.0%,calc(65.5% + var(--dl,0%)))),var(--ac-d,hsl(calc(197 + var(--dh,0)),100.0%,calc(41.0% + var(--dl,0%)))));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--ztx2,hsl(calc(208 + var(--dh,0)),39.8%,75.9%));margin:4px 0 18px;font-size:14.5px}
+.box{background:var(--zcard,hsl(calc(207 + var(--dh,0)),67.6%,21.8%));border:1px solid hsla(calc(195 + var(--dh,0)),100%,calc(50% + var(--dl,0%)),.3);border-radius:20px;padding:18px;max-width:440px;margin:0 auto}
+label{display:block;font-weight:800;font-size:13.5px;margin:10px 0 4px;color:var(--act,hsl(calc(195 + var(--dh,0)),100.0%,calc(65.5% + var(--dl,0%))))}
+input{width:100%;background:var(--zbg,hsl(calc(211 + var(--dh,0)),73.6%,10.4%));border:1.5px solid hsla(calc(195 + var(--dh,0)),100%,calc(50% + var(--dl,0%)),.35);border-radius:12px;color:var(--ztx,hsl(calc(210 + var(--dh,0)),57.1%,97.3%));font:inherit;font-size:15px;padding:10px 12px;outline:0;direction:ltr;text-align:left}
 input.k{direction:rtl;text-align:right}
-.btn{all:unset;cursor:pointer;display:block;text-align:center;margin-top:14px;padding:10px;border-radius:14px;font-weight:900;background:linear-gradient(135deg,var(--act,#4fd4ff),var(--ac-d,#0096d1));color:#071a2e}.btn.alt{background:none;border:1px solid var(--ac,#00bfff);color:var(--ac,#00bfff)}
-.tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{all:unset;flex:1;text-align:center;cursor:pointer;padding:7px;border-radius:12px;border:1px solid rgba(var(--acr,0,191,255),.4);font-weight:800;color:var(--ac,#00bfff)}.tabs button.on{background:var(--ac,#00bfff);color:#071a2e}
-.msg{margin-top:12px;font-weight:800;font-size:14px;text-align:center}.hint{color:#7f9db8;font-size:12.5px;margin-top:10px;text-align:center}
+.btn{all:unset;cursor:pointer;display:block;text-align:center;margin-top:14px;padding:10px;border-radius:14px;font-weight:900;background:linear-gradient(135deg,var(--act,hsl(calc(195 + var(--dh,0)),100.0%,calc(65.5% + var(--dl,0%)))),var(--ac-d,hsl(calc(197 + var(--dh,0)),100.0%,calc(41.0% + var(--dl,0%)))));color:hsl(calc(211 + var(--dh,0)),73.6%,10.4%)}.btn.alt{background:none;border:1px solid var(--ac,hsl(calc(195 + var(--dh,0)),100.0%,calc(50.0% + var(--dl,0%))));color:var(--ac,hsl(calc(195 + var(--dh,0)),100.0%,calc(50.0% + var(--dl,0%))))}
+.tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{all:unset;flex:1;text-align:center;cursor:pointer;padding:7px;border-radius:12px;border:1px solid hsla(calc(195 + var(--dh,0)),100%,calc(50% + var(--dl,0%)),.4);font-weight:800;color:var(--ac,hsl(calc(195 + var(--dh,0)),100.0%,calc(50.0% + var(--dl,0%))))}.tabs button.on{background:var(--ac,hsl(calc(195 + var(--dh,0)),100.0%,calc(50.0% + var(--dl,0%))));color:hsl(calc(211 + var(--dh,0)),73.6%,10.4%)}
+.msg{margin-top:12px;font-weight:800;font-size:14px;text-align:center}.hint{color:hsl(calc(208 + var(--dh,0)),28.6%,61.0%);font-size:12.5px;margin-top:10px;text-align:center}
 </style>
 </head>
 <body>
