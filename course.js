@@ -1,7 +1,7 @@
 /* Shared course engine.  Lessons live in courses/<id>.md  (see courses/FORMAT.md) */
 
 const COURSES = {
-  html:       { file:'courses/html.md',       icon:'🌐', title:'HTML',              desc:'بنەمای دروستکردنی وێبسایت: تێگ، لینک، وێنە، خشتە، فۆڕم و پڕۆژەی کۆتایی، لە سفرەوە بە ٣٠ وانە.', group:'programming' },
+  html:       { file:'courses/html.md',       icon:'🌐', title:'HTML',              desc:'بنەمای دروستکردنی وێبسایت: تێگ، لینک، وێنە، خشتە، فۆڕم و پڕۆژەی کۆتایی، لە سفرەوە بە ٢٤ وانە.', group:'programming' },
   css:        { file:'courses/css.md',        icon:'🎨', title:'CSS',               desc:'دیزاین و جوانکاری وێبسایت: ڕەنگ، فۆنت، Flexbox، Grid و ڕیسپۆنسیڤ.', group:'programming' },
   javascript: { file:'courses/javascript.md', icon:'⚡', title:'JavaScript',        desc:'پرۆگرامسازیی وێب: گۆڕاو، فەنکشن، DOM و دروستکردنی پەڕەی کارلێککار.', group:'programming' },
   python:     { file:'courses/python.md',     icon:'🐍', title:'Python',            desc:'زمانی ئاسان و بەهێز بۆ ئۆتۆمەیشن، داتا و زیرەکی دەستکرد.', group:'programming' },
@@ -52,7 +52,7 @@ function load(){ try{ return JSON.parse(localStorage.getItem(KEY) || '{}'); }cat
 function save(extra){
   try{
     const old = load();
-    localStorage.setItem(KEY, JSON.stringify(Object.assign(old, { done:[...completed] }, extra||{})));
+    localStorage.setItem(KEY, JSON.stringify(Object.assign(old, { done:[...completed], v:2 }, extra||{})));
   }catch(e){}
 }
 
@@ -228,6 +228,7 @@ function openLesson(i, scroll=true){
 function welcomeHTML(){
   return '<div class="lesson-welcome"><h2>بەخێربێیت بۆ کۆرسی '+inline(course.title)+' ❤️</h2>'
     + '<p>ئەگەر پێشتر هیچت نەزانیبێت، کێشە نییە. وانەکان بە ڕیزبەندی بخوێنە، کۆدەکان خۆت تاقی بکەرەوە، و لە کۆتایی هەر وانەیەک پرسیارە خێراکە وەڵام بدەوە.</p>'
+    + '<h3>چۆن باش فێر ببیت؟</h3><ul><li>ڕۆژی یەک وانە بخوێنە، بە ئارامی.</li><li>کۆدەکە خۆت بنووسەوە و شتێکی تێدا بگۆڕە.</li><li>ئەرکی کرداری بەبێ سەیرکردنی وەڵام بکە.</li><li>پرسیارەکە وەڵام بدەوە؛ ئەگەر هەڵە بوو، وانەکە دووبارە ببینە.</li></ul>'
     + '<div class="tip">💡 پێشکەوتنەکەت لەسەر ئەم ئامێرە پاشەکەوت دەکرێت.</div>'
     + '<button class="action-btn" id="startBtn">دەست پێکردن ←</button></div>';
 }
@@ -289,7 +290,7 @@ function renderMore(){
     try{
       const old = JSON.parse(localStorage.getItem('programmingHTMLCompleted') || '[]');
       const last = Number(localStorage.getItem('programmingHTMLLastLesson'));
-      if(Array.isArray(old) && old.length){ saved = { done:old, last:Number.isInteger(last)?last:-1 }; localStorage.setItem(KEY, JSON.stringify(saved)); }
+      if(Array.isArray(old) && old.length){ saved = { done:old, last:Number.isInteger(last)?last:-1 }; localStorage.setItem(KEY, window.ZTmigrate?ZTmigrate(JSON.stringify(saved)):JSON.stringify(saved)); saved = load(); }
     }catch(e){}
   }
   completed = new Set((saved.done||[]).filter(i=>i>=0 && i<lessons.length));

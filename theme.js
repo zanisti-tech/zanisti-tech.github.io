@@ -1,5 +1,13 @@
 /* ڕێکخستنی ڕووکار: دۆخ، ڕەنگ، قەبارەی نووسین - لە سەرەتاوە بەکار دێت */
 (function(){
+  /* کۆرسی HTML لە ٣٠ وانەوە کرا بە ٢٤: ژمارەی وانە تەواوکراوەکان دەگوازرێتەوە */
+  var H=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,20,3,16,12,15,13,20,19,21,22,23];
+  window.ZTmigrate=function(json){ try{ var o=JSON.parse(json||'{}'); if(!o||o.v===2) return json;
+      var m=function(i){return H[i]}, s={}; (o.done||[]).forEach(function(i){ if(H[i]!==undefined) s[H[i]]=1 });
+      o.done=Object.keys(s).map(Number).sort(function(a,b){return a-b}); if(o.last>=0) o.last=H[o.last]!==undefined?H[o.last]:-1; o.v=2; return JSON.stringify(o) }catch(e){ return json } };
+  try{ var old=localStorage.getItem('course:html');
+    if(!old){ var lg=JSON.parse(localStorage.getItem('programmingHTMLCompleted')||'[]'); if(lg&&lg.length) old=JSON.stringify({done:lg,last:-1}) }
+    if(old){ var nw=window.ZTmigrate(old); if(nw!==localStorage.getItem('course:html')) localStorage.setItem('course:html',nw) } }catch(e){}
   var ACC={blue:'#00bfff',green:'#22c58b',purple:'#9b7bff',pink:'#ff6fa8',red:'#ff4d5e',gold:'#e6b84d'};
   function get(){ try{ return JSON.parse(localStorage.getItem('zt-theme')||'{}') }catch(e){ return {} } }
   /* چەند پلە ڕەنگی شینی بنەڕەتی بسوڕێنرێتەوە */

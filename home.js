@@ -1,7 +1,7 @@
 /* Home page: course cards, real progress from localStorage, badges, reveal animations */
 
 const TRACKS = [
-  { id:'html',       icon:'🌐', title:'HTML',             desc:'بنەمای دروستکردنی وێبسایت',                  href:'course.html?c=html',      total:30, color:'hsl(calc(194 + var(--dh,0)),90.3%,calc(63.5% + var(--dl,0%)))', done:()=>{ const d=(courseState('html').done||[]); return d.length?d:readArr('programmingHTMLCompleted'); } },
+  { id:'html',       icon:'🌐', title:'HTML',             desc:'بنەمای دروستکردنی وێبسایت',                  href:'course.html?c=html',      total:24, color:'hsl(calc(194 + var(--dh,0)),90.3%,calc(63.5% + var(--dl,0%)))', done:()=>{ const d=(courseState('html').done||[]); return d.length?d:readArr('programmingHTMLCompleted'); } },
   { id:'css',        icon:'🎨', title:'CSS',              desc:'دیزاین و جوانکاری وێبسایت',                  href:'course.html?c=css',        total:12, color:'hsl(calc(211 + var(--dh,0)),100.0%,calc(65.1% + var(--dl,0%)))' },
   { id:'javascript', icon:'⚡', title:'JavaScript',       desc:'کارلێککردن و ئەپی وێب',                      href:'course.html?c=javascript', total:13, color:'hsl(calc(208 + var(--dh,0)),89.6%,calc(62.4% + var(--dl,0%)))' },
   { id:'python',     icon:'🐍', title:'Python',           desc:'زمانی ئاسان بۆ ئۆتۆمەیشن و داتا',            href:'course.html?c=python',     total:13, color:'#3ddc97' },
