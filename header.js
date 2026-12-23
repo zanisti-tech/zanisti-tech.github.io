@@ -12,7 +12,7 @@
     user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
     code:'<svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>'
   };
-  var links=[['وانەکان','programming.html'],['تاقیکردنەوە','quizzes.html'],['کۆمپیوتەر','computer.html'],['HTML و CSS','playground.html'],['JavaScript','js-live.html'],['کتێبخانە','library.html'],['پڕۆژەکان','projects.html'],['ڤیدیۆ','videos.html'],['یاریدەدەر','assistant.html'],['گەڕان','search.html'],['پڕۆفایل','profile.html'],['هەژمار','account.html']];
+  var links=[['وانەکان','programming.html'],['تاقیکردنەوە','quizzes.html'],['کۆمپیوتەر','course.html?c=computer'],['HTML و CSS','playground.html'],['JavaScript','js-live.html'],['کتێبخانە','library.html'],['پڕۆژەکان','projects.html'],['ڤیدیۆ','videos.html'],['یاریدەدەر','assistant.html'],['گەڕان','search.html'],['پڕۆفایل','profile.html'],['هەژمار','account.html']];
   var h=document.createElement('header'); h.className='zt-head';
   h.innerHTML='<img class="zt-bg" src="'+r+'img/header-anim.svg" alt="" aria-hidden="true">'
    +'<div class="zt-in"><a class="zt-brand" href="'+r+'index.html" aria-label="زانستی تەکنەلۆژیا">'

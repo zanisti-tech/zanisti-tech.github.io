@@ -1,6 +1,6 @@
 // node tools/build-search.js  → search-index.json
 const fs=require('fs');
-const META={html:'HTML',css:'CSS',javascript:'JavaScript',python:'Python',sql:'SQL',php:'PHP',ai:'زیرەکی دەستکرد',network:'تۆڕ و ئینتەرنێت'};
+const META={html:'HTML',css:'CSS',javascript:'JavaScript',python:'Python',sql:'SQL',php:'PHP',computer:'کۆمپیوتەر',ai:'زیرەکی دەستکرد',network:'تۆڕ و ئینتەرنێت'};
 const out=[];
 for(const id of Object.keys(META)){
   const txt=fs.readFileSync('courses/'+id+'.md','utf8').replace(/\r/g,'');

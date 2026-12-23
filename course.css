@@ -320,7 +320,7 @@ pre,code{direction:ltr;text-align:left;unicode-bidi:plaintext}
 .lesson-body code{background:#101f29;color:#b7defb;padding:1px 7px;border-radius:6px;font-size:.92em;direction:ltr;unicode-bidi:isolate}
 .lesson-body ol{padding-right:23px;color:var(--ztx2,#c3d6e8);line-height:2.3;font-size:14px}
 .lesson-body strong{color:#ffffff}
-.quiz-box{background:#140c12;border:1px solid #2c3d48;border-radius:14px;padding:17px;margin-top:20px}
+.quiz-box{background:#0e2a45;border:1px solid #2c3d48;border-radius:14px;padding:17px;margin-top:20px}
 .quiz-box h3{margin:0 0 10px;color:var(--act,#d3f4ff)}
 .quiz-box p{margin:0 0 10px;color:#dee8ef}
 .quiz-opt{display:block;width:100%;text-align:right;background:#11181c;color:#dae5ed;border:1px solid #2c3d48;border-radius:10px;padding:10px 13px;margin:7px 0;font-size:13px;transition:.2s}
@@ -363,3 +363,36 @@ button.course{color:var(--text);font-family:inherit}
 
 .code-head{gap:8px;align-items:center}
 .run-btn{margin-inline-start:auto;background:linear-gradient(135deg,var(--act,#4fd4ff),var(--ac-d,#0096d1))!important;color:#071a2e!important;font-weight:800}
+
+/* ===== دیزاینی نوێی وانەکان ===== */
+.lesson-content{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.lesson-welcome{background:var(--zcard,#123b5d);border:1px solid rgba(var(--acr,0,191,255),.25);border-radius:22px;padding:26px 20px}
+.lesson-body{background:linear-gradient(180deg,rgba(var(--acr,0,191,255),.07),transparent 220px),#0b2238;border:1px solid rgba(var(--acr,0,191,255),.2);border-radius:22px;padding:24px clamp(16px,4vw,34px);line-height:2.05}
+.lesson-body>h2{font-size:clamp(21px,5.4vw,28px);line-height:1.6;margin:0 0 10px;padding-bottom:14px;border-bottom:1px solid rgba(var(--acr,0,191,255),.2)}
+.lesson-body h3{display:flex;align-items:center;gap:10px;margin:30px 0 10px;font-size:18px;line-height:1.6}
+.lesson-body h3:before{content:"";flex:none;width:5px;height:22px;border-radius:5px;background:linear-gradient(180deg,var(--act,#8fe3ff),var(--ac-d,#0096d1))}
+.lesson-body p{margin:10px 0;font-size:15.5px}
+.lesson-body ul,.lesson-body ol{padding-right:22px;margin:10px 0}
+.lesson-body li{margin:6px 0;padding-right:4px}
+.lesson-body li::marker{color:var(--ac,#00bfff);font-weight:800}
+.lesson-body strong{color:var(--act,#8fe3ff)}
+.lesson-body .code-box{border-radius:16px;overflow:hidden;border:1px solid rgba(var(--acr,0,191,255),.25);margin:16px 0}
+.lesson-body .code-box pre{direction:ltr;text-align:left;font-size:13.5px;line-height:1.75}
+.lesson-body .tip{border:1px solid rgba(var(--acr,0,191,255),.3);border-right:4px solid var(--ac,#00bfff);border-radius:14px;padding:13px 15px;margin:16px 0;background:rgba(var(--acr,0,191,255),.09);color:#f4f8fc}
+.lesson-body .practice{border:1px solid rgba(83,201,154,.35);background:rgba(83,201,154,.09);border-radius:18px;padding:16px 18px;margin:26px 0 16px}
+.lesson-body .practice h3{margin-top:0}
+.lesson-body .practice h3:before{display:none}
+.lesson-body .quiz-box{border-radius:18px;padding:18px}
+.lesson-body .quiz-box h3{margin-top:0}
+.lesson-body .quiz-box h3:before{display:none}
+.lesson-body .quiz-box button{min-height:46px;border-radius:12px}
+.lesson-actions{gap:10px}
+.lesson-actions button{min-height:46px;border-radius:13px}
+.lt-card{border-radius:16px;border:1px solid rgba(var(--acr,0,191,255),.18);transition:transform .2s,border-color .2s}
+.lt-card:active{transform:scale(.97)}
+.lt-title{line-height:1.7;color:#f4f8fc}
+.lt-num{background:linear-gradient(135deg,var(--act,#8fe3ff),var(--ac-d,#0096d1))!important;color:#04223a!important}
+@media(max-width:420px){.lt-grid{grid-template-columns:1fr!important}
+  .lt-card{display:grid!important;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:right}
+  .lt-card .lt-num{grid-row:span 2}
+}

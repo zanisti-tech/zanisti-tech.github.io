@@ -14,6 +14,7 @@ const COURSES = {
   python:     { icon:'🐍', title:'Python',          kw:'Python, فێربوونی Python، پرۆگرامسازی، OOP',                desc:'فێربوونی Python بە کوردی لە سفرەوە: مەرج، گەڕانەوە، لیست، Dictionary، فەنکشن، فایل، OOP و پڕۆژەی کۆتایی.' },
   sql:        { icon:'🗄️', title:'SQL',             kw:'SQL, فێربوونی SQL، داتابەیس، JOIN',                        desc:'فێربوونی SQL و داتابەیس بە کوردی: SELECT، WHERE، UPDATE، GROUP BY، کلیل و JOIN بە نموونەی ڕاستەقینە.' },
   php:        { icon:'🐘', title:'PHP',             kw:'PHP, فێربوونی PHP، سیستەمی وێب، PDO',                      desc:'فێربوونی PHP بە کوردی: فۆڕم، Session، PDO، MySQL و ئاسایشی بنەڕەتی لە سەرەتاوە تا پڕۆژە.' },
+  computer:   { icon:'🖥️', title:'کۆمپیوتەر',       kw:'کۆمپیوتەر، هاردوێر، سۆفتوێر، Windows, ئاسایشی سایبەری',    desc:'فێربوونی کۆمپیوتەر بە کوردی لە سفرەوە: CPU، RAM، SSD، سیستەمی کارپێکردن، فایل، ئینتەرنێت، ئاسایش و چارەسەری کێشە، بە ٣٠ وانە.' },
   ai:         { icon:'🧠', title:'زیرەکی دەستکرد',  kw:'زیرەکی دەستکرد، AI، فێربوونی ئامێر، LLM، Machine Learning', desc:'فێربوونی زیرەکی دەستکرد بە کوردی: فێربوونی ئامێر، تۆڕی دەمار، مۆدێلە زمانییەکان، Prompt، ئەخلاق و ڕێگای فێربوون.' },
   network:    { icon:'🌐', title:'تۆڕ و ئینتەرنێت', kw:'تۆڕ، ئینتەرنێت، IP، DNS، Wi-Fi، ئاسایشی تۆڕ',              desc:'فێربوونی تۆڕی کۆمپیوتەر بە کوردی: IP، DNS، Router، TCP/UDP، HTTP، Wi-Fi، فەرمانەکانی ping و traceroute و ئاسایشی تۆڕ.' }
 };
@@ -65,7 +66,7 @@ function parseCourse(text){
 
 const NAV = `<a href="../index.html">ماڵەوە</a>
     <a href="../programming.html">پرۆگرامسازی</a>
-    <a href="../computer.html">کۆمپیوتەر</a>
+    <a href="../course.html?c=computer">کۆمپیوتەر</a>
     <a href="../learn/ai.html">زیرەکی دەستکرد</a>
     <a href="../learn/network.html">تۆڕ</a>
     <a href="../quizzes.html">تاقیکردنەوەکان</a>
@@ -166,7 +167,7 @@ for(const [id,c] of Object.entries(COURSES)){
   built.push(id); console.log('learn/'+id+'.html', lessons.length,'lessons');
 }
 
-const urls = ['/', '/programming.html', '/computer.html', '/quizzes.html', '/playground.html', '/js-live.html', '/library.html', '/projects.html', '/videos.html', ...built.map(id=>`/learn/${id}.html`)];
+const urls = ['/', '/programming.html', '/quizzes.html', '/playground.html', '/js-live.html', '/library.html', '/projects.html', '/videos.html', ...built.map(id=>`/learn/${id}.html`)];
 const sm = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u=>`  <url>\n    <loc>${SITE}${u}</loc>\n    <lastmod>${TODAY}</lastmod>\n  </url>`).join('\n')}

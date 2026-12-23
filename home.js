@@ -9,7 +9,7 @@ const TRACKS = [
   { id:'php',        icon:'🐘', title:'PHP',              desc:'دروستکردنی سیستەمی وێب لە لای سێرڤەر',        href:'course.html?c=php',        total:10, color:'#8c9eff' },
   { id:'ai',         icon:'🧠', title:'زیرەکی دەستکرد',   desc:'لە بنەماوە تا مۆدێلە زمانییەکان',            href:'course.html?c=ai',         total:30, color:'#ff5fa2' },
   { id:'network',    icon:'📡', title:'تۆڕ و ئینتەرنێت',  desc:'IP، DNS، Wi-Fi و ئاسایشی تۆڕ',               href:'course.html?c=network',    total:30, color:'#27d3e6' },
-  { id:'computer',   icon:'🖥️', title:'کۆمپیوتەر',        desc:'پارچە، سیستەم، ئاسایش و چارەسەری کێشە',   href:'computer.html',            total:100, color:'#6ddbf7', done:()=>readArr('ztComputerDone'), last:()=>-1 }
+  { id:'computer',   icon:'🖥️', title:'کۆمپیوتەر',        desc:'پارچە، سیستەم، ئاسایش و چارەسەری کێشە',     href:'course.html?c=computer',   total:30, color:'#6ddbf7' }
 ];
 
 function readArr(key){
@@ -56,8 +56,8 @@ function render(){
   const FIELDS = [
     { key:'programming', icon:'💻', title:'پرۆگرامسازی', cover:'img/quiz-programming.svg', href:'programming.html', c:'#00bfff',
       desc:'شەش کۆرس لە یەک شوێن: لە HTML تا داتابەیس و سێرڤەر، بە نموونەی کۆد و تاقیکردنەوەی ڕاستەوخۆ.', parts:prog },
-    { key:'computer', icon:'🖥️', title:'کۆمپیوتەر', cover:'img/quiz-computer.svg', href:'computer.html', c:'#47bdf5',
-      desc:'ئەکادیمیای تەواوی کۆمپیوتەر: پارچە، سیستەم، ئاسایش و چارەسەری کێشە، لە ١٠ یەکە.', parts:[by('computer')] },
+    { key:'computer', icon:'🖥️', title:'کۆمپیوتەر', cover:'img/quiz-computer.svg', href:'course.html?c=computer', c:'#47bdf5',
+      desc:'پارچەکان، سیستەم، ئینتەرنێت، ئاسایش و چارەسەری کێشە، بە ٣٠ وانەی کرداری.', parts:[by('computer')] },
     { key:'ai', icon:'🧠', title:'زیرەکی دەستکرد', cover:'img/quiz-ai.svg', href:'course.html?c=ai', c:'#4fd4ff',
       desc:'لە مێژوو و ML تا Neural Network و LLM و Agent، لەگەڵ کۆدی Python و پڕۆژەی کۆتایی.', parts:[by('ai')] },
     { key:'network', icon:'📡', title:'تۆڕ و ئینتەرنێت', cover:'img/quiz-network.svg', href:'course.html?c=network', c:'#0096d1',

@@ -1,11 +1,12 @@
 
-const CACHE_NAME = "technology-knowledge-v32";
+const CACHE_NAME = "technology-knowledge-v33";
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./programming.html",
   "./computer.html",
+  "./courses/computer.md",
   "./quizzes.html",
   "./style.css",
   "./home.css",

@@ -51,8 +51,8 @@ canvas{width:100%;height:auto;border-radius:16px;border:1px solid rgba(var(--acr
 <div class="wrap" id="app"></div>
 <script>
 (function(){
-  var NAMES={html:'HTML',css:'CSS',javascript:'JavaScript',python:'Python',sql:'SQL',php:'PHP',ai:'زیرەکی دەستکرد',network:'تۆڕ و ئینتەرنێت'};
-  var TOTAL={html:30,css:12,javascript:13,python:13,sql:10,php:10,ai:30,network:30};
+  var NAMES={html:'HTML',css:'CSS',javascript:'JavaScript',python:'Python',sql:'SQL',php:'PHP',computer:'کۆمپیوتەر',ai:'زیرەکی دەستکرد',network:'تۆڕ و ئینتەرنێت'};
+  var TOTAL={html:30,css:12,javascript:13,python:13,sql:10,php:10,computer:30,ai:30,network:30};
   var id=new URLSearchParams(location.search).get('c'); if(!NAMES[id]) id='html';
   var app=document.getElementById('app'), done=0;
   try{ done=(JSON.parse(localStorage.getItem('course:'+id)||'{}').done||[]).length; }catch(e){}
