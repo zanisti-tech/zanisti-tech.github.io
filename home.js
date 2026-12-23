@@ -1,15 +1,15 @@
 /* Home page: course cards, real progress from localStorage, badges, reveal animations */
 
 const TRACKS = [
-  { id:'html',       icon:'🌐', title:'HTML',             desc:'بنەمای دروستکردنی وێبسایت',                  href:'course.html?c=html',      total:30, color:'#4ed0f6', done:()=>{ const d=(courseState('html').done||[]); return d.length?d:readArr('programmingHTMLCompleted'); } },
-  { id:'css',        icon:'🎨', title:'CSS',              desc:'دیزاین و جوانکاری وێبسایت',                  href:'course.html?c=css',        total:12, color:'#4da3ff' },
-  { id:'javascript', icon:'⚡', title:'JavaScript',       desc:'کارلێککردن و ئەپی وێب',                      href:'course.html?c=javascript', total:13, color:'#49a5f5' },
+  { id:'html',       icon:'🌐', title:'HTML',             desc:'بنەمای دروستکردنی وێبسایت',                  href:'course.html?c=html',      total:30, color:'hsl(calc(194 + var(--dh,0)),90.3%,calc(63.5% + var(--dl,0%)))', done:()=>{ const d=(courseState('html').done||[]); return d.length?d:readArr('programmingHTMLCompleted'); } },
+  { id:'css',        icon:'🎨', title:'CSS',              desc:'دیزاین و جوانکاری وێبسایت',                  href:'course.html?c=css',        total:12, color:'hsl(calc(211 + var(--dh,0)),100.0%,calc(65.1% + var(--dl,0%)))' },
+  { id:'javascript', icon:'⚡', title:'JavaScript',       desc:'کارلێککردن و ئەپی وێب',                      href:'course.html?c=javascript', total:13, color:'hsl(calc(208 + var(--dh,0)),89.6%,calc(62.4% + var(--dl,0%)))' },
   { id:'python',     icon:'🐍', title:'Python',           desc:'زمانی ئاسان بۆ ئۆتۆمەیشن و داتا',            href:'course.html?c=python',     total:13, color:'#3ddc97' },
   { id:'sql',        icon:'🗄️', title:'SQL',              desc:'بەڕێوەبردنی داتابەیس و داتا',                href:'course.html?c=sql',        total:10, color:'#b388ff' },
-  { id:'php',        icon:'🐘', title:'PHP',              desc:'دروستکردنی سیستەمی وێب لە لای سێرڤەر',        href:'course.html?c=php',        total:10, color:'#8c9eff' },
+  { id:'php',        icon:'🐘', title:'PHP',              desc:'دروستکردنی سیستەمی وێب لە لای سێرڤەر',        href:'course.html?c=php',        total:10, color:'hsl(calc(231 + var(--dh,0)),100.0%,77.5%)' },
   { id:'ai',         icon:'🧠', title:'زیرەکی دەستکرد',   desc:'لە بنەماوە تا مۆدێلە زمانییەکان',            href:'course.html?c=ai',         total:30, color:'#ff5fa2' },
-  { id:'network',    icon:'📡', title:'تۆڕ و ئینتەرنێت',  desc:'IP، DNS، Wi-Fi و ئاسایشی تۆڕ',               href:'course.html?c=network',    total:30, color:'#27d3e6' },
-  { id:'computer',   icon:'🖥️', title:'کۆمپیوتەر',        desc:'پارچە، سیستەم، ئاسایش و چارەسەری کێشە',     href:'course.html?c=computer',   total:30, color:'#6ddbf7' }
+  { id:'network',    icon:'📡', title:'تۆڕ و ئینتەرنێت',  desc:'IP، DNS، Wi-Fi و ئاسایشی تۆڕ',               href:'course.html?c=network',    total:30, color:'hsl(calc(186 + var(--dh,0)),79.3%,calc(52.7% + var(--dl,0%)))' },
+  { id:'computer',   icon:'🖥️', title:'کۆمپیوتەر',        desc:'پارچە، سیستەم، ئاسایش و چارەسەری کێشە',     href:'course.html?c=computer',   total:30, color:'hsl(calc(192 + var(--dh,0)),89.6%,calc(69.8% + var(--dl,0%)))' }
 ];
 
 function readArr(key){
@@ -54,15 +54,15 @@ function render(){
   const by = id => tracks.find(t=>t.id===id);
   const prog = ['html','css','javascript','python','sql','php'].map(by);
   const FIELDS = [
-    { key:'programming', icon:'💻', title:'پرۆگرامسازی', cover:'img/quiz-programming.svg', href:'programming.html', c:'#00bfff',
+    { key:'programming', icon:'💻', title:'پرۆگرامسازی', cover:'img/quiz-programming.svg', href:'programming.html', c:'hsl(calc(195 + var(--dh,0)),100.0%,calc(50.0% + var(--dl,0%)))',
       desc:'شەش کۆرس لە یەک شوێن: لە HTML تا داتابەیس و سێرڤەر، بە نموونەی کۆد و تاقیکردنەوەی ڕاستەوخۆ.', parts:prog },
-    { key:'computer', icon:'🖥️', title:'کۆمپیوتەر', cover:'img/quiz-computer.svg', href:'course.html?c=computer', c:'#47bdf5',
+    { key:'computer', icon:'🖥️', title:'کۆمپیوتەر', cover:'img/quiz-computer.svg', href:'course.html?c=computer', c:'hsl(calc(199 + var(--dh,0)),89.7%,calc(62.0% + var(--dl,0%)))',
       desc:'پارچەکان، سیستەم، ئینتەرنێت، ئاسایش و چارەسەری کێشە، بە ٣٠ وانەی کرداری.', parts:[by('computer')] },
-    { key:'ai', icon:'🧠', title:'زیرەکی دەستکرد', cover:'img/quiz-ai.svg', href:'course.html?c=ai', c:'#4fd4ff',
+    { key:'ai', icon:'🧠', title:'زیرەکی دەستکرد', cover:'img/quiz-ai.svg', href:'course.html?c=ai', c:'hsl(calc(195 + var(--dh,0)),100.0%,calc(65.5% + var(--dl,0%)))',
       desc:'لە مێژوو و ML تا Neural Network و LLM و Agent، لەگەڵ کۆدی Python و پڕۆژەی کۆتایی.', parts:[by('ai')] },
-    { key:'network', icon:'📡', title:'تۆڕ و ئینتەرنێت', cover:'img/quiz-network.svg', href:'course.html?c=network', c:'#0096d1',
+    { key:'network', icon:'📡', title:'تۆڕ و ئینتەرنێت', cover:'img/quiz-network.svg', href:'course.html?c=network', c:'hsl(calc(197 + var(--dh,0)),100.0%,calc(41.0% + var(--dl,0%)))',
       desc:'IP و DNS و Subnetting و Routing و Firewall و VPN و ئاسایش، تا دیزاینی تۆڕی ڕێکخراوە.', parts:[by('network')] }
-    ,{ key:'quiz', icon:'🎯', title:'خۆت تاقی بکەرەوە', cover:'img/field-quiz.svg', href:'quizzes.html', c:'#8fe3ff', quiz:true,
+    ,{ key:'quiz', icon:'🎯', title:'خۆت تاقی بکەرەوە', cover:'img/field-quiz.svg', href:'quizzes.html', c:'hsl(calc(195 + var(--dh,0)),100.0%,78.0%)', quiz:true,
       desc:'تاقیکردنەوەی خێرا بۆ هەموو بوارەکان: بزانە چەندت فێر بووە.', parts:[] }
   ];
   document.getElementById('tracks').innerHTML = FIELDS.map(f => {

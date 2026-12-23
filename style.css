@@ -146,7 +146,7 @@ a {
   align-items: center;
   justify-content: center;
   font-size: 130px;
-  background: linear-gradient(140deg, #260019, #080b24);
+  background: linear-gradient(140deg, #260019, hsl(calc(234 + var(--dh,0)),63.6%,8.6%));
   box-shadow:
     0 0 35px #ff174455,
     inset 0 0 35px #ff174422;
@@ -172,7 +172,7 @@ a {
 .tech-chip {
   top: 5px;
   left: 10%;
-  color: #55aaff;
+  color: hsl(calc(210 + var(--dh,0)),100.0%,calc(66.7% + var(--dl,0%)));
 }
 
 .tech-brain {
@@ -246,10 +246,10 @@ a {
   filter: drop-shadow(0 0 12px currentColor);
 }
 
-.orange { color: #24aef3; }
-.blue { color: #209cff; }
+.orange { color: hsl(calc(200 + var(--dh,0)),89.6%,calc(54.7% + var(--dl,0%))); }
+.blue { color: hsl(calc(207 + var(--dh,0)),100.0%,calc(56.3% + var(--dl,0%))); }
 .purple { color: #d44cff; }
-.cyan { color: var(--ac,#00bfff); }
+.cyan { color: var(--ac,hsl(calc(195 + var(--dh,0)),100.0%,calc(50.0% + var(--dl,0%)))); }
 
 .course-card h3 {
   font-size: 19px;
@@ -310,7 +310,7 @@ a {
 
 .trophy {
   font-size: 75px;
-  filter: drop-shadow(0 0 15px #0d8ff2);
+  filter: drop-shadow(0 0 15px hsl(calc(206 + var(--dh,0)),89.8%,calc(50.0% + var(--dl,0%))));
 }
 
 /* SHORTCUTS */
@@ -684,11 +684,11 @@ footer {
 }
 
 .course-icon.orange {
-  background: #103744;
+  background: hsl(calc(195 + var(--dh,0)),61.9%,16.5%);
 }
 
 .course-icon.blue {
-  background: #102d50;
+  background: hsl(calc(213 + var(--dh,0)),66.7%,18.8%);
 }
 
 .course-icon.purple {
@@ -696,7 +696,7 @@ footer {
 }
 
 .course-icon.cyan {
-  background: #103c43;
+  background: hsl(calc(188 + var(--dh,0)),61.4%,16.3%);
 }
 
 .course-card h3 {
