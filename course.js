@@ -7,6 +7,7 @@ const COURSES = {
   python:     { file:'courses/python.md',     icon:'🐍', title:'Python',            desc:'زمانی ئاسان و بەهێز بۆ ئۆتۆمەیشن، داتا و زیرەکی دەستکرد.', group:'programming' },
   sql:        { file:'courses/sql.md',        icon:'🗄️', title:'SQL',               desc:'بەڕێوەبردنی داتابەیس: خوێندنەوە، زیادکردن، نوێکردنەوە و پەیوەستکردنی خشتەکان.', group:'programming' },
   php:        { file:'courses/php.md',        icon:'🐘', title:'PHP',               desc:'دروستکردنی سیستەمی وێب لە لای سێرڤەر: فۆڕم، داتابەیس و ئاسایش.', group:'programming' },
+  computer:   { file:'courses/computer.md',   icon:'🖥️', title:'کۆمپیوتەر',         desc:'کۆمپیوتەر لە سفرەوە: پارچەکان، سیستەم، ئینتەرنێت، ئاسایش و چارەسەری کێشە.', group:'other' },
   ai:         { file:'courses/ai.md',         icon:'🧠', title:'زیرەکی دەستکرد',    desc:'لە بنەماوە تا مۆدێلە زمانییەکان: فێربوونی ئامێر، داتا، ئەخلاق و بەکارهێنانی AI.', group:'other' },
   network:    { file:'courses/network.md',    icon:'🌐', title:'تۆڕ و ئینتەرنێت',   desc:'تۆڕی کۆمپیوتەر لە سفرەوە: IP، DNS، Wi-Fi، پرۆتۆکۆڵەکان و ئاسایشی تۆڕ.', group:'other' },
   'proj-html': { file:'courses/proj-html.md', icon:'🌐', title:'پڕۆژە: پۆرتفۆلیۆی HTML', desc:'ماڵپەڕی کەسیی خۆت لە سفرەوە دروست بکە.', group:'projects' },
@@ -169,7 +170,7 @@ function updateProgress(){
 
 function quizHTML(q){
   return '<div class="quiz-box"><h3>🧪 پرسیاری خێرا</h3><p>'+inline(q.q)+'</p>'
-    + q.opts.map((o,i)=>'<button class="quiz-opt" data-i="'+i+'">'+inline(o.text)+'</button>').join('')
+    + q.opts.map((o,i)=>[Math.random(),'<button class="quiz-opt" data-i="'+i+'">'+inline(o.text)+'</button>']).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')
     + '<div class="quiz-msg" id="quizMsg"></div></div>';
 }
 
@@ -260,8 +261,7 @@ function fallbackCopy(code,ok){
 function renderMore(){
   const box = document.getElementById('moreCourses');
   const links = [
-    ...Object.entries(COURSES).filter(([id])=>id!==courseId).map(([id,c])=>['course.html?c='+id,c.icon,c.title,c.desc.split(':')[0]]),
-    ['computer.html','🖥️','کۆمپیوتەر','پارچە و پێکهاتەکان']
+    ...Object.entries(COURSES).filter(([id])=>id!==courseId).map(([id,c])=>['course.html?c='+id,c.icon,c.title,c.desc.split(':')[0]])
   ];
   box.innerHTML = links.map(l=>'<a class="course" href="'+l[0]+'"><div class="course-icon">'+l[1]+'</div><h3>'+l[2]+'</h3><p>'+l[3]+'</p><small>بیکەرەوە ←</small></a>').join('');
 }
