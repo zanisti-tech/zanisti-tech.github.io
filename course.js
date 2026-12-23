@@ -80,7 +80,7 @@ function parseCourse(text){
     let m;
     if((m = line.match(/^# (.+)/))){
       flush();
-      cur = { title:m[1], time:'', level:'سەرەتایی', practice:'', quiz:null, html:'' };
+      cur = { title:m[1], time:'', level:'سەرەتایی', practice:'', quizzes:[], html:'' };
       out.push(cur);
       continue;
     }
@@ -92,7 +92,7 @@ function parseCourse(text){
         const parts = m[2].split('|').map(x=>x.trim()).filter(Boolean);
         if(parts.length >= 3){
           const opts = parts.slice(1).map(p=>({ text:p.replace(/^\*/,''), right:p.startsWith('*') }));
-          cur.quiz = { q:parts[0], opts };
+          cur.quizzes.push({ q:parts[0], opts });
         }
       } else cur[m[1]] = m[2];
       continue;
@@ -168,10 +168,12 @@ function updateProgress(){
     'conic-gradient(var(--red) '+(pct*3.6)+'deg,#223543 '+(pct*3.6)+'deg)';
 }
 
-function quizHTML(q){
-  return '<div class="quiz-box"><h3>🧪 پرسیاری خێرا</h3><p>'+inline(q.q)+'</p>'
-    + q.opts.map((o,i)=>[Math.random(),'<button class="quiz-opt" data-i="'+i+'">'+inline(o.text)+'</button>']).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')
-    + '<div class="quiz-msg" id="quizMsg"></div></div>';
+function quizHTML(list){
+  return '<div class="quiz-box"><h3>🧪 پرسیارەکان ('+list.length+')</h3>'
+    + list.map((q,n)=>'<div class="quiz-item" data-q="'+n+'"><p>'+(n+1)+'. '+inline(q.q)+'</p>'
+      + q.opts.map((o,i)=>[Math.random(),'<button class="quiz-opt" data-i="'+i+'">'+inline(o.text)+'</button>']).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')
+      + '<div class="quiz-msg"></div></div>').join('')
+    + '<div class="quiz-score" id="quizScore"></div></div>';
 }
 
 function openLesson(i, scroll=true){
@@ -188,7 +190,8 @@ function openLesson(i, scroll=true){
     + '<h2>'+inline(l.title)+'</h2>'
     + l.html
     + (l.practice?'<div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>'+inline(l.practice)+'</p></div>':'')
-    + (l.quiz?quizHTML(l.quiz):'')
+    + '<div id="exSlot"></div>'
+    + (l.quizzes.length?quizHTML(l.quizzes):'')
     + '<div class="lesson-actions">'
     + '<button class="action-btn secondary" id="prevBtn" '+(i===0?'disabled':'')+'>← وانەی پێشوو</button>'
     + '<button class="action-btn" id="doneBtn">'+(completed.has(i)?'✓ وانەکە تەواوە':'تەواوکردنی وانە ✓')+'</button>'
@@ -207,17 +210,20 @@ function openLesson(i, scroll=true){
       else showToast('✓ وانەکە تەواو کرا');
     }
   };
-  document.querySelectorAll('.quiz-opt').forEach(btn=>{
-    btn.onclick = ()=>{
-      const opt = l.quiz.opts[+btn.dataset.i];
-      document.querySelectorAll('.quiz-opt').forEach((b,k)=>{
-        b.disabled = true;
-        if(l.quiz.opts[k].right) b.classList.add('right');
-      });
-      if(!opt.right) btn.classList.add('wrong');
-      const msg = document.getElementById('quizMsg');
-      msg.textContent = opt.right ? '✅ ڕاستە! زۆر باشە.' : '❌ نەخێر، وەڵامی ڕاست بە سەوز دیاری کراوە.';
-    };
+  if(window.ZTEXmount) ZTEXmount(courseId, i, document.getElementById('exSlot'), inline);
+  let answered = 0, good = 0;
+  document.querySelectorAll('.quiz-item').forEach(item=>{
+    const q = l.quizzes[+item.dataset.q], btns = item.querySelectorAll('.quiz-opt');
+    btns.forEach(btn=>{
+      btn.onclick = ()=>{
+        const opt = q.opts[+btn.dataset.i];
+        btns.forEach(b=>{ b.disabled = true; if(q.opts[+b.dataset.i].right) b.classList.add('right'); });
+        if(!opt.right) btn.classList.add('wrong');
+        item.querySelector('.quiz-msg').textContent = opt.right ? '✅ ڕاستە! زۆر باشە.' : '❌ نەخێر، وەڵامی ڕاست بە سەوز دیاری کراوە.';
+        answered++; if(opt.right) good++;
+        if(answered===l.quizzes.length) document.getElementById('quizScore').textContent = 'ئەنجام: '+good+' لە '+answered+(good===answered?' 🎉':' — وانەکە دووبارە ببینە و هەوڵ بدەوە.');
+      };
+    });
   });
 
   renderLessons();
@@ -299,7 +305,7 @@ function renderMore(){
   document.getElementById('heroStats').innerHTML =
     '<div class="hero-stat"><b>'+lessons.length+'</b>وانە</div>'
     + (mins?'<div class="hero-stat"><b>'+Math.round(mins/60*10)/10+'</b>کاتژمێر</div>':'')
-    + '<div class="hero-stat"><b>'+lessons.filter(l=>l.quiz).length+'</b>پرسیار</div>';
+    + '<div class="hero-stat"><b>'+lessons.reduce((n,l)=>n+l.quizzes.length,0)+'</b>پرسیار</div>';
 
   document.getElementById('lessonContent').innerHTML = welcomeHTML();
   document.getElementById('startBtn').onclick = ()=>openLesson(Math.min(saved.last>=0 && saved.last<lessons.length ? saved.last : 0, lessons.length-1));

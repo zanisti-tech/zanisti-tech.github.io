@@ -53,7 +53,7 @@
     <div class="hero-content">
       <h1>فێربوونی <span>PHP</span> بە کوردی 🐘</h1>
       <p>فێربوونی PHP بە کوردی: فۆڕم، Session، PDO، MySQL و ئاسایشی بنەڕەتی لە سەرەتاوە تا پڕۆژە.</p>
-      <div class="hero-stats"><div class="hero-stat"><b>10</b>وانە</div><div class="hero-stat"><b>10</b>پرسیار</div><div class="hero-stat"><b>بەخۆڕایی</b>بۆ هەمووان</div></div>
+      <div class="hero-stats"><div class="hero-stat"><b>10</b>وانە</div><div class="hero-stat"><b>30</b>پرسیار</div><div class="hero-stat"><b>بەخۆڕایی</b>بۆ هەمووان</div></div>
       <div class="cta-row"><a class="action-btn" href="../course.html?c=php">🚀 دەستپێکردن بە شێوەی کارلێککار (پێشکەوتن و پرسیار)</a></div>
     </div>
   </section>
@@ -90,7 +90,7 @@ $name = &quot;ئاسۆ&quot;;
 &lt;/body&gt;
 &lt;/html&gt;</pre></div><p>لێرەدا <code>&lt;?= ... ?&gt;</code> کورتکراوەی <code>&lt;?php echo ... ?&gt;</code>ـە. دەبینیت <code>htmlspecialchars</code> بەکارهێنراوە؛ ئەمە بۆ ئاسایشە و لە وانەی حەوتەمدا بە وردی باسی دەکەین.</p><div class="tip">💡 هەمیشە فایلەکانت بە <code>.php</code> پاشگر پاشەکەوت بکە و لە ڕێگەی سێرڤەرەوە بیانکەرەوە. ئەگەر فایلەکە بە دووانە-کلیک بکەیتەوە، کۆدەکە جێبەجێ ناکرێت و تەنها دەقەکە دەبینیت.</div><div class="tip">💡 لە فایلێکی PHPـی خاوێن (بێ HTML) پێویست ناکات تاگی <code>?&gt;</code> ی کۆتایی بنووسیت؛ ئەمە ڕێگری دەکات لە هەڵەی بۆشایی نەویستراو.</div>
     <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>XAMPP دابمەزرێنە یان لە تێرمیناڵ <code>php -v</code> تاقی بکەوە. فایلێکی <code>hello.php</code> دروست بکە، <code>echo</code> بەکاربهێنە بۆ نووسینی ناوەکەت، پاشان بە <code>php -S localhost:8000</code> بیکەرەوە لە وێبگەڕ. دواتر بە <code>date('Y-m-d')</code> ڕێکەوتی ئەمڕۆش پیشان بدە.</p></div>
-    <details class="quiz-box"><summary>🧪 PHP لە کوێ جێبەجێ دەکرێت؟</summary><ul><li>لەسەر سێرڤەر، پێش ئەوەی وەڵام بگاتە وێبگەڕ ✅</li><li>لەناو وێبگەڕی بەکارهێنەر</li><li>تەنها لەناو داتابەیس</li><li>لەناو کارتی شاشە</li></ul></details>
+    <details class="quiz-box"><summary>🧪 PHP لە کوێ جێبەجێ دەکرێت؟</summary><ul><li>لەسەر سێرڤەر، پێش ئەوەی وەڵام بگاتە وێبگەڕ ✅</li><li>لەناو وێبگەڕی بەکارهێنەر</li><li>تەنها لەناو داتابەیس</li><li>لەناو کارتی شاشە</li></ul></details><details class="quiz-box"><summary>🧪 بلۆکی کۆدی PHP بە چی دەست پێدەکات؟</summary><ul><li><code>&lt;?php</code> ✅</li><li><code>&lt;php&gt;</code></li><li><code>&lt;script php&gt;</code></li></ul></details><details class="quiz-box"><summary>🧪 بەکارهێنەر کۆدی PHP لە وێبگەڕ دەبینێت؟</summary><ul><li>نەخێر، تەنها ئەنجامەکەی ✅</li><li>بەڵێ، هەمووی</li><li>تەنها لە مۆبایل</li></ul></details>
   </div></article>
 
   <article class="panel" id="lesson-2"><div class="lesson-body">
@@ -114,7 +114,7 @@ echo gettype($age);   // integer
 const SITE_NAME = &quot;Kurd Code&quot;;
 echo &quot;\n&quot; . SITE_NAME;</pre></div><p>لێرە <code>const</code> بەهایەکی نەگۆڕ دروست دەکات کە دواتر ناتوانیت بیگۆڕیت. <code>declare(strict_types=1)</code> وا دەکات PHP لە جۆری داتا ڕەقتر بێت و هەڵەی شاراوە کەمتر ڕووبدات.</p><div class="tip">💡 بۆ دیبەگکردن <code>var_dump($x)</code> باشترین هاوڕێتە، چونکە جۆر و بەهاکە پێکەوە پیشان دەدات.</div><div class="tip">💡 ناوی گۆڕاوەکان بە مانا بنووسە: <code>$userEmail</code> زۆر باشترە لە <code>$x</code>. کۆدەکەت دواتر خوێندنەوەی ئاسانتر دەبێت.</div>
     <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>فایلێک دروست بکە کە گۆڕاوەکانی ناو، تەمەن، بەرزی (float) و <code>isStudent</code> (bool) تێدا بێت. بە <code>echo</code> و تێکەڵکردنی دەق (interpolation) ڕستەیەکی تەواو چاپ بکە، پاشان <code>var_dump</code> بەکاربهێنە بۆ بینینی جۆری هەر گۆڕاوێک.</p></div>
-    <details class="quiz-box"><summary>🧪 کام دانە گۆڕاوێکی دروستی PHPـە؟</summary><ul><li>$user_name ✅</li><li>user_name</li><li>#name</li><li>$1name</li></ul></details>
+    <details class="quiz-box"><summary>🧪 کام دانە گۆڕاوێکی دروستی PHPـە؟</summary><ul><li>$user_name ✅</li><li>user_name</li><li>#name</li><li>$1name</li></ul></details><details class="quiz-box"><summary>🧪 کام نیشانە دوو دەق دەلکێنێت؟</summary><ul><li><code>.</code> ✅</li><li><code>+</code></li><li><code>&amp;</code></li></ul></details><details class="quiz-box"><summary>🧪 <code>echo 'سڵاو $name';</code> چی چاپ دەکات؟</summary><ul><li><code>$name</code> وەک خۆی ✅</li><li>بەهای <code>$name</code></li><li>هیچ</li></ul></details>
   </div></article>
 
   <article class="panel" id="lesson-3"><div class="lesson-body">
@@ -144,7 +144,7 @@ echo $user[&quot;city&quot;] ?? &quot;نەزانراو&quot;; // نەزانرا�
 echo &quot;\n&quot;;
 echo $score &gt; 50 ? &quot;دەرچوو&quot; : &quot;کەوتوو&quot;;</pre></div><div class="tip">💡 <code>match</code> ئەگەر هیچ حاڵەتێک نەگونجێت و <code>default</code> نەبێت، هەڵە (UnhandledMatchError) دەدات. هەمیشە <code>default</code> دابنێ.</div><div class="tip">💡 هەڵەی باو: نووسینی <code>if ($a = 5)</code> بە یەک <code>=</code>. ئەمە بەها دادەنێت نەک بەراورد بکات. دەبێت <code>===</code> بنووسیت.</div>
     <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>نمرەیەک وەربگرە (لەناو کۆدەکە دایبنێ) و بە <code>if / elseif / else</code> پۆلی بکە: ٩٠+ ئایە، ٧٠+ باشە، ٥٠+ ڕێگەپێدراو، ئەگینا شکست. پاشان هەمان کار بە <code>match</code> بکە و بەراوردی بکە. هەروەها <code>??</code> بەکاربهێنە بۆ بەهای بنەڕەتی.</p></div>
-    <details class="quiz-box"><summary>🧪 جیاوازی <code>==</code> و <code>===</code> چییە؟</summary><ul><li><code>===</code> هەم بەها و هەم جۆر بەراورد دەکات ✅</li><li><code>===</code> تەنها بەها بەراورد دەکات</li><li>هیچ جیاوازییەک نییە</li><li><code>==</code> هەمیشە ڕاستە</li></ul></details>
+    <details class="quiz-box"><summary>🧪 جیاوازی <code>==</code> و <code>===</code> چییە؟</summary><ul><li><code>===</code> هەم بەها و هەم جۆر بەراورد دەکات ✅</li><li><code>===</code> تەنها بەها بەراورد دەکات</li><li>هیچ جیاوازییەک نییە</li><li><code>==</code> هەمیشە ڕاستە</li></ul></details><details class="quiz-box"><summary>🧪 <code>$x ?? &quot;0&quot;</code> کەی <code>&quot;0&quot;</code> دەدات؟</summary><ul><li>ئەگەر <code>$x</code> نەبێت یان <code>null</code> بێت ✅</li><li>ئەگەر <code>$x</code> ژمارە بێت</li><li>هەمیشە</li></ul></details><details class="quiz-box"><summary>🧪 <code>5 === &quot;5&quot;</code> لە PHP چییە؟</summary><ul><li><code>false</code> ✅</li><li><code>true</code></li><li>هەڵە</li></ul></details>
   </div></article>
 
   <article class="panel" id="lesson-4"><div class="lesson-body">
@@ -177,7 +177,7 @@ foreach ($names as $index =&gt; $name) {
     echo ($index + 1) . &quot;. $name\n&quot;;
 }</pre></div><div class="tip">💡 لە <code>while</code> هەمیشە دڵنیابە شتێک لەناو لووپەکە دەگۆڕێت (وەک <code>$n++</code>)، ئەگینا لووپەکە بێکۆتایی دەبێت.</div><div class="tip">💡 لە زۆربەی کاتەکان <code>foreach</code> لە <code>for</code> پاکترە بۆ ئارەیی، چونکە پێویستت بە ژمارەکردنی index نییە.</div>
     <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>بە <code>for</code> تەختەی لێکدانی ژمارەی ٧ (١ تا ١٠) چاپ بکە. پاشان بە <code>while</code> ژمارە دووانەکانی نێوان ١ و ٢٠ کۆ بکەرەوە. لە کۆتاییدا بە <code>foreach</code> ئارەییەک لە ناوی سێ هاوڕێ چاپ بکە.</p></div>
-    <details class="quiz-box"><summary>🧪 کام لووپ باشترە بۆ پێدا چوونەوەی هەموو ئەندامەکانی ئارەییەک؟</summary><ul><li>foreach ✅</li><li>if</li><li>match</li><li>const</li></ul></details>
+    <details class="quiz-box"><summary>🧪 کام لووپ باشترە بۆ پێدا چوونەوەی هەموو ئەندامەکانی ئارەییەک؟</summary><ul><li>foreach ✅</li><li>if</li><li>match</li><li>const</li></ul></details><details class="quiz-box"><summary>🧪 <code>do...while</code> لانی کەم چەند جار جێبەجێ دەبێت؟</summary><ul><li>یەک جار ✅</li><li>سفر جار</li><li>دوو جار</li></ul></details><details class="quiz-box"><summary>🧪 کام فەرمان لووپەکە دەوەستێنێت؟</summary><ul><li><code>break</code> ✅</li><li><code>continue</code></li><li><code>skip</code></li></ul></details>
   </div></article>
 
   <article class="panel" id="lesson-5"><div class="lesson-body">
@@ -210,7 +210,7 @@ echo &quot;باشەکان: &quot; . count($top) . &quot;\n&quot;;
 $doubled = array_map(fn($n) =&gt; $n * 2, [1, 2, 3]);
 print_r($doubled);</pre></div><div class="tip">💡 بۆ بینینی ناوەڕۆکی ئارەییەک <code>print_r($arr)</code> یان <code>var_dump($arr)</code> بەکاربهێنە. ئەگەر لە وێبگەڕ بێت، لەناو <code>&lt;pre&gt;</code> دایبنێ بۆ ئەوەی جوان بێت.</div><div class="tip">💡 پێش خوێندنەوەی کلیلێک کە لەوانەیە نەبێت، <code>??</code> بەکاربهێنە: <code>$arr[&quot;x&quot;] ?? &quot;default&quot;</code>. ئەمە ڕێگری لە warning دەکات.</div>
     <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>ئارەییەکی ئەسۆسیەیتیڤ بۆ سێ قوتابی دروست بکە (ناو و نمرە). بە <code>foreach</code> هەموویان چاپ بکە، پاشان نمرەی مامناوەند بە <code>array_sum</code> و <code>count</code> بدۆزەرەوە و بە <code>array_filter</code> ئەوانە ببینە کە نمرەیان لە ٧٠ زیاترە.</p></div>
-    <details class="quiz-box"><summary>🧪 چۆن ئەندامێکی نوێ لە کۆتایی ئارەییەک زیاد دەکەیت؟</summary><ul><li>$arr[] = &quot;نوێ&quot;; ✅</li><li>$arr.add(&quot;نوێ&quot;);</li><li>add($arr, &quot;نوێ&quot;);</li><li>$arr-&gt;push = &quot;نوێ&quot;;</li></ul></details>
+    <details class="quiz-box"><summary>🧪 چۆن ئەندامێکی نوێ لە کۆتایی ئارەییەک زیاد دەکەیت؟</summary><ul><li>$arr[] = &quot;نوێ&quot;; ✅</li><li>$arr.add(&quot;نوێ&quot;);</li><li>add($arr, &quot;نوێ&quot;);</li><li>$arr-&gt;push = &quot;نوێ&quot;;</li></ul></details><details class="quiz-box"><summary>🧪 <code>count([1, 2, 3])</code> چییە؟</summary><ul><li><code>3</code> ✅</li><li><code>6</code></li><li><code>2</code></li></ul></details><details class="quiz-box"><summary>🧪 ئارەیی associative کلیلەکانی چین؟</summary><ul><li>دەق ✅</li><li>تەنها ژمارەی ڕیزبەند</li><li>هیچ کلیلێکی نییە</li></ul></details>
   </div></article>
 
   <article class="panel" id="lesson-6"><div class="lesson-body">
@@ -246,7 +246,7 @@ $tax = 0.1;
 $withTax = fn(float $price): float =&gt; $price * (1 + $tax);
 echo $withTax(100.0);                         // 110</pre></div><div class="tip">💡 هەر فەنکشنێک با تەنها یەک کار بکات و ناوەکەی کارەکەی ڕوون بکاتەوە، وەک <code>calculateTotal</code>. ئەمە تاقیکردنەوە و چاککردن ئاسان دەکات.</div><div class="tip">💡 بیرت بێت <code>return</code> فەنکشنەکە دەوەستێنێت؛ هەر کۆدێک دوای <code>return</code> جێبەجێ ناکرێت.</div>
     <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>فەنکشنێکی <code>average(array $numbers): float</code> بنووسە. پاشان فەنکشنێکی <code>greet(string $name, string $greeting = &quot;سڵاو&quot;)</code> دروست بکە و بە named arguments بانگی بکە. لە کۆتاییدا arrow function بنووسە بۆ دووقاتکردنی ژمارەکان.</p></div>
-    <details class="quiz-box"><summary>🧪 <code>: int</code> لە دوای فەنکشنێک (وەک <code>function add(int $a, int $b): int</code>) چ مانایەکی هەیە؟</summary><ul><li>جۆری ئەو بەهایەیە کە فەنکشنەکە دەیگەڕێنێتەوە ✅</li><li>فەنکشنەکە دەبێت دوو ژمارە وەربگرێت</li><li>فەنکشنەکە هیچ ناگەڕێنێتەوە</li><li>ناوی فەنکشنەکەیە</li></ul></details>
+    <details class="quiz-box"><summary>🧪 <code>: int</code> لە دوای فەنکشنێک (وەک <code>function add(int $a, int $b): int</code>) چ مانایەکی هەیە؟</summary><ul><li>جۆری ئەو بەهایەیە کە فەنکشنەکە دەیگەڕێنێتەوە ✅</li><li>فەنکشنەکە دەبێت دوو ژمارە وەربگرێت</li><li>فەنکشنەکە هیچ ناگەڕێنێتەوە</li><li>ناوی فەنکشنەکەیە</li></ul></details><details class="quiz-box"><summary>🧪 فەنکشن بە کام وشە دروست دەکرێت؟</summary><ul><li><code>function</code> ✅</li><li><code>def</code></li><li><code>method</code></li></ul></details><details class="quiz-box"><summary>🧪 کام وشە بەها دەگەڕێنێتەوە؟</summary><ul><li><code>return</code> ✅</li><li><code>echo</code></li><li><code>give</code></li></ul></details>
   </div></article>
 
   <article class="panel" id="lesson-7"><div class="lesson-body">
@@ -290,7 +290,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     &lt;p&gt;بەخێربێیت &lt;?= e($name) ?&gt;!&lt;/p&gt;
 &lt;?php endif; ?&gt;</pre></div><p>لێرە فەنکشنی <code>e()</code> دروست کراوە بۆ ئەوەی هەر جارێک دووبارە نەنووسینەوە. تێبینی بکە: تەنانەت <code>value</code> ی ناو inputیش بە <code>e()</code> پارێزراوە.</p><div class="tip">💡 یاسا: هەموو شتێک کە لە بەکارهێنەرەوە هاتووە، پێش پیشاندان لە HTML بە <code>htmlspecialchars</code> بپارێزە. بێ ئیستسنا.</div><div class="tip">💡 لە فۆرمێکی گۆڕانکاری (وەک تۆمارکردن) هەمیشە <code>method=&quot;post&quot;</code> بەکاربهێنە، نەک GET.</div>
     <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>فۆرمێکی تۆمارکردن دروست بکە کە ناو و ئیمەیڵ بە POST دەنێرێت. لە PHP بەهاکان بخوێنەوە، بە <code>trim</code> و <code>filter_var(..., FILTER_VALIDATE_EMAIL)</code> بیانپشکنە و تەنها دوای پشکنین بە <code>htmlspecialchars</code> پیشانی بدە. هەڵەکان لە لیستێکدا پیشان بدە.</p></div>
-    <details class="quiz-box"><summary>🧪 بۆچی دەبێت دەرچووی بەکارهێنەر بە <code>htmlspecialchars</code> بپارێزین؟</summary><ul><li>بۆ ڕێگریکردن لە هێرشی XSS ✅</li><li>بۆ خێراکردنی ماڵپەڕەکە</li><li>بۆ شاردنەوەی داتابەیس</li><li>بۆ گۆڕینی زمان</li></ul></details>
+    <details class="quiz-box"><summary>🧪 بۆچی دەبێت دەرچووی بەکارهێنەر بە <code>htmlspecialchars</code> بپارێزین؟</summary><ul><li>بۆ ڕێگریکردن لە هێرشی XSS ✅</li><li>بۆ خێراکردنی ماڵپەڕەکە</li><li>بۆ شاردنەوەی داتابەیس</li><li>بۆ گۆڕینی زمان</li></ul></details><details class="quiz-box"><summary>🧪 داتای URL (<code>?q=php</code>) بە چی دەخوێنرێتەوە؟</summary><ul><li><code>$_GET</code> ✅</li><li><code>$_POST</code></li><li><code>$_FILES</code></li></ul></details><details class="quiz-box"><summary>🧪 <code>filter_var($x, FILTER_VALIDATE_EMAIL)</code> چی دەکات؟</summary><ul><li>دەپشکنێت ئیمەیڵەکە دروستە ✅</li><li>ئیمەیڵ دەنێرێت</li><li>ئیمەیڵ دەسڕێتەوە</li></ul></details>
   </div></article>
 
   <article class="panel" id="lesson-8"><div class="lesson-body">
@@ -329,7 +329,7 @@ echo &quot;زمان: &quot; . htmlspecialchars($_COOKIE['lang'] ?? 'ckb', ENT_QU
 // $_SESSION = [];
 // session_destroy();</pre></div><div class="tip">💡 <code>setcookie()</code> و <code>session_start()</code> دەبێت پێش ئەوەی هیچ دەقێک چاپ بکەیت بانگ بکرێن، چونکە لە headerـی HTTP کار دەکەن. ئەگینا هەڵەی &quot;headers already sent&quot; دەبینیت.</div><div class="tip">💡 بۆ cookieـەکانی ڕێکخستن، هەمیشە بەهاکە بپشکنە (وەک لەسەرەوە لیستی ڕێگەپێدراو بەکارهاتووە)، چونکە cookie دەتوانرێت دەستکاری بکرێت.</div>
     <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>ژمارەدەرێکی سەردان دروست بکە بە session کە هەر جارێک لاپەڕە نوێ بکەیتەوە یەک زیاد دەکات. دواتر cookie یەک دروست بکە بۆ هەڵگرتنی زمانی هەڵبژێردراو بە <code>httponly</code> و ماوەی ٣٠ ڕۆژ، و بە <code>??</code> بیخوێنەوە.</p></div>
-    <details class="quiz-box"><summary>🧪 کام لەمانە لەسەر سێرڤەر هەڵدەگیرێت؟</summary><ul><li>دراوەکانی session ✅</li><li>دراوەکانی cookie</li><li>ناوەڕۆکی URL</li><li>ناوی وێبگەڕ</li></ul></details>
+    <details class="quiz-box"><summary>🧪 کام لەمانە لەسەر سێرڤەر هەڵدەگیرێت؟</summary><ul><li>دراوەکانی session ✅</li><li>دراوەکانی cookie</li><li>ناوەڕۆکی URL</li><li>ناوی وێبگەڕ</li></ul></details><details class="quiz-box"><summary>🧪 <code>session_start()</code> کەی بانگ دەکرێت؟</summary><ul><li>پێش هەر دەرچوویەک ✅</li><li>لە کۆتایی پەڕە</li><li>دوای <code>echo</code></li></ul></details><details class="quiz-box"><summary>🧪 <code>httponly</code> چی دەکات؟</summary><ul><li>JavaScript ناتوانێت cookie بخوێنێتەوە ✅</li><li>cookie دەسڕێتەوە</li><li>پەڕە خێرا دەکات</li></ul></details>
   </div></article>
 
   <article class="panel" id="lesson-9"><div class="lesson-body">
@@ -362,7 +362,7 @@ foreach ($stmt-&gt;fetchAll() as $row) {
         . ': ' . (int) $row['score'] . &quot;\n&quot;;
 }</pre></div><p>دەبینیت هیچ گۆڕاوێکی بەکارهێنەر ڕاستەوخۆ نەخراوەتە ناو ڕستەی SQL. هەروەها لە کاتی پیشاندانی ناو، <code>htmlspecialchars</code> بەکارهاتووە، چونکە داتای ناو داتابەیس لەوانەیە لە بەکارهێنەرێکەوە هاتبێت.</p><div class="tip">💡 یاسای زێڕین: هەرگیز <code>&quot;... WHERE x = '$value'&quot;</code> مەنووسە. هەمیشە <code>prepare()</code> و <code>execute()</code> بەکاربهێنە. ئەمە تەنانەت بۆ داتای GET و cookie و session یش دروستە.</div><div class="tip">💡 لە پرۆژەی ڕاستەقینە بەکارهێنەری <code>root</code> بەکارمەهێنە. بەکارهێنەرێکی تایبەت بە مۆڵەتی کەم دروست بکە، و زانیاری پەیوەندی لە فایلێکی جیا (دەرەوەی فۆڵدەری گشتی) هەڵبگرە.</div>
     <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>لە phpMyAdmin داتابەیسێک بە ناوی <code>school</code> و خشتەی <code>students</code> (id, name, score) دروست بکە. بە PDO پەیوەندی بکە، سێ قوتابی بە prepared statement زیاد بکە، دواتر بە <code>SELECT ... WHERE score &gt;= :min</code> ئەوانە پیشان بدە کە نمرەیان لە ٧٠ زیاترە و ناوەکان بە <code>htmlspecialchars</code> چاپ بکە.</p></div>
-    <details class="quiz-box"><summary>🧪 باشترین ڕێگا بۆ ڕێگریکردن لە SQL Injection چییە؟</summary><ul><li>Prepared statements لەگەڵ پارامیتەری bind کراو ✅</li><li>لابردنی هێمای ' لە بەکارهێنەر</li><li>شاردنەوەی ناوی خشتەکان</li><li>بەکارهێنانی POST لە جیاتی GET</li></ul></details>
+    <details class="quiz-box"><summary>🧪 باشترین ڕێگا بۆ ڕێگریکردن لە SQL Injection چییە؟</summary><ul><li>Prepared statements لەگەڵ پارامیتەری bind کراو ✅</li><li>لابردنی هێمای ' لە بەکارهێنەر</li><li>شاردنەوەی ناوی خشتەکان</li><li>بەکارهێنانی POST لە جیاتی GET</li></ul></details><details class="quiz-box"><summary>🧪 لە prepared statement دا بەها چۆن دەنێردرێت؟</summary><ul><li>جیا لە کۆدی SQL ✅</li><li>بە لکاندن لەناو دەقی SQL</li><li>لە ناو URL</li></ul></details><details class="quiz-box"><summary>🧪 <code>charset=utf8mb4</code> بۆ چییە؟</summary><ul><li>پشتگیری پیتی کوردی و ئیمۆجی ✅</li><li>خێرایی پەیوەندی</li><li>شاردنەوەی وشەی نهێنی</li></ul></details>
   </div></article>
 
   <article class="panel" id="lesson-10"><div class="lesson-body">
@@ -480,7 +480,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 &lt;/body&gt;
 &lt;/html&gt;</pre></div><div class="tip">💡 <code>PASSWORD_DEFAULT</code> بە خۆکار باشترین ئەلگۆریتم هەڵدەبژێرێت و لە داهاتوو دەگۆڕدرێت، بۆیە ستوونی <code>password_hash</code> بە <code>VARCHAR(255)</code> دابنێ.</div><div class="tip">💡 ئەم پرۆژەیە بۆ فێربوونە. بۆ ماڵپەڕی ڕاستەقینە HTTPS، CSRF token و سنووردارکردنی هەوڵی چوونەژوورەوە (rate limiting) زیاد بکە.</div>
     <div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>کۆدەکە لە فایلێکی <code>auth.php</code> دابنێ و داتابەیسەکە دروست بکە. تاقی بکەوە: تۆمارکردن، چوونەژوورەوە بە وشەی نهێنی هەڵە و دروست، و چوونەدەرەوە. پاشان تایبەتمەندییەک زیاد بکە: لاپەڕەیەکی <code>profile.php</code> کە تەنها بۆ بەکارهێنەری چووەژوورەوە دەکرێتەوە.</p></div>
-    <details class="quiz-box"><summary>🧪 بۆچی وشەی نهێنی بە <code>password_hash</code> هەڵدەگیرێت نەک وەک خۆی؟</summary><ul><li>ئەگەر داتابەیس دزرا، وشەی نهێنی ڕاستەقینە نابینرێت ✅</li><li>بۆ ئەوەی داتابەیس خێراتر بێت</li><li>چونکە MySQL ناتوانێت دەق هەڵبگرێت</li><li>بۆ کورتکردنەوەی وشەی نهێنی</li></ul></details>
+    <details class="quiz-box"><summary>🧪 بۆچی وشەی نهێنی بە <code>password_hash</code> هەڵدەگیرێت نەک وەک خۆی؟</summary><ul><li>ئەگەر داتابەیس دزرا، وشەی نهێنی ڕاستەقینە نابینرێت ✅</li><li>بۆ ئەوەی داتابەیس خێراتر بێت</li><li>چونکە MySQL ناتوانێت دەق هەڵبگرێت</li><li>بۆ کورتکردنەوەی وشەی نهێنی</li></ul></details><details class="quiz-box"><summary>🧪 کام فەنکشن وشەی نهێنی بەراورد دەکات لەگەڵ hash؟</summary><ul><li><code>password_verify()</code> ✅</li><li><code>password_hash()</code></li><li><code>strcmp()</code></li></ul></details><details class="quiz-box"><summary>🧪 دوای چوونەژوورەوە کام فەنکشن بۆ ئاسایش گرنگە؟</summary><ul><li><code>session_regenerate_id(true)</code> ✅</li><li><code>session_unset()</code></li><li><code>phpinfo()</code></li></ul></details>
   </div></article>
   <div class="cta-row"><a class="action-btn" href="../course.html?c=php">پێشکەوتنی خۆت پاشەکەوت بکە ←</a><a class="action-btn secondary" href="../index.html">گەڕانەوە بۆ ماڵەوە</a></div>
 </main>

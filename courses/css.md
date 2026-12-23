@@ -4,6 +4,8 @@
 @level: سەرەتایی
 @practice: فایلێکی `index.html` و فایلێکی `style.css` دروست بکە. لە HTML دا `h1` و دوو `p` بنووسە، فایلی CSS بەستەرەوە بە `link`، ئینجا ڕەنگی `h1` بگۆڕە و ڕەنگی نووسینی `p` یش دیاری بکە.
 @quiz: کامیان باشترین شێوازە بۆ زۆربەی پڕۆژەکان بۆ زیادکردنی CSS؟ | *فایلێکی جیاوازی `.css` و بەستنەوەی بە `link` | نووسینی هەموو شتێک لەناو `style` ی هەر ئێلێمێنتێک | نووسینی CSS لەناو فایلی JavaScript بە ناچاری | ناتوانرێت CSS زیاد بکرێت
+@quiz: CSS کورتکراوەی چییە؟ | *Cascading Style Sheets | Computer Style System | Creative Style Script
+@quiz: لە `color: red;` دا `color` چییە؟ | *property | selector | value
 
 ### CSS چییە؟
 
@@ -57,6 +59,8 @@ h1 {
 @level: سەرەتایی
 @practice: لاپەڕەیەکی HTML دروست بکە کە سێ `p` و یەک `div` ی تێدا بێت. یەکێک لە `p` ەکان class ی `note` ی هەبێت و یەکێکیان id ی `main-text`. بە سێ شێوازی جیاواز (تاگ، class و id) ڕەنگی جیاواز بدە بە هەرسێکیان.
 @quiz: کام selector ئێلێمێنتی هەیە کە class ی `box` ی هەیە؟ | *`.box` | `#box` | `box` | `*box`
+@quiz: کام selector بە `id` هەڵدەبژێرێت؟ | *`#menu` | `.menu` | `menu`
+@quiz: `div p` چی هەڵدەبژێرێت؟ | *هەموو `p` ەکانی ناو `div` | `div` و `p` بە جیا | تەنها `div`
 
 ### Selector چییە؟
 
@@ -127,6 +131,8 @@ h1, h2 {
 @practice: لاپەڕەیەک دروست بکە کە `h1` و `p` ی تێدا بێت. ڕەنگی پشتەوەی `body` بە `hex` دیاری بکە، ڕەنگی نووسین بە `rgb`، قەبارەی `p` بە `rem`، و `font-family` یەک دیاری بکە کە `sans-serif` ی وەک بدیل تێدابێت.
 
 @quiz: کام یەکە بەپێی قەبارەی فۆنتی ئێلێمێنتی دایک دەگۆڕێت؟ | *`em` | `px` | `cm` | `pt` ی چەسپاو
+@quiz: `rem` بەپێی چی دەژمێردرێت؟ | *قەبارەی فۆنتی `html` | پانی شاشە | قەبارەی وێنە
+@quiz: کامیان ڕەنگی سوورە بە hex؟ | *`#ff0000` | `#0000ff` | `#00ff00`
 
 ### ڕێگاکانی نووسینی ڕەنگ
 
@@ -186,6 +192,8 @@ body {
 @level: سەرەتایی
 @practice: `div` ێک دروست بکە بە `width: 200px`، `padding: 20px`، `border: 5px solid black` و `margin: 30px`. دوو جار بیکە: یەکجار بە `box-sizing: content-box` و جارێکی تر بە `border-box`، و بەراورد بکە کە پانی کۆتایی چۆن دەگۆڕێت.
 @quiz: لە `box-sizing: border-box` دا، `width` ی ئێلێمێنت چی لەخۆ دەگرێت؟ | *content و padding و border | تەنها content | تەنها margin | هەموو شتێک لەگەڵ margin
+@quiz: کام بەش بۆشایی دەرەوەی سندوقەکەیە؟ | *`margin` | `padding` | `border`
+@quiz: بۆ ناوەڕاستکردنی بلۆکێک بە ئاسۆیی چی دەنووسیت؟ | *`margin: 0 auto` | `padding: center` | `align: middle`
 
 ### هەموو ئێلێمێنتێک سندوقێکە
 
@@ -243,6 +251,8 @@ body {
 @level: ناوەندی
 @practice: سێ `div` ی بچووک دروست بکە. جارێک بە `display: block`، جارێک `inline-block`، و جارێک `none` بیانگۆڕە. ئینجا کارتێک دروست بکە کە `position: relative` ە و تێیدا badge ێک بە `position: absolute` لە گۆشەی سەرەوەی ڕاستی بنێ.
 @quiz: کام `position` ئێلێمێنت لە شوێنی خۆی لە لاپەڕەکەدا دەهێڵێتەوە و لەگەڵ scroll دا نابزوێت، بەڵام بە `top` و `left` دەتوانرێت بەرامبەر شوێنی خۆی بجووڵێنرێت؟ | *`relative` | `static` | `absolute` ی بێ دایکی relative | `fixed`
+@quiz: `display: none` چی دەکات؟ | *ئێلێمێنتەکە بە تەواوی لادەبات | ڕەنگی دەگۆڕێت | گەورەی دەکات
+@quiz: کام `position` لەگەڵ scroll لە شوێنی خۆی لەسەر شاشە دەمێنێتەوە؟ | *`fixed` | `static` | `relative`
 
 ### Display
 
@@ -317,6 +327,8 @@ span.tag {
 @level: ناوەندی
 @practice: ناڤباڕێک دروست بکە کە `ul` یەکی هەیە بە پێنج `li`. بە `display: flex` ی بکە بە ڕیزێکی ئاسۆیی، بە `gap` بۆشایی بخەرە نێوانیان، و بە `justify-content: space-between` پەرش یان بکەرەوە. ئینجا `align-items: center` تاقی بکەرەوە.
 @quiz: لە flex container ێک دا کە `flex-direction: row` ە، `justify-content` کام تەوەر ڕێک دەخات؟ | *تەوەری سەرەکی، واتە ئاسۆیی | تەوەری ستوونی | تەنها ڕەنگی پشتەوە | قەبارەی فۆنت
+@quiz: `flex-direction: column` چی دەکات؟ | *ئێلێمێنتەکان بە ستوونی ڕیز دەکات | ئێلێمێنتەکان دەشارێتەوە | دوو ستوون دروست دەکات
+@quiz: کام property لەسەر cross axis ڕێک دەخات؟ | *`align-items` | `justify-content` | `flex-wrap`
 
 ### Flexbox چییە؟
 
@@ -385,6 +397,8 @@ Flexbox سیستەمێکی دیزاینە بۆ ڕیزکردنی ئێلێمێنت
 @level: ناوەندی
 @practice: گریدێک دروست بکە بە سێ ستوون و شەش کارتی ڕەنگاوڕەنگ بە `grid-template-columns: repeat(3, 1fr)` و `gap`. ئینجا یەک کارت بکە بە دوو ستوون پان بە `grid-column: span 2`.
 @quiz: `grid-template-columns: 1fr 2fr` چی دەکات؟ | *دوو ستوون دروست دەکات کە دووەمیان دوو هێندەی یەکەمیانە | دوو ڕیز دروست دەکات | یەک ستوونی `2px` دروست دەکات | ئێلێمێنتەکان لەسەر یەک دادەنێت
+@quiz: `repeat(3, 1fr)` واتە چی؟ | *سێ ستوونی یەکسان | یەک ستوونی ٣ پیکسەڵی | سێ ڕەنگ
+@quiz: کام دێڕ خانەیەک دوو ستوون پان دەکات؟ | *`grid-column: span 2` | `column-width: 2` | `grid-gap: 2`
 
 ### Grid چییە؟
 
@@ -455,6 +469,8 @@ Flexbox بۆ یەک ئاراستە باشە، بەڵام **Grid** بۆ هەرد�
 @level: ناوەندی
 @practice: لاپەڕەیەک دروست بکە کە سێ کارتی تێدا بێت لە flex container ێکدا. لە شاشەی گەورە بە ڕیز بن، و بە `@media (max-width: 600px)` لە شاشەی بچووک ببنە ستوونێک (`flex-direction: column`). ئینجا پانی وێبگەڕەکە بچووک بکەرەوە و تاقی بکەرەوە.
 @quiz: بۆ ئەوەی لاپەڕە لە مۆبایل دروست پیشان بدرێت، چ تاگێک لە `head` دەنووسرێت؟ | *`<meta name="viewport" content="width=device-width, initial-scale=1">` | `<meta charset="UTF-8">` | `<title>Mobile</title>` | `<link rel="mobile">`
+@quiz: `@media (max-width: 600px)` کەی کار دەکات؟ | *کاتێک پانی شاشە ٦٠٠px یان کەمترە | کاتێک پانی لە ٦٠٠px زیاترە | هەمیشە
+@quiz: Mobile-first واتە چی؟ | *سەرەتا بۆ مۆبایل دیزاین بکەیت | تەنها بۆ مۆبایل سایت دروست بکەیت | مۆبایل پشتگوێ بخەیت
 
 ### Responsive Design چییە؟
 
@@ -526,6 +542,8 @@ img {
 @level: ناوەندی
 @practice: دوگمەیەک دروست بکە کە کاتێک ماوس دەیباتە سەری (`:hover`) ڕەنگی پشتەوەی بە نەرمی بگۆڕێت بە `transition`. ئینجا بە `@keyframes` بازنەیەک دروست بکە کە بۆ هەمیشە بە `animation` دەسوڕێتەوە.
 @quiz: کام property بۆ ئەوە بەکار دێت کە گۆڕانکارییەکی CSS بە نەرمی لە ماوەیەکدا ڕووبدات؟ | *`transition` | `display` | `position` | `float`
+@quiz: لە animation دا `infinite` چی دەکات؟ | *بۆ هەمیشە دووبارەی دەکاتەوە | یەک جار جێبەجێی دەکات | دەیوەستێنێت
+@quiz: کام فەنکشنی `transform` گەورەی دەکات؟ | *`scale()` | `rotate()` | `translate()`
 
 ### Transition
 
@@ -597,6 +615,8 @@ img {
 @level: ناوەندی
 @practice: لە `:root` دا سێ variable دروست بکە بۆ `--main-color`، `--bg-color` و `--radius`. ئینجا لە سێ شوێنی جیاوازدا بەکاریان بهێنە بە `var()`. دواتر تەنها بەهای `--main-color` بگۆڕە و سەیر بکە چۆن هەموو لاپەڕەکە دەگۆڕێت.
 @quiz: چۆن بەهای variable ێکی CSS بەکار دەهێنرێت؟ | *بە `var(--name)` | بە `$name` | بە `@name` | بە `{name}`
+@quiz: ناوی variable ی CSS بە چی دەست پێدەکات؟ | *`--` | `$$` | `@`
+@quiz: variable ەکانی `:root` لە کوێ بەردەستن؟ | *لە هەموو پەڕەکە | تەنها لە `h1` | تەنها لە `footer`
 
 ### Variable چییە؟
 
@@ -665,6 +685,8 @@ variable ەکانی Sass دوای کۆمپایل نامێنن، بەڵام varia
 @level: پێشکەوتوو
 @practice: لیستێک دروست بکە و بە `li:nth-child(even)` ڕەنگی پشتەوەی ڕیزە جووتەکان بگۆڕە. ئینجا لە دوای هەر `a` ی ناو لیستەکە بە `::after` تیرێک (`→`) زیاد بکە، و بە `:hover` ڕەنگی بگۆڕە.
 @quiz: چ جیاوازییەک هەیە لە نێوان `:hover` و `::before`؟ | *`:hover` حاڵەتێکی ئێلێمێنتە (pseudo-class)، `::before` بەشێکی دەستکرد دروست دەکات (pseudo-element) | هەردووکیان یەک شتن | `::before` تەنها بۆ مۆبایلە | `:hover` ئێلێمێنتی نوێ دروست دەکات
+@quiz: کام یەکێکیان pseudo-element ـە؟ | *`::after` | `:hover` | `:focus`
+@quiz: `li:nth-child(even)` چی هەڵدەبژێرێت؟ | *ڕیزە جووتەکان | ڕیزە تاکەکان | تەنها یەکەم ڕیز
 
 ### Pseudo-class
 
@@ -742,6 +764,8 @@ p::first-letter {
 @level: پێشکەوتوو
 @practice: کۆدی تەواوی خوارەوە لە دوو فایلی `index.html` و `style.css` دا بنووسە و بیکەرەوە. ئینجا ناوی بەرهەم و ڕەنگی `--main-color` بگۆڕە، کارتێکی چوارەم زیاد بکە، و تاقی بکەرەوە لە شاشەی مۆبایلدا چۆن دەردەکەوێت.
 @quiz: لە کۆدی ئەم پڕۆژەیەدا، چی وا دەکات کارتەکان لە مۆبایلدا ببنە ستوونێک؟ | *`grid-template-columns` ی یەک ستوونی پێشوەختە و `@media` بۆ شاشەی گەورە | `position: fixed` | `display: none` | `z-index`
+@quiz: بۆ ڕیزکردنی ناڤباڕ بە ئاسۆیی کامیان گونجاوە؟ | *`display: flex` | `display: none` | `position: static`
+@quiz: گۆڕینی `--main-color` چی دەکات؟ | *ڕەنگی هەموو ئەو شوێنانە دەگۆڕێت کە بەکاریان هێناوە | تەنها یەک دوگمە دەگۆڕێت | هیچ ناگۆڕێت
 
 ### پلانەکە
 

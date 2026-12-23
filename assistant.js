@@ -51,6 +51,7 @@
   /* ---------- UI ---------- */
   var CSS='.zta-fab{position:fixed;z-index:70;right:14px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;font-size:26px;background:linear-gradient(135deg,var(--act,hsl(calc(195 + var(--dh,0)),100.0%,calc(65.5% + var(--dl,0%)))),var(--ac-d,hsl(calc(197 + var(--dh,0)),100.0%,calc(41.0% + var(--dl,0%)))));box-shadow:0 10px 28px hsla(calc(195 + var(--dh,0)),100%,calc(50% + var(--dl,0%)),.5);animation:ztaP 3s ease-in-out infinite}@keyframes ztaP{50%{transform:scale(1.08)}}'
    +'.zta-sheet{position:fixed;z-index:90;left:0;right:0;bottom:0;max-height:78vh;display:none;flex-direction:column;background:var(--zcard,hsl(calc(207 + var(--dh,0)),67.6%,21.8%));border:1px solid hsla(calc(195 + var(--dh,0)),100%,calc(50% + var(--dl,0%)),.4);border-radius:24px 24px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.6);direction:rtl;font-family:inherit}.zta-sheet.on{display:flex;animation:ztaU .35s cubic-bezier(.2,.9,.3,1.1)}@keyframes ztaU{from{transform:translateY(60px);opacity:0}}'
+   +'.zta-fab{transition:opacity .25s,scale .25s}.zta-fab.zta-read{width:44px;height:44px;font-size:21px;right:-16px}.zta-fab.zta-dim{opacity:.25;scale:.8}'
    +'@media(min-width:700px){.zta-sheet{left:auto;right:20px;bottom:20px;width:420px;border-radius:24px}.zta-fab{bottom:24px}}'
    +'.zta-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:900;color:var(--act,hsl(calc(195 + var(--dh,0)),100.0%,calc(65.5% + var(--dl,0%))));border-bottom:1px solid rgba(var(--w,255,255,255),.08)}.zta-h button{all:unset;cursor:pointer;font-size:20px;color:hsl(calc(208 + var(--dh,0)),39.8%,75.9%)}'
    +'.zta-b{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;min-height:120px}'
@@ -88,6 +89,7 @@
     if(window.__ztaMounted)return; window.__ztaMounted=1;
     addCss();
     var fab=document.createElement('button');fab.className='zta-fab';fab.setAttribute('aria-label','یاریدەدەر');fab.textContent='🤖';
+    if(/course\.html/.test(location.pathname)){ fab.classList.add('zta-read'); var dimT; addEventListener('scroll',function(){ fab.classList.add('zta-dim'); clearTimeout(dimT); dimT=setTimeout(function(){fab.classList.remove('zta-dim')},900) },{passive:true}) }
     var sh=document.createElement('div');sh.className='zta-sheet';sh.innerHTML='<div class="zta-h"><span>🤖 یاریدەدەری وانە</span><button aria-label="داخستن">✕</button></div>'+A.shell;
     document.body.appendChild(fab);document.body.appendChild(sh);
     var P=null;
@@ -114,11 +116,12 @@
     }
     function quiz(){
       var l=(typeof lessons!=='undefined'&&typeof currentLesson!=='undefined')?lessons[currentLesson]:null;
-      if(!l||!l.quiz) return '<p>ئەم وانەیە پرسیاری تاقیکردنەوەی نییە.</p>';
-      var id='q'+Date.now(); var d=document.createElement('div'); d.innerHTML='<p><b>'+esc(l.quiz.q)+'</b></p>';
-      l.quiz.opts.forEach(function(o){var bt=document.createElement('button');bt.type='button';bt.className='zta-opt';bt.textContent=o.text;bt.onclick=function(){
+      if(!l||!l.quizzes||!l.quizzes.length) return '<p>ئەم وانەیە پرسیاری تاقیکردنەوەی نییە.</p>';
+      var qz=l.quizzes[Math.floor(Math.random()*l.quizzes.length)];
+      var id='q'+Date.now(); var d=document.createElement('div'); d.innerHTML='<p><b>'+esc(qz.q)+'</b></p>';
+      qz.opts.forEach(function(o){var bt=document.createElement('button');bt.type='button';bt.className='zta-opt';bt.textContent=o.text;bt.onclick=function(){
         [].forEach.call(d.querySelectorAll('.zta-opt'),function(x){x.disabled=true});
-        if(o.right){bt.classList.add('ok');P.say('🎉 ڕاستە!')}else{bt.classList.add('no');var r=l.quiz.opts.filter(function(x){return x.right})[0];P.say('وەڵامی ڕاست: <b>'+esc(r.text)+'</b>')}};d.appendChild(bt)});
+        if(o.right){bt.classList.add('ok');P.say('🎉 ڕاستە!')}else{bt.classList.add('no');var r=qz.opts.filter(function(x){return x.right})[0];P.say('وەڵامی ڕاست: <b>'+esc(r.text)+'</b>')}};d.appendChild(bt)});
       return d.innerHTML?(function(){var w=document.createElement('div');w.className='zta-m bot';w.appendChild(d);document.querySelector('.zta-sheet .zta-b').appendChild(w);document.querySelector('.zta-sheet .zta-b').scrollTop=1e6;return null})():null;
     }
     var inLesson=!!document.getElementById('lessonContent');
@@ -132,10 +135,10 @@
     };
     /* ڕاکێشان: بەکارهێنەر دەتوانێت دوگمەکە بۆ هەر شوێنێک ببات، و لە نزیکترین لێوی چەپ یان ڕاست دەلکێت */
     (function(){
-      var KEY='zt-fab-pos', sz=54, m=10;
+      var read=fab.classList.contains('zta-read'), KEY='zt-fab-pos', sz=read?44:54, m=10, edge=read?-16:10;
       function clamp(y){return Math.max(m+60,Math.min(window.innerHeight-sz-m,y))}
       function place(side,y){fab.style.top=clamp(y)+'px';fab.style.bottom='auto';fab.style.transition='left .25s,right .25s';
-        if(side==='l'){fab.style.left=m+'px';fab.style.right='auto'}else{fab.style.right=m+'px';fab.style.left='auto'}}
+        if(side==='l'){fab.style.left=edge+'px';fab.style.right='auto'}else{fab.style.right=edge+'px';fab.style.left='auto'}}
       try{var p=JSON.parse(localStorage.getItem(KEY)||'null'); if(p&&typeof p.y==='number') place(p.side,p.y*window.innerHeight)}catch(e){}
       var drag=null;
       fab.style.touchAction='none';

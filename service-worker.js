@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "technology-knowledge-v35";
+const CACHE_NAME = "technology-knowledge-v36";
 
 const FILES_TO_CACHE = [
   "./",
@@ -19,6 +19,7 @@ const FILES_TO_CACHE = [
   "./course.html",
   "./course.css",
   "./course.js",
+  "./exercises.js",
   "./tabbar.css",
   "./tabbar.js",
   "./header.css",
