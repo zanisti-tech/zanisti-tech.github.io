@@ -119,7 +119,7 @@
       if(!l||!l.quizzes||!l.quizzes.length) return '<p>ئەم وانەیە پرسیاری تاقیکردنەوەی نییە.</p>';
       var qz=l.quizzes[Math.floor(Math.random()*l.quizzes.length)];
       var id='q'+Date.now(); var d=document.createElement('div'); d.innerHTML='<p><b>'+esc(qz.q)+'</b></p>';
-      qz.opts.forEach(function(o){var bt=document.createElement('button');bt.type='button';bt.className='zta-opt';bt.textContent=o.text;bt.onclick=function(){
+      qz.opts.slice().sort(function(){return Math.random()-.5}).forEach(function(o){var bt=document.createElement('button');bt.type='button';bt.className='zta-opt';bt.textContent=o.text;bt.onclick=function(){
         [].forEach.call(d.querySelectorAll('.zta-opt'),function(x){x.disabled=true});
         if(o.right){bt.classList.add('ok');P.say('🎉 ڕاستە!')}else{bt.classList.add('no');var r=qz.opts.filter(function(x){return x.right})[0];P.say('وەڵامی ڕاست: <b>'+esc(r.text)+'</b>')}};d.appendChild(bt)});
       return d.innerHTML?(function(){var w=document.createElement('div');w.className='zta-m bot';w.appendChild(d);document.querySelector('.zta-sheet .zta-b').appendChild(w);document.querySelector('.zta-sheet .zta-b').scrollTop=1e6;return null})():null;
