@@ -6,7 +6,8 @@
   "cat": "programming",
   "type": "docs",
   "url": "https://developer.mozilla.org/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "intermediate"
  },
  {
   "id": 2,
@@ -15,7 +16,8 @@
   "cat": "programming",
   "type": "book",
   "url": "https://javascript.info/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "beginner"
  },
  {
   "id": 3,
@@ -24,7 +26,8 @@
   "cat": "programming",
   "type": "book",
   "url": "https://eloquentjavascript.net/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "intermediate"
  },
  {
   "id": 4,
@@ -33,7 +36,8 @@
   "cat": "programming",
   "type": "course",
   "url": "https://web.dev/learn/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "beginner"
  },
  {
   "id": 5,
@@ -42,7 +46,8 @@
   "cat": "programming",
   "type": "tool",
   "url": "https://flexboxfroggy.com/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "beginner"
  },
  {
   "id": 6,
@@ -51,7 +56,8 @@
   "cat": "programming",
   "type": "tool",
   "url": "https://cssgridgarden.com/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "beginner"
  },
  {
   "id": 7,
@@ -60,7 +66,8 @@
   "cat": "programming",
   "type": "docs",
   "url": "https://docs.python.org/3/tutorial/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "beginner"
  },
  {
   "id": 8,
@@ -69,7 +76,8 @@
   "cat": "programming",
   "type": "book",
   "url": "https://automatetheboringstuff.com/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "beginner"
  },
  {
   "id": 9,
@@ -78,7 +86,8 @@
   "cat": "programming",
   "type": "tool",
   "url": "https://sqlbolt.com/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "beginner"
  },
  {
   "id": 10,
@@ -87,7 +96,8 @@
   "cat": "programming",
   "type": "docs",
   "url": "https://www.php.net/manual/en/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "intermediate"
  },
  {
   "id": 11,
@@ -96,7 +106,8 @@
   "cat": "programming",
   "type": "book",
   "url": "https://git-scm.com/book/en/v2",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "intermediate"
  },
  {
   "id": 12,
@@ -105,7 +116,8 @@
   "cat": "programming",
   "type": "tool",
   "url": "https://learngitbranching.js.org/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "beginner"
  },
  {
   "id": 13,
@@ -114,7 +126,8 @@
   "cat": "programming",
   "type": "course",
   "url": "https://www.freecodecamp.org/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "beginner"
  },
  {
   "id": 14,
@@ -123,7 +136,8 @@
   "cat": "computer",
   "type": "course",
   "url": "https://cs50.harvard.edu/x/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "beginner"
  },
  {
   "id": 15,
@@ -132,7 +146,8 @@
   "cat": "computer",
   "type": "course",
   "url": "https://www.khanacademy.org/computing",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "beginner"
  },
  {
   "id": 16,
@@ -141,7 +156,8 @@
   "cat": "computer",
   "type": "book",
   "url": "https://linuxcommand.org/tlcl.php",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "intermediate"
  },
  {
   "id": 17,
@@ -150,7 +166,8 @@
   "cat": "ai",
   "type": "course",
   "url": "https://developers.google.com/machine-learning/crash-course",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "intermediate"
  },
  {
   "id": 18,
@@ -159,7 +176,8 @@
   "cat": "ai",
   "type": "course",
   "url": "https://course.fast.ai/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "advanced"
  },
  {
   "id": 19,
@@ -168,7 +186,8 @@
   "cat": "network",
   "type": "docs",
   "url": "https://www.cloudflare.com/learning/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "beginner"
  },
  {
   "id": 20,
@@ -177,7 +196,8 @@
   "cat": "network",
   "type": "docs",
   "url": "https://www.wireshark.org/docs/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "advanced"
  },
  {
   "id": 21,
@@ -186,6 +206,7 @@
   "cat": "network",
   "type": "book",
   "url": "https://beej.us/guide/bgnet/",
-  "lang": "EN"
+  "lang": "EN",
+  "level": "advanced"
  }
 ]
