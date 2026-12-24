@@ -83,7 +83,7 @@
         var m = map.filter(function(x){ return x[0] === en.target.id; })[0];
         if(m && m[1] !== cur) setActive(m[1], false);
       });
-    },{rootMargin:'-40% 0px -55% 0px'});
+    },{rootMargin:'-25% 0px -70% 0px'});
     map.forEach(function(m){ var el = document.getElementById(m[0]); if(el) io.observe(el); });
   }
   window.addEventListener('pageshow', function(e){ if(e.persisted){ setActive(cur,false); } });

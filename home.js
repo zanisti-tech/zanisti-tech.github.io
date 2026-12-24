@@ -46,10 +46,6 @@ function render(){
   const done  = tracks.reduce((a,t)=>a+t.n,0);
   const pct = Math.round(done/total*100);
 
-  // hero numbers
-  document.getElementById('statTracks').textContent = tracks.length;
-  document.getElementById('statLessons').textContent = total;
-
   // fields (4 big cards): programming = six courses merged
   const by = id => tracks.find(t=>t.id===id);
   const prog = ['html','css','javascript','python','sql','php'].map(by);

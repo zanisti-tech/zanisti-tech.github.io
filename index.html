@@ -49,7 +49,7 @@
 
   <nav class="topnav" aria-label="مینیوی سەرەکی">
     <a href="#courses">وانەکان</a>
-    <a href="#path">ڕێگای فێربوون</a>
+    
     <a href="#progress">پێشکەوتن</a>
     <a href="quizzes.html">تاقیکردنەوە</a>
     <a href="playground.html">کۆد بنووسە</a>
@@ -62,39 +62,20 @@
 
 <main>
 
-<!-- ========== HERO ========== -->
-<section class="hero container" id="home">
-  <div class="hero-text reveal">
-    <span class="eyebrow"><i class="dot"></i> بە زمانی کوردی · هەنگاو بە هەنگاو</span>
-    <h1>
-      تەکنەلۆژیا فێربە،
-      <span class="grad">لە سفرەوە تا لوتکە</span>
-    </h1>
-    <p class="lead">
-      لە کۆمپیوتەر و پرۆگرامسازییەوە تا زیرەکی دەستکرد و تۆڕ.
-      وانەی ڕوون، نموونەی کۆد و پرسیاری خێرا، هەموو بە کوردی.
-    </p>
+<h1 class="zt-sr">تەکنەلۆژیا فێربە، لە سفرەوە تا لوتکە</h1>
 
-    <div class="hero-actions">
-      <a class="btn primary" href="#courses">🚀 دەست پێ بکە</a>
-      <a class="btn ghost" href="#path">ڕێگای فێربوون ←</a>
+<section class="container progress-section" id="home">
+  <a class="continue-card reveal" id="continueCard" href="programming.html">
+    <div class="continue-icon" id="continueIcon">🌐</div>
+    <div class="continue-body">
+      <small id="continueLabel">دەستپێکردن</small>
+      <h3 id="continueTitle">لە HTML دەست پێ بکە</h3>
+      <div class="bar"><i id="continueBar" style="width:0%"></i></div>
+      <span class="continue-meta" id="continueMeta">یەکەم وانە چاوەڕێتە</span>
     </div>
+    <span class="continue-go">←</span>
+  </a>
 
-    <ul class="hero-stats">
-      <li><b id="statTracks">9</b><span>کۆرس</span></li>
-      <li><b id="statLessons">172</b><span>وانە</span></li>
-      <li><b>١٠٠٪</b><span>بەخۆڕایی</span></li>
-    </ul>
-  </div>
-
-  <div class="hero-art reveal" aria-hidden="true">
-    <div class="art-frame">
-      <img class="brain" src="img/hero-photo.jpg" alt="" width="1280" height="720" decoding="async" fetchpriority="high">
-    </div>
-    <span class="float-chip c1">&lt;/&gt; Code</span>
-    <span class="float-chip c2">🧠 AI</span>
-    <span class="float-chip c3">🌐 Network</span>
-  </div>
 </section>
 
 <!-- ========== COURSES ========== -->
@@ -107,19 +88,7 @@
   <div class="tracks" id="tracks"></div>
 </section>
 
-<!-- ========== CONTINUE + OVERALL PROGRESS ========== -->
 <section class="container progress-section" id="progress">
-  <a class="continue-card reveal" id="continueCard" href="programming.html">
-    <div class="continue-icon" id="continueIcon">🌐</div>
-    <div class="continue-body">
-      <small id="continueLabel">دەستپێکردن</small>
-      <h3 id="continueTitle">لە HTML دەست پێ بکە</h3>
-      <div class="bar"><i id="continueBar" style="width:0%"></i></div>
-      <span class="continue-meta" id="continueMeta">یەکەم وانە چاوەڕێتە</span>
-    </div>
-    <span class="continue-go">←</span>
-  </a>
-
   <div class="overall reveal">
     <div class="ring" id="ring" style="--p:0">
       <div class="ring-in"><b id="ringPct">0%</b></div>
@@ -132,6 +101,8 @@
     </div>
   </div>
 </section>
+
+<div class="container zt-photo" aria-hidden="true"><div class="art-frame"><img class="brain" src="img/hero-photo.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></div></div>
 
 <!-- ========== TOOLS ========== -->
 <section class="container section" id="tools">
@@ -159,22 +130,6 @@
 .zt-tools small{display:block;color:hsl(calc(208 + var(--dh,0)),39.8%,75.9%);font-size:12px;line-height:1.5}
 </style>
 
-<!-- ========== ROADMAP ========== -->
-<section class="container section" id="path">
-  <header class="section-head reveal">
-    <h2>ڕێگای پێشنیارکراو</h2>
-    <p>ئەگەر نازانیت لە کوێوە دەست پێ بکەیت، ئەم ڕیزبەندییە بگرە.</p>
-  </header>
-
-  <ol class="roadmap">
-    <li class="reveal"><span class="step">١</span><div><h3>کۆمپیوتەر بناسە</h3><p>پارچەکان، سیستەمی کارپێکردن و ئاسایشی بنەڕەتی.</p><a href="course.html?c=computer">بیکەرەوە ←</a></div></li>
-    <li class="reveal"><span class="step">٢</span><div><h3>HTML و CSS</h3><p>یەکەم وێبسایتی خۆت دروست بکە و جوانی بکە.</p><a href="programming.html">HTML ←</a> <a href="course.html?c=css">CSS ←</a></div></li>
-    <li class="reveal"><span class="step">٣</span><div><h3>JavaScript</h3><p>لاپەڕەکەت زیندوو بکە، بە دوگمە و فۆڕم و ئەپی بچووک.</p><a href="course.html?c=javascript">بیکەرەوە ←</a></div></li>
-    <li class="reveal"><span class="step">٤</span><div><h3>Python، SQL و PHP</h3><p>لۆژیک، داتابەیس و سیستەمی سێرڤەر فێر ببە.</p><a href="course.html?c=python">Python ←</a> <a href="course.html?c=sql">SQL ←</a> <a href="course.html?c=php">PHP ←</a></div></li>
-    <li class="reveal"><span class="step">٥</span><div><h3>تۆڕ و زیرەکی دەستکرد</h3><p>تێبگە ئینتەرنێت چۆن کار دەکات و AI چۆن فێر دەبێت.</p><a href="course.html?c=network">تۆڕ ←</a> <a href="course.html?c=ai">AI ←</a></div></li>
-  </ol>
-</section>
-
 <!-- ========== ACHIEVEMENTS ========== -->
 <section class="container section" id="rewards">
   <header class="section-head reveal">
@@ -182,17 +137,6 @@
     <p>بە تەواوکردنی وانەکان نیشانەکان دەکرێنەوە.</p>
   </header>
   <div class="badges" id="badges"></div>
-</section>
-
-<!-- ========== QUIZ CTA ========== -->
-<section class="container section">
-  <a class="cta-banner reveal" href="quizzes.html">
-    <div>
-      <h2>خۆت تاقی بکەرەوە 📝</h2>
-      <p>چەند تاقیکردنەوەیەکی خێرا بۆ ئەوەی بزانیت چەند فێر بوویت.</p>
-    </div>
-    <span class="btn light">تاقیکردنەوە ←</span>
-  </a>
 </section>
 
 </main>
