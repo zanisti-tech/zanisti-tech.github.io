@@ -241,6 +241,7 @@ function openLesson(i, scroll=true){
 
   document.getElementById('prevBtn').onclick = ()=>openLesson(i-1);
   document.getElementById('nextBtn').onclick = ()=>openLesson(i+1);
+  try{ localStorage.setItem('zt-last', JSON.stringify({ c:courseId, i:i, title:lessons[i].title, t:Date.now() })); }catch(e){}
   document.getElementById('doneBtn').onclick = ()=>{
     const wasDone = completed.has(i);
     if(wasDone) completed.delete(i); else completed.add(i);
