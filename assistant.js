@@ -82,7 +82,7 @@
     if(o.greeting) say(o.greeting);
     return {say:say,ask:ask};
   };
-  A.shell='<div class="zta-b"></div><div class="zta-q"></div><div class="zta-note">وەڵامەکان بە AI دروست دەکرێن و لەوانەیە هەڵە بن. بۆ شتی گرنگ وانەکە بپشکنە.</div><form class="zta-f"><input placeholder="پرسیارێک بنووسە..." autocomplete="off" enterkeyhint="send"><button>ناردن</button></form>';
+  A.shell='<div class="zta-b"></div><div class="zta-q"></div><div class="zta-note">وەڵامەکان بە AI دروست دەکرێن و لەوانەیە هەڵە بن. بۆ شتی گرنگ وانەکە بپشکنە.</div><form class="zta-f"><input aria-label="پرسیارەکەت" placeholder="پرسیارێک بنووسە..." autocomplete="off" enterkeyhint="send"><button>ناردن</button></form>';
 
   /* ---------- lesson-page floating assistant ---------- */
   A.mountLesson=function(){
