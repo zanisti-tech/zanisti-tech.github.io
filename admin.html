@@ -42,42 +42,47 @@ details{margin-top:18px;background:var(--zcard,hsl(calc(207 + var(--dh,0)),67.6%
 </head>
 <body>
 <script src="header.js"></script>
-<div class="wrap">
+<div class="wrap" id="gate">
+<h1>🔒 <span>تەنها بۆ بەڕێوەبەر</span></h1>
+<p class="sub" id="gateMsg">دەسەڵاتەکەت دەپشکنرێت...</p>
+<p class="sub"><a href="account.html">چوونەژوورەوە</a></p>
+</div>
+<div class="wrap" id="panel" hidden>
 <h1>⚙️ <span>بەڕێوەبردنی ناوەڕۆک</span></h1>
 <p class="sub">وانە، ڤیدیۆ و سەرچاوە زیاد بکە بەبێ نووسینی کۆد.</p>
 <div class="tabs"><button class="on" data-t="l">📚 وانە</button><button data-t="v">🎬 ڤیدیۆ</button><button data-t="r">📖 سەرچاوە</button></div>
 
 <div class="pane on" id="l">
-<label>کۆرس</label><select id="lc"></select>
-<label>ناونیشانی وانە</label><input id="lt" placeholder="بۆ نموونە: فەنکشنی Arrow">
-<div class="row"><div><label>ئاست</label><select id="ll"><option>سەرەتایی</option><option>ناوەندی</option><option>پێشکەوتوو</option></select></div><div><label>کات</label><input id="lm" placeholder="١٠ خولەک"></div></div>
-<label>ناوەڕۆک (### بۆ ناونیشانی بچووک، ``` بۆ کۆد)</label><textarea id="lb"></textarea>
-<label>ڕاهێنان (دڵخواز)</label><input id="lp">
-<label>پرسیاری تاقیکردنەوە (دڵخواز)</label><input id="lq" placeholder="پرسیار">
-<div class="row"><input id="lr" placeholder="وەڵامی ڕاست"><input id="lw1" placeholder="وەڵامی هەڵە ١"></div>
-<div class="row" style="margin-top:8px"><input id="lw2" placeholder="وەڵامی هەڵە ٢"><input id="lw3" placeholder="وەڵامی هەڵە ٣"></div>
+<label for="lc">کۆرس</label><select id="lc"></select>
+<label for="lt">ناونیشانی وانە</label><input id="lt" placeholder="بۆ نموونە: فەنکشنی Arrow">
+<div class="row"><div><label for="ll">ئاست</label><select id="ll"><option>سەرەتایی</option><option>ناوەندی</option><option>پێشکەوتوو</option></select></div><div><label for="lm">کات</label><input id="lm" placeholder="١٠ خولەک"></div></div>
+<label for="lb">ناوەڕۆک (### بۆ ناونیشانی بچووک، ``` بۆ کۆد)</label><textarea id="lb"></textarea>
+<label for="lp">ڕاهێنان (دڵخواز)</label><input id="lp">
+<label for="lq">پرسیاری تاقیکردنەوە (دڵخواز)</label><input id="lq" placeholder="پرسیار">
+<div class="row"><input id="lr" aria-label="وەڵامی ڕاست" placeholder="وەڵامی ڕاست"><input id="lw1" aria-label="وەڵامی هەڵە ١" placeholder="وەڵامی هەڵە ١"></div>
+<div class="row" style="margin-top:8px"><input id="lw2" aria-label="وەڵامی هەڵە ٢" placeholder="وەڵامی هەڵە ٢"><input id="lw3" aria-label="وەڵامی هەڵە ٣" placeholder="وەڵامی هەڵە ٣"></div>
 <button class="btn" id="lgen">دروستکردن</button><button class="btn alt" id="lcopy">کۆپی</button><button class="btn alt" id="lpub">بڵاوکردنەوە لە GitHub</button>
 <pre id="lo"></pre><div class="hint">کۆپی بکە و لە کۆتایی فایلی courses/&lt;کۆرس&gt;.md دایبنێ.</div>
 </div>
 
 <div class="pane" id="v">
-<label>ناونیشان</label><input id="vt"><label>لینکی YouTube</label><input id="vy" placeholder="https://youtu.be/..." dir="ltr">
-<label>کۆرس</label><select id="vc"></select>
+<label for="vt">ناونیشان</label><input id="vt"><label for="vy">لینکی YouTube</label><input id="vy" placeholder="https://youtu.be/..." dir="ltr">
+<label for="vc">کۆرس</label><select id="vc"></select>
 <button class="btn" id="vgen">دروستکردن</button><button class="btn alt" id="vcopy">کۆپی</button><button class="btn alt" id="vpub">بڵاوکردنەوە لە GitHub</button>
 <pre id="vo"></pre><div class="hint">دەچێتە ناو videos.json.</div>
 </div>
 
 <div class="pane" id="r">
-<label>ناونیشان</label><input id="rt"><label>لینک</label><input id="ru" dir="ltr" placeholder="https://"><label>پێناسە</label><input id="rd">
-<div class="row"><div><label>بەش</label><select id="rc"><option value="programming">پرۆگرامسازی</option><option value="computer">کۆمپیوتەر</option><option value="ai">AI</option><option value="network">تۆڕ</option></select></div><div><label>جۆر</label><select id="rk"><option value="docs">بەڵگەنامە</option><option value="book">کتێب</option><option value="course">کۆرس</option><option value="tool">ئامراز</option></select></div></div>
+<label for="rt">ناونیشان</label><input id="rt"><label for="ru">لینک</label><input id="ru" dir="ltr" placeholder="https://"><label for="rd">پێناسە</label><input id="rd">
+<div class="row"><div><label for="rc">بەش</label><select id="rc"><option value="programming">پرۆگرامسازی</option><option value="computer">کۆمپیوتەر</option><option value="ai">AI</option><option value="network">تۆڕ</option></select></div><div><label for="rk">جۆر</label><select id="rk"><option value="docs">بەڵگەنامە</option><option value="book">کتێب</option><option value="course">کۆرس</option><option value="tool">ئامراز</option></select></div></div>
 <button class="btn" id="rgen">دروستکردن</button><button class="btn alt" id="rcopy">کۆپی</button><button class="btn alt" id="rpub">بڵاوکردنەوە لە GitHub</button>
 <pre id="ro"></pre><div class="hint">دەچێتە ناو library.json.</div>
 </div>
 
 <details><summary>🔐 بڵاوکردنەوەی ڕاستەوخۆ (GitHub)</summary>
-<label>Repo</label><input id="gr" dir="ltr" value="ra9436090-dotcom/technology-knowledge">
-<label>Branch</label><input id="gb" dir="ltr" value="main">
-<label>Fine-grained Token (تەنها Contents: Read and write)</label><input id="gt" type="password" dir="ltr" placeholder="github_pat_...">
+<label for="gr">Repo</label><input id="gr" dir="ltr" value="ra9436090-dotcom/technology-knowledge">
+<label for="gb">Branch</label><input id="gb" dir="ltr" value="main">
+<label for="gt">Fine-grained Token (تەنها Contents: Read and write)</label><input id="gt" type="password" dir="ltr" placeholder="github_pat_...">
 <div class="hint">تۆکن تەنها لە مەتبوعەی ئەم تابە دەمێنێتەوە و هیچ کاتێک ناناردرێت جگە بۆ GitHub. دوای ئەوەی فایل گۆڕدرا، پێویستە search-index و learn/ نوێ بکرێنەوە (npm scripts)، بۆیە بۆ وانە باشترە کۆپی بکەیت.</div>
 </details>
 <div class="msg" id="msg"></div>
@@ -120,6 +125,14 @@ function gh(path,edit){
 $('lpub').onclick=function(){if(!cur.l)return say('سەرەتا دروستی بکە');gh('courses/'+$('lc').value+'.md',function(t){return t.replace(/\s+$/,'')+'\n\n'+cur.l})};
 $('vpub').onclick=function(){if(!cur.v)return say('سەرەتا دروستی بکە');gh('videos.json',function(t){var a=JSON.parse(t||'[]');a.push(cur.v);return JSON.stringify(a,null,2)+'\n'})};
 $('rpub').onclick=function(){if(!cur.r)return say('سەرەتا دروستی بکە');gh('library.json',function(t){var a=JSON.parse(t);if(Array.isArray(a))a.push(cur.r);else{(a.items||a.resources||(a.items=[])).push(cur.r)}return JSON.stringify(a,null,2)+'\n'})};
+</script>
+<script src="cloud.js"></script>
+<script>
+/* دەسەڵات لە داتابەیس دەپشکنرێت (is_admin)، نەک لە ناو وێبسایتەکە */
+ZCloud.ready.then(function(sb){return sb.rpc('is_admin')}).then(function(r){
+  if(r.data===true){$('gate').hidden=true;$('panel').hidden=false}
+  else $('gateMsg').textContent='ئەم پەڕەیە تەنها بۆ خاوەنی وێبسایتە. سەرەتا بە هەژماری بەڕێوەبەر بچۆ ژوورەوە.';
+}).catch(function(){$('gateMsg').textContent='نەتوانرا پەیوەندی بکرێت. ئینتەرنێتەکەت بپشکنە.'});
 </script>
 <script src="tabbar.js"></script>
 </body>

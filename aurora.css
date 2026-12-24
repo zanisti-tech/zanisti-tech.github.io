@@ -150,6 +150,8 @@ html.lite:not([data-rm]) .zt-photo .chip{animation-duration:4s!important;animati
 .lt-proj{align-self:stretch;margin:0 0 30px;border-radius:22px;border:2px dashed rgba(255,190,90,.55);background:rgba(255,170,60,.08);padding:12px 16px}
 .lt-proj.done{border-color:#34d399;background:rgba(52,211,153,.1)}
 .lt-proj summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none}.lt-proj summary::-webkit-details-marker{display:none}.lt-proj summary>span{font-size:28px}.lt-proj small{display:block;font-size:12px;opacity:.75}
+/* بۆ بەکارهێنەری کیبۆرد: دیار بێت کام دوگمە هەڵبژێردراوە */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid hsl(calc(195 + var(--dh,0)),100%,60%)!important;outline-offset:2px}
 .lt-proj ol{margin:10px 0;padding-inline-start:20px;font-size:14px;line-height:2}
 .lt-proj button{border:0;border-radius:14px;padding:8px 16px;font-weight:800;color:#fff;background:var(--grad);cursor:pointer}
 .run-out{padding:8px 10px;background:#05070f;color:#e8ecff}.run-out pre{direction:ltr;text-align:left;margin:0;padding:6px;white-space:pre-wrap;font-size:13px}.run-out pre.err{color:#ffb4b4}
