@@ -132,11 +132,33 @@ function renderLessons(){
 }
 
 function lvClass(l){ return l==='پێشکەوتوو'?'adv':(l==='ناوەندی'?'mid':'easy'); }
+/* بەشەکانی هەر کۆرس: [ژمارەی یەکەم وانە, ناو] */
+const UNITS = {
+  html:[[0,'بنەماکان'],[5,'دەق، لینک و خشتە'],[12,'فۆڕمەکان'],[16,'پێکهاتە و میدیا'],[21,'وێبی هاوچەرخ']],
+  css:[[0,'بنەماکان'],[4,'ڕیزکردن (Layout)'],[8,'جوانکاری و پڕۆژە']],
+  javascript:[[0,'بنەماکان'],[5,'Array و Object'],[7,'DOM و ڕووداو'],[10,'داتا و پڕۆژە']],
+  python:[[0,'بنەماکان'],[5,'داتا و فەنکشن'],[9,'پێشکەوتوو و پڕۆژە']],
+  sql:[[0,'بنەماکان'],[3,'گەڕان و گۆڕین'],[6,'پەیوەندییەکان و پڕۆژە']],
+  php:[[0,'بنەماکان'],[4,'داتا و فەنکشن'],[6,'وێبی دینامیک و پڕۆژە']],
+  computer:[[0,'ناساندن'],[3,'ڕەقەکاڵا'],[6,'سیستەم و نەرمەکاڵا'],[12,'ئینتەرنێت و ئاسایش'],[18,'کێشە و داتا'],[24,'داهاتوو و پڕۆژە']],
+  ai:[[0,'ناساندن'],[7,'بەکارهێنانی AI'],[12,'فێربوونی ماشین'],[19,'Deep Learning و LLM'],[25,'Agent و پڕۆژە']],
+  network:[[0,'بنەماکان'],[6,'پرۆتۆکۆڵ و Wi-Fi'],[12,'چینەکان و Subnetting'],[17,'Routing و ئامێرەکان'],[24,'خزمەتگوزاری و ئاسایش']]
+};
+
 function renderTable(){
   const g = document.getElementById('lessonTable');
   if(!g) return;
   g.innerHTML = '';
+  const units = UNITS[courseId] || [];
   lessons.forEach((l,i)=>{
+    const u = units.findIndex(x=>x[0]===i);
+    if(u>=0){
+      const end = u+1<units.length ? units[u+1][0] : lessons.length;
+      let n = 0; for(let k=i;k<end;k++) if(completed.has(k)) n++;
+      const h = document.createElement('div'); h.className = 'lt-unit';
+      h.innerHTML = '<small>بەشی '+(u+1)+'</small><b>'+units[u][1]+'</b><span>'+n+' لە '+(end-i)+' تەواو</span>';
+      g.appendChild(h);
+    }
     const b = document.createElement('button');
     b.className = 'lt-card' + (i===currentLesson?' active':'') + (completed.has(i)?' done':'') + (i===lessons.findIndex((x,k)=>!completed.has(k))?' next':'');
     b.innerHTML = '<span class="lt-num">'+(completed.has(i)?'✓':i+1)+'</span>'
@@ -146,6 +168,8 @@ function renderTable(){
     b.onclick = ()=>openLesson(i);
     g.appendChild(b);
   });
+  const j = document.getElementById('ltJump');
+  if(j) j.onclick = ()=>{ const t = g.querySelector('.lt-card.next') || g.querySelector('.lt-card'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); };
   const c = document.getElementById('ltCount');
   if(c) c.textContent = lessons.length+' وانە';
 }
@@ -279,7 +303,6 @@ function renderMore(){
   document.getElementById('courseTitle').innerHTML = 'فێربوونی <span>'+inline(course.title)+'</span>';
   document.getElementById('courseDesc').textContent = course.desc;
   document.getElementById('courseIcon').textContent = course.icon;
-  document.getElementById('academyTitle').textContent = 'ئەکادیمیای '+course.title;
 
   try{
     const res = await fetch(course.file, { cache:'default' });

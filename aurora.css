@@ -28,7 +28,7 @@ html:not(.zt-light) .zt-tabbar{background:hsla(calc(228 + var(--dh,0)),45%,13%,.
 .zta-fab{background:var(--grad)!important}
 
 /* کارتەکان: شووشەیی و قووڵ */
-html:not(.zt-light) :is(.field,.continue-card,.overall,.roadmap li,.badge,.panel,.lesson-table-wrap,.hero-stats li,.stat-card,.quiz-card,.subject-card,.level-card,.card,.set-card,.auth-card){background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.025))!important;border-color:rgba(255,255,255,.12)!important;box-shadow:0 18px 40px -22px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+html:not(.zt-light) :is(.field,.overall,.roadmap li,.badge,.panel,.lesson-table-wrap,.hero-stats li,.stat-card,.quiz-card,.subject-card,.level-card,.card,.set-card,.auth-card){background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.025))!important;border-color:rgba(255,255,255,.12)!important;box-shadow:0 18px 40px -22px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
 :is(.field,.continue-card,.overall,.badge,.panel,.lesson-table-wrap,.quiz-card,.subject-card,.set-card,.auth-card){border-radius:28px!important}
 .field{border-color:color-mix(in srgb,var(--c) 55%,transparent)!important;box-shadow:0 22px 44px -24px var(--c)!important}
 
@@ -81,10 +81,40 @@ html.zt-light .lt-card .lt-num{background:linear-gradient(180deg,#e6e9f5,#cbd2e8
 html.lite .container>.hero::after{animation:none!important}
 
 /* کارتەکانی تر */
-html:not(.zt-light) :is(.box,.card,.track,.it,.empty,.add,.seg,.ed,.out,a.quiz-field,.q-card,.field-card){background-color:transparent!important;background-image:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.025))!important;border-color:rgba(255,255,255,.13)!important}
+html:not(.zt-light) :is(.box,.card,.track,.it,.empty,.add,.seg,.ed,.out){background-color:transparent!important;background-image:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.025))!important;border-color:rgba(255,255,255,.13)!important}
 :is(.box,.card,.track,.it,.ed,.empty,.add){border-radius:26px!important}
 .box input,.add input{border-radius:16px!important}
 html:not(.zt-light) :is(.category,.quiz,.levels){background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.025))!important;border-color:rgba(255,255,255,.13)!important;border-radius:28px!important;box-shadow:0 18px 40px -22px rgba(0,0,0,.8)}
 .category .cover{background-color:transparent}
 :is(.main-btn,.level-btn){border-radius:18px!important}
 .main-btn{background:var(--grad)!important;color:#fff!important}
+
+.zt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.zt-photo{margin-block:18px}.zt-photo .art-frame img{width:100%;height:auto;display:block}
+#courses{padding-top:18px!important}
+
+/* سەرپەڕەی نوێ: بچووک و شووشەیی */
+body>header.zt-head{margin:8px 10px 0!important;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px!important;border-radius:24px!important;border:1px solid rgba(255,255,255,.12)!important;background:linear-gradient(135deg,hsla(calc(243 + var(--dh,0)),60%,30%,.85),hsla(calc(280 + var(--dh,0)),55%,22%,.85))!important;box-shadow:0 14px 30px -16px hsla(calc(262 + var(--dh,0)),80%,55%,.8),inset 0 1px 0 rgba(255,255,255,.14)!important}
+.zt-head .zt-bg,body>header.zt-head::after{display:none!important}
+.zt-head .zt-mark{width:40px!important;height:40px!important;border-radius:14px!important;animation:none!important}
+.zt-head .zt-t b{font-size:16.5px!important;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff}
+.zt-head .zt-t small{color:hsl(calc(250 + var(--dh,0)),80%,88%)!important;font-size:11.5px}
+.zt-head .zt-ic{width:38px!important;height:38px!important;color:#fff!important;background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.2)!important}
+
+/* بەشەکانی نەخشەی ڕێگا */
+.lt-unit{align-self:stretch;margin:6px 0 24px;padding:14px 18px;border-radius:24px;color:#fff;background:var(--hgrad);box-shadow:0 6px 0 hsl(calc(262 + var(--dh,0)),60%,24%);display:grid;grid-template-columns:1fr auto;column-gap:10px;text-align:start}
+.lt-unit small{grid-column:1/-1;font-size:12px;opacity:.85}.lt-unit b{font-size:18px}.lt-unit span{align-self:end;font-size:12px;opacity:.9}
+.lt-card{scroll-margin-block:120px}
+#ltJump{font-size:12.5px;font-weight:700;color:#fff;background:var(--grad);border:0;border-radius:99px;padding:7px 13px;cursor:pointer}
+.lt-head{flex-wrap:wrap;gap:8px}
+
+/* هەژمار، تاقیکردنەوە و تاقیگە: لابردنی شینی کۆن */
+:is(#out.box .btn:not(.alt),.tabs button.on:not(.tab),.btn.run,.seg button.on,.level-btn.active,.start-btn,.zta-f button){background:var(--grad)!important;color:#fff!important;border-color:transparent!important;border-radius:16px!important}
+html:not(.zt-light) :is(#out.box .btn.alt,.tabs button:not(.on):not(.tab),.btn:not(.run):not(.on),select.btn,.level-btn:not(.active),.answers button){background-color:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.16)!important;color:#eef1ff!important}
+#out.box .btn{border-radius:16px!important}
+html:not(.zt-light) .box input{background:rgba(0,0,0,.3)!important;border-color:rgba(255,255,255,.16)!important}
+html:not(.zt-light) :is(.ed,.ed .tabs,.ed .code,.ed textarea,.out){background-color:rgba(6,9,24,.6)!important;border-color:rgba(255,255,255,.12)!important}
+html:not(.zt-light) .ed .tabs .tab.on{color:var(--g1)!important;border-bottom-color:var(--g1)!important}
+html:not(.zt-light) :is(.category .cover,.category .info){background:transparent!important}
+html:not(.zt-light) .continue-card{background:var(--hgrad)!important}
+#home{padding-top:14px!important}
