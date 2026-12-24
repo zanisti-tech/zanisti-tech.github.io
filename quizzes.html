@@ -61,6 +61,14 @@ header a{font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;bord
 .progress-bar{height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .5s cubic-bezier(.3,1,.4,1)}
 .question{font-size:19px;font-weight:800;line-height:1.8;margin-bottom:14px}
 .answers{display:grid;gap:10px}
+.level-btn small{display:block;font-size:12px;opacity:.75}
+.best{font-weight:700;color:var(--accent)}
+.mistakes{display:grid;gap:10px;margin:14px 0;text-align:start}
+.mistakes h3{margin:0;font-size:16px}
+.mistake{border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.8}
+.mistake b{display:block}
+.mistake .no{color:var(--bad)}
+.mistake .yes{color:var(--good)}
 .answer{all:unset;box-sizing:border-box;cursor:pointer;padding:13px 16px;border-radius:15px;border:1.5px solid var(--line);background:rgba(var(--w,255,255,255),.035);font-size:15.5px;line-height:1.7;transition:.2s;-webkit-tap-highlight-color:transparent}
 .answer:hover{border-color:hsla(calc(195 + var(--dh,0)),100%,calc(50% + var(--dl,0%)),.6)}
 .answer:active{transform:scale(.98)}
@@ -138,6 +146,7 @@ header a{font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;bord
       <button class="level-btn" onclick="startQuiz('medium')">🟡 مامناوەند</button>
       <button class="level-btn" onclick="startQuiz('advanced')">🔴 پێشکەوتوو</button>
     </div>
+    <button class="main-btn" id="mistakesBtn" onclick="startMistakes()" style="display:none"></button>
   </section>
 
   <section class="quiz" id="quiz">
@@ -159,6 +168,9 @@ header a{font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;bord
     <p>ئەنجامی تاقیکردنەوەکەت:</p>
     <div class="score" id="finalScore"></div>
     <p id="resultMessage"></p>
+    <p class="best" id="bestText"></p>
+    <div class="mistakes" id="mistakeList"></div>
+    <button class="main-btn" id="retryWrongBtn" onclick="retryWrong()" style="display:none">🔁 تەنها هەڵەکانم دووبارە بکەرەوە</button>
     <button class="main-btn" onclick="backToLevels()">دووبارە تاقیکردنەوە</button>
     <button class="main-btn" onclick="backToCategories()">گەڕانەوە بۆ بابەتەکان</button>
   </section>
@@ -1292,6 +1304,51 @@ let questionIndex = 0;
 let score = 0;
 let selectedAnswer = null;
 let answered = false;
+let runWrong = [];
+
+function readStore(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
+}
+function writeStore(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+}
+
+/* هەموو پرسیارەکانی بەشێک */
+function allOf(category) {
+  return ["easy", "medium", "advanced"].flatMap(level => quizData[category][level]);
+}
+
+/* ئەو پرسیارانەی پێشتر بە هەڵە وەڵام دراونەتەوە */
+function savedMistakes(category) {
+  const list = readStore("zt-quizwrong", []);
+  return allOf(category).filter(x => list.includes(x.q));
+}
+
+function rememberAnswer(question, right) {
+  const list = readStore("zt-quizwrong", []).filter(t => t !== question);
+  if (!right) list.push(question);
+  writeStore("zt-quizwrong", list);
+}
+
+function refreshLevels() {
+  const best = readStore("zt-quizbest", {});
+  const names = ["🟢 ئاسان", "🟡 مامناوەند", "🔴 پێشکەوتوو"];
+  document.querySelectorAll(".level-buttons .level-btn").forEach((button, i) => {
+    const level = ["easy", "medium", "advanced"][i];
+    const score = best[currentCategory + "." + level];
+    button.textContent = names[i];
+    if (score !== undefined) {
+      const small = document.createElement("small");
+      small.textContent = "باشترینت: " + score + " / " + quizData[currentCategory][level].length;
+      button.appendChild(small);
+    }
+  });
+
+  const count = savedMistakes(currentCategory).length;
+  const mistakes = document.getElementById("mistakesBtn");
+  mistakes.style.display = count ? "block" : "none";
+  mistakes.textContent = "🔁 هەڵەکانم دووبارە بکەرەوە (" + count + ")";
+}
 
 function chooseCategory(category) {
   currentCategory = category;
@@ -1299,6 +1356,7 @@ function chooseCategory(category) {
   document.getElementById("categoryTitle").textContent =
     "ئاستی تاقیکردنەوەی " + quizData[category].title;
 
+  refreshLevels();
   document.getElementById("levels").style.display = "block";
   document.getElementById("quiz").style.display = "none";
   document.getElementById("result").style.display = "none";
@@ -1322,12 +1380,30 @@ function shuffle(list) {
 /* شوێنی وەڵامەکان هەموو جارێک دەگۆڕێت */
 function mixAnswers(x) {
   const order = shuffle([0, 1, 2, 3]);
-  return { q: x.q, a: order.map(i => x.a[i]), c: order.indexOf(x.c), e: x.e };
+  return { q: x.q, a: order.map(i => x.a[i]), c: order.indexOf(x.c), e: x.e, source: x };
 }
 
 function startQuiz(level) {
   currentLevel = level;
-  questions = shuffle(quizData[currentCategory][level]).map(mixAnswers);
+  runQuiz(quizData[currentCategory][level]);
+}
+
+function startMistakes() {
+  const list = savedMistakes(currentCategory);
+  if (!list.length) return;
+  currentLevel = "mistakes";
+  runQuiz(list);
+}
+
+function retryWrong() {
+  if (!runWrong.length) return;
+  currentLevel = "mistakes";
+  runQuiz(runWrong.map(w => w.source));
+}
+
+function runQuiz(list) {
+  questions = shuffle(list).map(mixAnswers);
+  runWrong = [];
   questionIndex = 0;
   score = 0;
 
@@ -1403,6 +1479,11 @@ function checkAnswer() {
 
   buttons[q.c].classList.add("correct");
 
+  rememberAnswer(q.q, selectedAnswer === q.c);
+  if (selectedAnswer !== q.c) {
+    runWrong.push({ q: q.q, mine: q.a[selectedAnswer], right: q.a[q.c], e: q.e, source: q.source });
+  }
+
   if (selectedAnswer === q.c) {
     score++;
     feedback.className = "feedback good";
@@ -1457,10 +1538,60 @@ function showResult() {
 
   document.getElementById("resultMessage").textContent = message;
 
+  showBest();
+  showMistakes();
+
   document.getElementById("progressBar").style.width = "100%";
 }
 
+/* باشترین خاڵی هەر بەش و ئاستێک */
+function showBest() {
+  const text = document.getElementById("bestText");
+  text.textContent = "";
+  if (currentLevel === "mistakes") return;
+
+  const best = readStore("zt-quizbest", {});
+  const key = currentCategory + "." + currentLevel;
+  const old = best[key];
+
+  if (old === undefined || score > old) {
+    best[key] = score;
+    writeStore("zt-quizbest", best);
+    if (old !== undefined) {
+      text.textContent = "🏆 ڕیکۆردی نوێ! پێشتر " + old + " بوو.";
+      return;
+    }
+  }
+  text.textContent = "باشترینت: " + best[key] + " / " + questions.length;
+}
+
+function showMistakes() {
+  const box = document.getElementById("mistakeList");
+  box.innerHTML = "";
+
+  const add = (parent, tag, cls, content) => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    el.textContent = content;
+    parent.appendChild(el);
+    return el;
+  };
+
+  if (runWrong.length) add(box, "h3", "", "هەڵەکانت (" + runWrong.length + ")");
+
+  runWrong.forEach(w => {
+    const card = add(box, "div", "mistake", "");
+    add(card, "b", "", w.q);
+    add(card, "div", "no", "✗ وەڵامی تۆ: " + w.mine);
+    add(card, "div", "yes", "✓ وەڵامی ڕاست: " + w.right);
+    add(card, "div", "", w.e);
+  });
+
+  document.getElementById("retryWrongBtn").style.display = runWrong.length ? "block" : "none";
+}
+
 function backToLevels() {
+  refreshLevels();
   document.getElementById("result").style.display = "none";
   document.getElementById("levels").style.display = "block";
 }
