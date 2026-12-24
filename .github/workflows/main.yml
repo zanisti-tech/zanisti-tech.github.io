@@ -5,6 +5,8 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
+  schedule:
+    - cron: "0 5 1 * *"
 
 permissions:
   contents: read
@@ -27,6 +29,10 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
+      - name: Check library links
+        continue-on-error: true
+        run: node tools/check-links.js
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3

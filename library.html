@@ -46,6 +46,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 .it .tg i{font-style:normal;padding:0 10px;border-radius:99px;border:1px solid hsla(calc(195 + var(--dh,0)),100%,calc(50% + var(--dl,0%)),.4);color:var(--accent)}
 .it h3{font-size:17px;font-weight:800;direction:ltr;text-align:right}
 .it p{font-size:13.5px;color:var(--muted);line-height:1.8;flex:1}
+.it .ck{font-size:11.5px;color:var(--muted)}.it .ck.bad{color:#ff8a7e;font-weight:800}
 .it .go{font-weight:800;font-size:13.5px;color:var(--accent)}
 .it .fv{all:unset;cursor:pointer;position:absolute;left:12px;top:10px;font-size:20px;filter:grayscale(1);opacity:.6;transition:.2s}
 .it .fv.on{filter:none;opacity:1;transform:scale(1.15)}
@@ -74,6 +75,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
     <div class="box">🔍<input id="q" aria-label="گەڕان لە کتێبخانە" type="search" placeholder="بگەڕێ: Python، Git، تۆڕ..." autocomplete="off"></div>
     <div class="chips" id="cats"></div>
     <div class="chips" id="types"></div>
+    <div class="chips" id="levels"></div>
     <div class="list" id="list"></div>
   </div>
   <div id="csPane" style="display:none"></div>
@@ -84,32 +86,50 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
 (function(){
   var CATS={all:'هەموو',programming:'پرۆگرامسازی',computer:'کۆمپیوتەر',ai:'زیرەکی دەستکرد',network:'تۆڕ'};
   var TYPES={all:'هەموو جۆرەکان',book:'📖 کتێب',docs:'📑 بەڵگەنامە',course:'🎓 خول',tool:'🧰 ئامراز'};
-  var cat='all',typ='all',tab='lib',LIB=[],CS=[],FAV=[];
-  try{FAV=JSON.parse(localStorage.getItem('zt-fav-lib')||'[]')}catch(e){}
+  var LEVELS={all:'هەموو ئاستەکان',beginner:'🟢 سەرەتایی',intermediate:'🟡 مامناوەند',advanced:'🔴 پێشکەوتوو'};
+  var LANGS={EN:'ئینگلیزی',KU:'کوردی',AR:'عەرەبی'};
+  var cat='all',typ='all',lvl='all',tab='lib',LIB=[],CS=[],STATUS={links:{}};
+  /* دڵخوازەکان: {id:[هەڵبژێردراو,کات]} بۆ ئەوەی لە نێوان ئامێرەکاندا بە دروستی هاوکات ببن */
+  var FAV={};
+  try{
+    FAV=JSON.parse(localStorage.getItem('zt-lib-fav')||'{}');
+    JSON.parse(localStorage.getItem('zt-fav-lib')||'[]').forEach(function(id){if(!FAV[id])FAV[id]=[1,1]});
+  }catch(e){}
+  function isFav(id){return !!(FAV[id]&&FAV[id][0])}
   var $=function(i){return document.getElementById(i)};
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
   function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},1600)}
   function chips(){
     $('cats').innerHTML=Object.keys(CATS).map(function(k){return '<button class="chip'+(k===cat?' on':'')+'" data-k="'+k+'">'+CATS[k]+'</button>'}).join('');
     $('types').innerHTML=Object.keys(TYPES).map(function(k){return '<button class="chip'+(k===typ?' on':'')+'" data-k="'+k+'">'+TYPES[k]+'</button>'}).join('');
+    $('levels').innerHTML=Object.keys(LEVELS).map(function(k){return '<button class="chip'+(k===lvl?' on':'')+'" data-k="'+k+'">'+LEVELS[k]+'</button>'}).join('');
+    [].forEach.call($('levels').children,function(b){b.onclick=function(){lvl=b.dataset.k;chips();draw()}});
     [].forEach.call($('cats').children,function(b){b.onclick=function(){cat=b.dataset.k;chips();draw()}});
     [].forEach.call($('types').children,function(b){b.onclick=function(){typ=b.dataset.k;chips();draw()}});
+  }
+  /* ئەنجامی پشکنینی ڕاستەقینەی لینک؛ ئەگەر نەپشکنرابێت هیچ پیشان نادرێت */
+  function state(d){
+    var s=STATUS.links[d.url];
+    if(s==='ok') return '<small class="ck">✓ لینک پشکنراوە: '+esc(STATUS.checked)+'</small>';
+    if(s==='broken') return '<small class="ck bad">⚠️ لینکەکە کار ناکات ('+esc(STATUS.checked)+')</small>';
+    return '';
   }
   function draw(){
     var q=$('q').value.trim().toLowerCase();
     var r=LIB.filter(function(d){
-      if(tab==='fav'&&FAV.indexOf(d.id)<0) return false;
+      if(tab==='fav'&&!isFav(d.id)) return false;
+      if(lvl!=='all'&&d.level!==lvl) return false;
       if(cat!=='all'&&d.cat!==cat) return false; if(typ!=='all'&&d.type!==typ) return false;
-      return !q||(d.title+' '+d.desc).toLowerCase().indexOf(q)>-1;
+      return !q||(d.title+' '+d.desc+' '+(CATS[d.cat]||'')+' '+(TYPES[d.type]||'')+' '+(LEVELS[d.level]||'')+' '+(LANGS[d.lang]||'')).toLowerCase().indexOf(q)>-1;
     });
     $('list').innerHTML=r.length?r.map(function(d){
-      return '<div class="it"><button class="fv'+(FAV.indexOf(d.id)>-1?' on':'')+'" data-id="'+d.id+'" aria-label="دڵخواز">❤️</button>'
-       +'<div class="tg"><b>'+(CATS[d.cat]||d.cat)+'</b><i>'+(TYPES[d.type]||d.type)+'</i><i>'+esc(d.lang||'EN')+'</i></div>'
-       +'<h3>'+esc(d.title)+'</h3><p>'+esc(d.desc)+'</p><a class="go" href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">کردنەوە ↗</a></div>';
+      return '<div class="it"><button class="fv'+(isFav(d.id)?' on':'')+'" data-id="'+d.id+'" aria-label="دڵخواز">❤️</button>'
+       +'<div class="tg"><b>'+(CATS[d.cat]||d.cat)+'</b><i>'+(TYPES[d.type]||d.type)+'</i>'+(LEVELS[d.level]?'<i>'+LEVELS[d.level]+'</i>':'')+'<i>'+esc(LANGS[d.lang]||d.lang||'ئینگلیزی')+'</i></div>'
+       +'<h3>'+esc(d.title)+'</h3><p>'+esc(d.desc)+'</p>'+state(d)+'<a class="go" href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">کردنەوە ↗</a></div>';
     }).join(''):'<div class="empty">'+(tab==='fav'?'هێشتا هیچت بە دڵخواز دانەناوە. ❤️ لەسەر هەر سەرچاوەیەک دابگرە.':'هیچ ئەنجامێک نەدۆزرایەوە.')+'</div>';
     [].forEach.call($('list').querySelectorAll('.fv'),function(b){b.onclick=function(){
-      var id=+b.dataset.id,i=FAV.indexOf(id); if(i>-1) FAV.splice(i,1); else FAV.push(id);
-      try{localStorage.setItem('zt-fav-lib',JSON.stringify(FAV))}catch(e){} draw();}});
+      var id=+b.dataset.id; FAV[id]=[isFav(id)?0:1,Date.now()];
+      try{localStorage.setItem('zt-lib-fav',JSON.stringify(FAV));localStorage.removeItem('zt-fav-lib')}catch(e){} draw();}});
   }
   function drawCS(){
     $('csPane').innerHTML=CS.map(function(s,i){
@@ -126,6 +146,7 @@ h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text
   $('q').addEventListener('input',draw);
   Promise.all([fetch('library.json').then(function(r){return r.json()}),fetch('cheats.json').then(function(r){return r.json()})]).then(function(a){
     LIB=a[0];CS=a[1];chips();draw();drawCS();
+    fetch('library-status.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){if(s&&s.links){STATUS=s;draw()}}).catch(function(){});
   }).catch(function(){$('list').innerHTML='<div class="empty">⚠️ نەتوانرا بار بکرێت.</div>'});
 })();
 </script>

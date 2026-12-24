@@ -73,7 +73,7 @@ details{margin-top:18px;background:var(--zcard,hsl(calc(207 + var(--dh,0)),67.6%
 </div>
 
 <div class="pane" id="r">
-<label for="rt">ناونیشان</label><input id="rt"><label for="ru">لینک</label><input id="ru" dir="ltr" placeholder="https://"><label for="rd">پێناسە</label><input id="rd">
+<label for="rt">ناونیشان</label><input id="rt"><label for="ru">لینک</label><input id="ru" dir="ltr" placeholder="https://"><label for="rv">ئاست</label><select id="rv"><option value="beginner">سەرەتایی</option><option value="intermediate">مامناوەند</option><option value="advanced">پێشکەوتوو</option></select><label for="rd">پێناسە</label><input id="rd">
 <div class="row"><div><label for="rc">بەش</label><select id="rc"><option value="programming">پرۆگرامسازی</option><option value="computer">کۆمپیوتەر</option><option value="ai">AI</option><option value="network">تۆڕ</option></select></div><div><label for="rk">جۆر</label><select id="rk"><option value="docs">بەڵگەنامە</option><option value="book">کتێب</option><option value="course">کۆرس</option><option value="tool">ئامراز</option></select></div></div>
 <button class="btn" id="rgen">دروستکردن</button><button class="btn alt" id="rcopy">کۆپی</button><button class="btn alt" id="rpub">بڵاوکردنەوە لە GitHub</button>
 <pre id="ro"></pre><div class="hint">دەچێتە ناو library.json.</div>
@@ -109,7 +109,7 @@ $('vgen').onclick=function(){var id=ytid($('vy').value.trim()),t=$('vt').value.t
   cur.v={title:t,yt:id,course:$('vc').value}; show('vo',JSON.stringify(cur.v,null,2)); say('ئامادەیە ✅',1)};
 $('vcopy').onclick=function(){copy('vo')};
 $('rgen').onclick=function(){var t=$('rt').value.trim(),u=$('ru').value.trim(); if(!t||!/^https?:\/\//.test(u)) return say('ناونیشان و لینکی دروست پێویستن');
-  cur.r={id:'u'+Date.now().toString(36),title:t,desc:$('rd').value.trim(),cat:$('rc').value,type:$('rk').value,url:u,lang:'en'}; show('ro',JSON.stringify(cur.r,null,2)); say('ئامادەیە ✅',1)};
+  cur.r={id:'u'+Date.now().toString(36),title:t,desc:$('rd').value.trim(),cat:$('rc').value,type:$('rk').value,url:u,lang:'EN',level:$('rv').value}; show('ro',JSON.stringify(cur.r,null,2)); say('ئامادەیە ✅',1)};
 $('rcopy').onclick=function(){copy('ro')};
 
 function b64d(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,''))))}function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
