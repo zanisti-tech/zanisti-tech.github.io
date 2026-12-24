@@ -1480,6 +1480,10 @@ function checkAnswer() {
   buttons[q.c].classList.add("correct");
 
   rememberAnswer(q.q, selectedAnswer === q.c);
+  if (window.ZTX) {
+    ZTX.tally(selectedAnswer === q.c);
+    if (selectedAnswer === q.c) ZTX.point("z:" + q.q);
+  }
   if (selectedAnswer !== q.c) {
     runWrong.push({ q: q.q, mine: q.a[selectedAnswer], right: q.a[q.c], e: q.e, source: q.source });
   }
@@ -1550,6 +1554,10 @@ function showBest() {
   text.textContent = "";
   if (currentLevel === "mistakes") return;
 
+  const log = readStore("zt-quizlog", []);
+  log.push({ t: Date.now(), d: new Date().toISOString().slice(0, 10), c: currentCategory, l: currentLevel, s: score, n: questions.length });
+  writeStore("zt-quizlog", log.slice(-100));
+
   const best = readStore("zt-quizbest", {});
   const key = currentCategory + "." + currentLevel;
   const old = best[key];
@@ -1614,6 +1622,7 @@ function backToCategories() {
   });
 })();
 </script>
+<script src="extra.js"></script>
 <script src="tabbar.js"></script>
 
 </body>

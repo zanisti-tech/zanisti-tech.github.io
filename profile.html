@@ -119,6 +119,8 @@ h3.st{font-size:18px;font-weight:800;margin:22px 0 10px}
     <div class="stat"><b id="sB">0</b><span>نیشان</span></div>
   </div>
 
+  <div id="dash"></div>
+
   <h3 class="st">📚 کۆرسەکانم</h3>
   <div id="tracks"></div>
 
@@ -187,6 +189,8 @@ h3.st{font-size:18px;font-weight:800;margin:22px 0 10px}
   render();
 })();
 </script>
+<script src="dashboard.js"></script>
+<script>if(location.hash==='#dash')document.getElementById('dash').scrollIntoView()</script>
 <script src="tabbar.js"></script>
 </body>
 </html>
