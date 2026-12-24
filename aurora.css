@@ -90,7 +90,6 @@ html:not(.zt-light) :is(.category,.quiz,.levels){background:linear-gradient(165d
 .main-btn{background:var(--grad)!important;color:#fff!important}
 
 .zt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.zt-photo{margin-block:18px}.zt-photo .art-frame img{width:100%;height:auto;display:block}
 #courses{padding-top:18px!important}
 
 /* سەرپەڕەی نوێ: بچووک و شووشەیی */
@@ -118,3 +117,28 @@ html:not(.zt-light) .ed .tabs .tab.on{color:var(--g1)!important;border-bottom-co
 html:not(.zt-light) :is(.category .cover,.category .info){background:transparent!important}
 html:not(.zt-light) .continue-card{background:var(--hgrad)!important}
 #home{padding-top:14px!important}
+
+/* وێنەی جوڵاوی سەرەوە */
+.zt-photo{position:relative;margin-bottom:16px;border-radius:30px;overflow:hidden;aspect-ratio:16/10;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 50px -20px hsla(calc(262 + var(--dh,0)),80%,55%,.85);isolation:isolate}
+.zt-live{position:absolute;inset:0;animation:ztZoom 14s ease-in-out infinite alternate;transform-origin:59% 45%}
+.zt-live img,.zt-live svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zt-live img{display:block}
+/* هەمان بڕینی وێنەکە بۆ ئەوەی هێڵەکان لە شوێنی خۆیان بن */
+.zt-live svg{left:-5.5%;width:111%}
+.zt-live svg path{fill:none;stroke:#ffd9a8;stroke-width:5;stroke-linecap:round;stroke-dasharray:4 96;filter:drop-shadow(0 0 6px #ff8a3d);animation:ztFlow 2.7s linear infinite}
+.zt-live .glow{position:absolute;border-radius:50%;transform:translate(-50%,-50%);mix-blend-mode:screen;animation:ztGlow 2.6s ease-in-out infinite}
+.brain-glow{left:60%;top:37%;width:34%;aspect-ratio:1;background:radial-gradient(circle,rgba(120,200,255,.75),rgba(190,100,255,.3) 45%,transparent 70%)}
+.chip-glow{left:60%;top:64%;width:30%;aspect-ratio:2;background:radial-gradient(closest-side,rgba(255,150,70,.8),transparent);animation-delay:-1.3s!important}
+.zt-photo .chip{position:absolute;font-size:12px;font-weight:800;color:#fff;padding:4px 11px;border-radius:99px;background:rgba(15,12,40,.72);border:1px solid rgba(255,255,255,.22);animation:ztFloat 4s ease-in-out infinite}
+.zt-photo .c1{top:10px;left:12px}.zt-photo .c2{top:12px;right:14px;animation-delay:-1.4s}.zt-photo .c3{bottom:12px;right:16px;animation-delay:-2.6s}
+@keyframes ztZoom{from{scale:1}to{scale:1.12;translate:-1.5% 1%}}
+@keyframes ztFlow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes ztGlow{0%,100%{opacity:.25;scale:.85}50%{opacity:1;scale:1.12}}
+@media(prefers-reduced-motion:reduce){.zt-photo *{animation:none!important}}
+/* تەنانەت لەسەر مۆبایلی لاوازیش دەجوڵێت، مەگەر بەکارهێنەر «جووڵەی کەم» ی هەڵبژاردبێت */
+@media(prefers-reduced-motion:no-preference){
+html.lite:not([data-rm]) .zt-live{animation-duration:14s!important;animation-iteration-count:infinite!important}
+html.lite:not([data-rm]) .zt-live svg path{animation-duration:2.7s!important;animation-iteration-count:infinite!important}
+html.lite:not([data-rm]) .zt-photo .glow{animation-duration:2.6s!important;animation-iteration-count:infinite!important}
+html.lite:not([data-rm]) .zt-photo .chip{animation-duration:4s!important;animation-iteration-count:infinite!important}
+}
