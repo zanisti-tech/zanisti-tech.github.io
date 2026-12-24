@@ -5,7 +5,7 @@
     document.addEventListener('visibilitychange',function(){d.classList.toggle('paused',document.hidden)}) }catch(e){}
   var inLearn=/\/learn\//.test(location.pathname), r=inLearn?'../':'';
   var page=location.pathname.split('/').pop()||'index.html';
-  var sub={'index.html':'فێربوون · دروستکردن · داهێنان','programming.html':'پرۆگرامسازی','quizzes.html':'تاقیکردنەوەکان','computer.html':'کۆمپیوتەر','search.html':'گەڕان','library.html':'کتێبخانە','projects.html':'پڕۆژەکان','videos.html':'ڤیدیۆکان','assistant.html':'یاریدەدەر','admin.html':'بەڕێوەبردن','account.html':'هەژمارەکەم','playground.html':'HTML و CSS','js-live.html':'JavaScript ڕاستەوخۆ','profile.html':'پڕۆفایلی من','certificate.html':'بڕوانامە','course.html':'وانەکان'};
+  var sub={'index.html':'فێربوون · دروستکردن · داهێنان','programming.html':'پرۆگرامسازی','quizzes.html':'تاقیکردنەوەکان','computer.html':'کۆمپیوتەر','search.html':'گەڕان','library.html':'کتێبخانە','projects.html':'پڕۆژەکان','videos.html':'ڤیدیۆکان','assistant.html':'یاریدەدەر','admin.html':'بەڕێوەبردن','account.html':'هەژمارەکەم','playground.html':'HTML و CSS','js-live.html':'JavaScript ڕاستەوخۆ','profile.html':'پڕۆفایلی من','review.html':'پێداچوونەوە','glossary.html':'فەرهەنگ','certificate.html':'بڕوانامە','course.html':'وانەکان'};
   var s=sub[page]||(inLearn?'وانەکان':'فێربوونی تەکنەلۆژیا بە کوردی');
   var ic={
     search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
