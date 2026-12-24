@@ -37,6 +37,7 @@
     d.classList.toggle('zt-light',!dark);
     d.style.webkitTextSizeAdjust=d.style.textSizeAdjust=(t.fs==='l'?'115%':t.fs==='xl'?'130%':'');
     d.classList.toggle('lite',!!t.rm||d.getAttribute('data-lite')==='1');
+    if(t.rm) d.setAttribute('data-rm','1'); else d.removeAttribute('data-rm');
     var meta=document.querySelector('meta[name=theme-color]'); if(meta) meta.setAttribute('content',dark?hslHex(207+dh,.72,.1):'#eef4fa');
   }
   window.ZTheme={get:get,ACC:ACC,apply:apply,set:function(k,v){ var t=get(); t[k]=v; try{localStorage.setItem('zt-theme',JSON.stringify(t))}catch(e){} apply(t) },reset:function(){ try{localStorage.removeItem('zt-theme')}catch(e){} apply({}) }};
