@@ -142,3 +142,16 @@ html.lite:not([data-rm]) .zt-live svg path{animation-duration:2.7s!important;ani
 html.lite:not([data-rm]) .zt-photo .glow{animation-duration:2.6s!important;animation-iteration-count:infinite!important}
 html.lite:not([data-rm]) .zt-photo .chip{animation-duration:4s!important;animation-iteration-count:infinite!important}
 }
+
+.zt-streak{padding:14px 18px;margin-bottom:14px;border-radius:26px;background:linear-gradient(165deg,rgba(255,150,60,.2),rgba(255,255,255,.03));border:1px solid rgba(255,170,90,.35)}
+.st-top{display:flex;gap:12px;align-items:center}.st-fire{font-size:30px}.st-top b{display:block;font-size:17px}.zt-streak small{display:block;opacity:.8;font-size:12.5px}
+.st-bar{height:9px;border-radius:99px;background:rgba(127,127,127,.25);margin:10px 0 6px;overflow:hidden}.st-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#ff5e62);border-radius:99px}
+.zt-streak a{display:inline-block;margin-top:8px;font-weight:800;font-size:13.5px;color:var(--g1);text-decoration:none}
+.lt-proj{align-self:stretch;margin:0 0 30px;border-radius:22px;border:2px dashed rgba(255,190,90,.55);background:rgba(255,170,60,.08);padding:12px 16px}
+.lt-proj.done{border-color:#34d399;background:rgba(52,211,153,.1)}
+.lt-proj summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none}.lt-proj summary::-webkit-details-marker{display:none}.lt-proj summary>span{font-size:28px}.lt-proj small{display:block;font-size:12px;opacity:.75}
+.lt-proj ol{margin:10px 0;padding-inline-start:20px;font-size:14px;line-height:2}
+.lt-proj button{border:0;border-radius:14px;padding:8px 16px;font-weight:800;color:#fff;background:var(--grad);cursor:pointer}
+.run-out{padding:8px 10px;background:#05070f;color:#e8ecff}.run-out pre{direction:ltr;text-align:left;margin:0;padding:6px;white-space:pre-wrap;font-size:13px}.run-out pre.err{color:#ffb4b4}
+.run-out p{margin:4px 0!important;font-size:13px!important}.run-out .tbl{overflow:auto;direction:ltr}.run-out table{border-collapse:collapse;font-size:12.5px;margin:4px 0}.run-out th,.run-out td{border:1px solid rgba(255,255,255,.18);padding:3px 9px;text-align:left}
+.ex-box .run-out{border-radius:12px;margin-top:10px}.ex-box .run-out:empty{display:none}

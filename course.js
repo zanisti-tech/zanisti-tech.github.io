@@ -69,6 +69,7 @@ function parseCourse(text){
     if(code){
       if(raw.trim().startsWith('```')){
         cur.html += '<div class="code-box"><div class="code-head"><span>'+esc(code.lang||'code')+'</span>'
+                 + (/^(python|py|sql)$/i.test(code.lang||'')?'<button class="copy-btn run-btn" onclick="runInline(this)">▶ کاری پێ بکە</button>':'')
                  + (/^(html|css|js|javascript)$/i.test(code.lang||'')?'<button class="copy-btn run-btn" onclick="runCode(this)">▶ تاقی بکەرەوە</button>':'')
                  + '<button class="copy-btn" onclick="copyCode(this)">کۆپی</button></div><pre>'
                  + esc(code.lines.join('\n'))+'</pre></div>';
@@ -150,6 +151,20 @@ function renderTable(){
   if(!g) return;
   g.innerHTML = '';
   const units = UNITS[courseId] || [];
+  const project = n => {
+    const p = ((window.ZTPROJ||{})[courseId]||[])[n]; if(!p) return;
+    const id = courseId+':'+n; let done = []; try{ done = JSON.parse(localStorage.getItem('zt-proj'))||[]; }catch(e){}
+    const d = document.createElement('details'); d.className = 'lt-proj'+(done.includes(id)?' done':'');
+    d.innerHTML = '<summary><span>'+(done.includes(id)?'✅':'🛠️')+'</span><div><small>پڕۆژەی بەشی '+(n+1)+'</small><b>'+inline(p[0])+'</b></div></summary>'
+      + '<ol>'+p[1].map(s=>'<li>'+inline(s)+'</li>').join('')+'</ol><button type="button">'+(done.includes(id)?'هەڵوەشاندنەوە':'تەواوم کرد ✓')+'</button>';
+    d.querySelector('button').onclick = ()=>{
+      const had = done.includes(id), next = had ? done.filter(x=>x!==id) : done.concat(id);
+      try{ localStorage.setItem('zt-proj', JSON.stringify(next)); }catch(e){}
+      if(!had && window.ZTX) ZTX.point('p:'+id);
+      renderTable();
+    };
+    g.appendChild(d);
+  };
   lessons.forEach((l,i)=>{
     const u = units.findIndex(x=>x[0]===i);
     if(u>=0){
@@ -167,6 +182,8 @@ function renderTable(){
       + (l.time?'<span class="lt-time">⏱ '+inline(l.time)+'</span>':'')+'</span>';
     b.onclick = ()=>openLesson(i);
     g.appendChild(b);
+    const nx = units.findIndex(x=>x[0]===i+1);
+    if(nx>0) project(nx-1); else if(units.length && i===lessons.length-1) project(units.length-1);
   });
   const j = document.getElementById('ltJump');
   if(j) j.onclick = ()=>{ const t = g.querySelector('.lt-card.next') || g.querySelector('.lt-card'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); };
@@ -230,6 +247,7 @@ function openLesson(i, scroll=true){
     save({ last:i });
     openLesson(i,false);
     if(!wasDone){
+      if(window.ZTX) ZTX.point('l:'+courseId+':'+i);
       if(completed.size===lessons.length) showToast('🎉 پیرۆزە! هەموو وانەکانت تەواو کرد');
       else showToast('✓ وانەکە تەواو کرا');
     }
@@ -245,6 +263,7 @@ function openLesson(i, scroll=true){
         if(!opt.right) btn.classList.add('wrong');
         item.querySelector('.quiz-msg').textContent = opt.right ? '✅ ڕاستە! زۆر باشە.' : '❌ نەخێر، وەڵامی ڕاست بە سەوز دیاری کراوە.';
         answered++; if(opt.right) good++;
+        if(window.ZTX) ZTX.answer(courseId, i, q.q, opt.right);
         if(answered===l.quizzes.length) document.getElementById('quizScore').textContent = 'ئەنجام: '+good+' لە '+answered+(good===answered?' 🎉':' — وانەکە دووبارە ببینە و هەوڵ بدەوە.');
       };
     });
@@ -273,6 +292,24 @@ function runCode(button){
     else sessionStorage.setItem('zt-play-in', JSON.stringify({ lang:lang, code:src }));
   }catch(e){}
   location.href = lang==='js' ? 'js-live.html' : 'playground.html';
+}
+
+/* Python و SQL لە هەمان شوێن کار دەکەن */
+function runInline(button){
+  const box = button.closest('.code-box'), sql = box.querySelector('.code-head span').textContent.toLowerCase()==='sql';
+  const src = box.querySelector('pre').textContent;
+  let out = box.querySelector('.run-out');
+  if(!out){ out = document.createElement('div'); out.className = 'run-out'; box.appendChild(out); }
+  out.innerHTML = '<p>⏳ کار دەکات... (یەکەم جار کەمێک دەخایەنێت)</p>'; button.disabled = true;
+  /* SQL: کۆدەکانی پێشووی هەمان وانە یەکەم جێبەجێ دەکرێن تا خشتەکان هەبن */
+  const before = [];
+  if(sql){
+    const add = root => { for(const b of root.querySelectorAll('.code-box')){ if(b===box) return; if(b.querySelector('.code-head span').textContent.toLowerCase()==='sql') b.querySelector('pre').textContent.split(';').forEach(s=>before.push(s)); } };
+    for(let k=0;k<currentLesson;k++){ const d = document.createElement('div'); d.innerHTML = lessons[k].html; add(d); }
+    add(box.parentElement);
+  }
+  else for(const b of box.parentElement.querySelectorAll('.code-box')){ if(b===box) break; if(/^(python|py)$/i.test(b.querySelector('.code-head span').textContent)) before.push(b.querySelector('pre').textContent); }
+  (sql ? ZTRun.sql(src,[],before) : ZTRun.python(src,[],before)).then(o=>{ out.innerHTML = ZTRun.show(o); button.disabled = false; });
 }
 
 function copyCode(button){
