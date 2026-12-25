@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "technology-knowledge-v45";
+const CACHE_NAME = "technology-knowledge-v46";
 
 const FILES_TO_CACHE = [
   "./",
@@ -22,6 +22,11 @@ const FILES_TO_CACHE = [
   "./exercises.js",
   "./extra.js",
   "./dashboard.js",
+  "./portfolio.html",
+  "./portfolio.js",
+  "./offline.html",
+  "./offline.js",
+  "./courses/sizes.json",
   "./runner.js",
   "./miniprojects.js",
   "./review.html",
@@ -79,7 +84,7 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter((key) => key !== CACHE_NAME && key !== "zt-offline")
           .map((key) => caches.delete(key))
       )
     ).then(() => self.clients.claim())
@@ -96,6 +101,9 @@ self.addEventListener("fetch", (event) => {
     if (response && response.ok) {
       const copy = response.clone();
       caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+      // وانە دابەزێنراوەکانیش نوێ دەمێننەوە
+      const fresh = response.clone();
+      caches.open("zt-offline").then((c) => c.match(req).then((m) => m && c.put(req, fresh)));
     }
     return response;
   };

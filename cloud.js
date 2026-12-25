@@ -58,6 +58,8 @@
       var orig=Storage.prototype.setItem;
       Storage.prototype.setItem=function(k,v){ orig.call(this,k,v); if(this===localStorage&&RX.test(k)){clearTimeout(t);t=setTimeout(push,2500)} };
     }catch(e){}
+    /* کە ئینتەرنێت هاتەوە، پێشکەوتن هاوکات دەکرێتەوە */
+    window.addEventListener('online',push);
     document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'){clearTimeout(t);push()} });
     var key='zt-autosync-'+location.pathname, before=JSON.stringify(Z.local());
     Z.sync().then(function(){
