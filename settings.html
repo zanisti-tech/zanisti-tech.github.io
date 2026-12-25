@@ -122,7 +122,7 @@ div.row:first-child,a.row:first-child{border-top:0}
   $('#upd').onclick=function(){
     toast('کاش پاک دەکرێتەوە...');
     var p=[];
-    if(window.caches) p.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}));
+    if(window.caches) p.push(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!=='zt-offline'}).map(function(x){return caches.delete(x)}))}));
     if(navigator.serviceWorker) p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));
     Promise.all(p).catch(function(){}).then(function(){ setTimeout(function(){location.reload()},600) });
   };
