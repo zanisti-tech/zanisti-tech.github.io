@@ -27,13 +27,20 @@
       }catch(e){}
     });return o;
   }
+  /* ئەوەی بەکارهێنەر تازە لەم ئامێرە گۆڕیویەتی (وەک وێنە یان لابردنی نیشانەی تەواوکردن) نابێت کۆنەکە بیگەڕێنێتەوە */
+  var dirty={}, synced=false, applying=false;
   Z.sync=function(){
     return Z.user().then(function(u){ if(!u) throw new Error('سەرەتا بچۆ ژوورەوە');
       return Z.sb.from('progress').select('data').eq('user_id',u.id).maybeSingle().then(function(r){
         if(r.error) throw r.error;
         var all=merge(Z.local(),(r.data&&r.data.data)||{});
+        var changed=dirty; dirty={};
+        /* تەنها دوای یەکەم هاوکاتکردن، چونکە ئەوکاتە ئامێرەکە داتای سێرڤەری هەیە */
+        if(synced) Object.keys(changed).forEach(function(k){var v=localStorage.getItem(k);if(v!==null)all[k]=v});
+        applying=true;
         Object.keys(all).forEach(function(k){if(RX.test(k))localStorage.setItem(k,all[k])});
-        return Z.sb.from('progress').upsert({user_id:u.id,data:all,updated_at:new Date().toISOString()}).then(function(w){if(w.error)throw w.error;return Object.keys(all).length});
+        applying=false;
+        return Z.sb.from('progress').upsert({user_id:u.id,data:all,updated_at:new Date().toISOString()}).then(function(w){if(w.error){Object.assign(dirty,changed);throw w.error}synced=true;return Object.keys(all).length});
       });
     });
   };
@@ -56,7 +63,7 @@
     function push(){ if(busy)return; busy=true; Z.sync().catch(function(){}).then(function(){busy=false}) }
     try{
       var orig=Storage.prototype.setItem;
-      Storage.prototype.setItem=function(k,v){ orig.call(this,k,v); if(this===localStorage&&RX.test(k)){clearTimeout(t);t=setTimeout(push,2500)} };
+      Storage.prototype.setItem=function(k,v){ orig.call(this,k,v); if(this===localStorage&&RX.test(k)){if(!applying)dirty[k]=1;clearTimeout(t);t=setTimeout(push,2500)} };
     }catch(e){}
     /* کە ئینتەرنێت هاتەوە، پێشکەوتن هاوکات دەکرێتەوە */
     window.addEventListener('online',push);
