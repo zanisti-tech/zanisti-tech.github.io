@@ -232,6 +232,7 @@ function openLesson(i, scroll=true){
     + l.html
     + (l.practice?'<div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>'+inline(l.practice)+'</p></div>':'')
     + '<div id="exSlot"></div>'
+    + '<p style="text-align:center;margin:14px 0"><a href="report.html?from='+encodeURIComponent(courseId+' · وانەی '+(i+1))+'" style="color:inherit;opacity:.75;font-size:13px">⚠️ هەڵەیەک لەم وانەیەدا هەیە؟</a></p>'
     + (l.quizzes.length?quizHTML(l.quizzes):'')
     + '<div class="lesson-actions">'
     + '<button class="action-btn secondary" id="prevBtn" '+(i===0?'disabled':'')+'>← وانەی پێشوو</button>'
