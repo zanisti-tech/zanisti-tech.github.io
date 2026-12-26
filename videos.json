@@ -1,1 +1,11 @@
-[]
+[
+  {"title":"کۆرسی تەواوی HTML و CSS بۆ دەستپێکەران (ئینگلیزی)","yt":"a_iQb1lnAEQ","course":"html"},
+  {"title":"CSS لە سفرەوە تا پێشکەوتوو (ئینگلیزی)","yt":"1Rs2ND1ryYc","course":"css"},
+  {"title":"کۆرسی تەواوی JavaScript بۆ دەستپێکەران (ئینگلیزی)","yt":"PkZNo7MFNFg","course":"javascript"},
+  {"title":"Python لە یەک کاتژمێردا (ئینگلیزی)","yt":"kqtD5dpn9C8","course":"python"},
+  {"title":"کۆرسی تەواوی SQL و داتابەیس (ئینگلیزی)","yt":"HXV3zeQKqGY","course":"sql"},
+  {"title":"کۆرسی تەواوی PHP (ئینگلیزی)","yt":"OK_JCtrrv-c","course":"php"},
+  {"title":"بنەماکانی کۆمپیوتەر بۆ دەستپێکەران (ئینگلیزی)","yt":"y2kg3MOk1sY","course":"computer"},
+  {"title":"ئینتەرنێت چۆن کار دەکات؟ (ئینگلیزی)","yt":"zN8YNNHcaZc","course":"network"},
+  {"title":"پێشەکییەک بۆ زیرەکی دەستکردی بەرهەمهێنەر (ئینگلیزی)","yt":"y4SLh1cpap4","course":"ai"}
+]
