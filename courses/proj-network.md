@@ -38,8 +38,8 @@
 
 @time: ٤٠ خولەک
 @level: ناوەندی
-@practice: scripti plan.py جێبەجێ بکە، دواتر بەشی Guest بگۆڕە بۆ 192.168.10.128/27 و ببینە ڕێژەی hosts چەندە. دواتر بە دەست بیسەلمێنە کە /27 دەکاتە 30 host.
-@quiz: لە subnet ـی /27 دا چەند host ی بەکارهێنەرا هەیە؟ | *30 | 32 | 27 | 62
+@practice: script ـی plan.py جێبەجێ بکە، دواتر بەشی Guest بگۆڕە بۆ 192.168.10.128/27 و ببینە ڕێژەی hosts چەندە. دواتر بە دەست بیسەلمێنە کە /27 دەکاتە 30 host.
+@quiz: لە subnet ـی /27 دا چەند host ی بەکارهێنراو هەیە؟ | *30 | 32 | 27 | 62
 
 ### بنەمای ژماردن
 
@@ -61,7 +61,7 @@
 
 ### پشکنین بە Python
 
-ئەمە scripti `plan.py` ـە. ماژەی ئەوە دەکات کە subnet ـەکان لەناو ڕێژەکەن، یەکتر ناگرنەوە و جێگای گەشەکردنیان هەیە:
+ئەمە script ـی `plan.py` ـە. ماژەی ئەوە دەکات کە subnet ـەکان لەناو ڕێژەکەن، یەکتر ناگرنەوە و جێگای گەشەکردنیان هەیە:
 
 ```python
 import ipaddress
@@ -106,7 +106,7 @@ print(ip, "->", [n for n in nets if ip in n][0])  # which subnet owns this addre
 @time: ٤٠ خولەک
 @level: ناوەندی
 @practice: لە Packet Tracer ـدا یەک router، یەک switch و دوو PC دابنێ. VLAN 10 و 20 دروست بکە، PC ـەکان لە VLAN جیاوازدا دابنێ و sub-interface ـەکانی router ڕێک بخە. بزانە ping لە PC1 بۆ PC2 کار دەکات یان نا.
-@quiz: لە router-on-a-stick دا هێڵی نێوان switch و router چ جۆرە پۆرتێکە لای switch؟ | *trunk | access | console | shutdown | 
+@quiz: لە router-on-a-stick دا هێڵی نێوان switch و router چ جۆرە پۆرتێکە لای switch؟ | *trunk | access | console | shutdown
 
 ### VLAN چییە؟
 
@@ -135,7 +135,7 @@ interface gi0/1
 
 ### ڕێکخستنی router-on-a-stick
 
-router یەک پۆرتی فیزیکی بەکار دەهێنێت و بۆ هەر VLAN یەک sub-interface ـی هەیە. فەرمانەکان بە scripti plan.py دروست دەکرێن؛ ئەمە نموونەی دوو VLAN ـە:
+router یەک پۆرتی فیزیکی بەکار دەهێنێت و بۆ هەر VLAN یەک sub-interface ـی هەیە. فەرمانەکان بە script ـی plan.py دروست دەکرێن؛ ئەمە نموونەی دوو VLAN ـە:
 
 ```text
 interface gi0/0

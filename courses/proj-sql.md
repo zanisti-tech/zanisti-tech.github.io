@@ -311,6 +311,6 @@ EXPLAIN QUERY PLAN SELECT * FROM loans WHERE book_id = 2;
 DELETE FROM books WHERE id = 2;  -- library.sql
 ```
 
-هەنگاوە دواتر: خشتەی `authors`ی جیا، ستوونی ژمارەی ئیسبات، یان ڕاپۆرتی دواکەوتوو بە `date('now')`، و پەیوەستکردنی بە Python بە `sqlite3`.
+هەنگاوە دواتر: خشتەی `authors`ی جیا، ستوونی ژمارەی `ISBN`، یان ڕاپۆرتی دواکەوتوو بە `date('now')`، و پەیوەستکردنی بە Python بە `sqlite3`.
 
 > دوای هەر گۆڕانکارییەک پشتگیری (backup) لە `library.db` بگرە، بە سادەیی فایلەکە کۆپی بکە.

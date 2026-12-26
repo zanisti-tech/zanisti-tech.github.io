@@ -170,7 +170,7 @@ echo $score > 50 ? "دەرچوو" : "کەوتوو";
 
 @time: ٢٠ خولەک
 @level: سەرەتایی
-@practice: بە `for` تەختەی لێکدانی ژمارەی ٧ (١ تا ١٠) چاپ بکە. پاشان بە `while` ژمارە دووانەکانی نێوان ١ و ٢٠ کۆ بکەرەوە. لە کۆتاییدا بە `foreach` ئارەییەک لە ناوی سێ هاوڕێ چاپ بکە.
+@practice: بە `for` تەختەی لێکدانی ژمارەی ٧ (١ تا ١٠) چاپ بکە. پاشان بە `while` ژمارە جووتەکانی نێوان ١ و ٢٠ کۆ بکەرەوە. لە کۆتاییدا بە `foreach` ئارەییەک لە ناوی سێ هاوڕێ چاپ بکە.
 @quiz: کام لووپ باشترە بۆ پێدا چوونەوەی هەموو ئەندامەکانی ئارەییەک؟ | *foreach | if | match | const
 @quiz: `do...while` لانی کەم چەند جار جێبەجێ دەبێت؟ | *یەک جار | سفر جار | دوو جار
 @quiz: کام فەرمان لووپەکە دەوەستێنێت؟ | *`break` | `continue` | `skip`
@@ -333,7 +333,7 @@ function add(int $a, int $b): int
 
 function greet(string $name, string $greeting = "سڵاو"): string
 {
-    return "$greeting، $name!";
+    return "{$greeting}، {$name}!";
 }
 
 function average(array $numbers): float
@@ -464,7 +464,6 @@ session_start();
 
 // ژمارەدەری سەردان
 $_SESSION['visits'] = ($_SESSION['visits'] ?? 0) + 1;
-echo "سەردان: " . (int) $_SESSION['visits'] . "\n";
 
 // cookie ی زمان، ٣٠ ڕۆژ
 $allowed = ['ckb', 'en', 'ar'];
@@ -478,6 +477,7 @@ if (is_string($lang) && in_array($lang, $allowed, true)) {
     ]);
 }
 
+echo "سەردان: " . (int) $_SESSION['visits'] . "\n";
 echo "زمان: " . htmlspecialchars($_COOKIE['lang'] ?? 'ckb', ENT_QUOTES, 'UTF-8');
 
 // چوونەدەرەوە:
@@ -615,10 +615,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = (string) ($_POST['password'] ?? '');
 
     if ($action === 'register') {
-        if (strlen($username) < 3 || strlen($username) > 50) {
+        if (mb_strlen($username) < 3 || mb_strlen($username) > 50) {
             $errors[] = 'ناوی بەکارهێنەر دەبێت ٣ تا ٥٠ پیت بێت.';
         }
-        if (strlen($password) < 8) {
+        if (mb_strlen($password) < 8) {
             $errors[] = 'وشەی نهێنی دەبێت لانی کەم ٨ پیت بێت.';
         }
         if (!$errors) {
