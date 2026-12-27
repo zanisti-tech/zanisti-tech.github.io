@@ -21,6 +21,19 @@
    +'<div class="zt-act"><a class="zt-ic" href="'+r+'search.html" aria-label="گەڕان">'+ic.search+'</a><a class="zt-ic" href="'+r+'profile.html" aria-label="پڕۆفایل">'+ic.user+'</a></div></div>'
    +'<nav class="zt-nav" aria-label="مینیو">'+links.map(function(l){return '<a href="'+r+l[1]+'"'+(l[1]===page?' class="on"':'')+'>'+l[0]+'</a>'}).join('')+'</nav>';
   document.body.insertBefore(h,document.body.firstChild);
+  /* دوگمەی گەڕانەوە لە هەموو پەڕەکان جگە لە سەرەکی */
+  if(page!=='index.html'){
+    var st=document.createElement('style');
+    st.textContent='.zt-back{position:fixed;z-index:60;left:12px;bottom:calc(104px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:hsla(calc(243 + var(--dh,0)),55%,24%,.94);color:#fff;font:inherit;font-size:14px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent}.zt-back:active{transform:scale(.94)}.zt-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}@media print{.zt-back{display:none}}';
+    document.head.appendChild(st);
+    var bk=document.createElement('button'); bk.type='button'; bk.className='zt-back';
+    bk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg><span>گەڕانەوە</span>';
+    bk.onclick=function(){
+      var same=false; try{ same=!!document.referrer && new URL(document.referrer).origin===location.origin }catch(e){}
+      if(same && history.length>1) history.back(); else location.href=r+'index.html';
+    };
+    document.body.appendChild(bk);
+  }
   /* پەنجەرەی بەخێرهاتن (تەنها بۆ ئەوانەی هەژمارەکەیان نییە) */
   idle(function(){ try{ if(!document.querySelector('script[src$="welcome.js"]')){ var w=document.createElement('script'); w.src=r+'welcome.js'; document.head.appendChild(w) } }catch(e){} });
   /* یاریدەدەری لەسەر شاشە لەسەر هەموو پەڕەکان (جگە لە پەڕەی یاریدەدەر خۆی) */
