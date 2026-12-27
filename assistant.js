@@ -22,7 +22,7 @@
       if(top.length){
         out+='<p><b>'+(refsOnly?'📚 بۆ زیاتر بخوێنەوە:':(found?'وانەی پەیوەندیدار:':'ئەم وانانە وەڵامەکەت تێدایە:'))+'</b></p>';
         top.forEach(function(x){
-          var best=sentences(x.d.x).map(function(s){return {s:s,k:score(s,ws)}}).sort(function(a,b){return b.k-a.k})[0];
+          var best=sentences(x.d.x).filter(function(s){return !/<\/?[a-zA-Z!]|[{}]|=\s*["']/.test(s)}).map(function(s){return {s:s,k:score(s,ws)}}).sort(function(a,b){return b.k-a.k})[0];
           out+='<a class="zta-ref" href="course.html?c='+x.d.c+'&l='+(x.d.i+1)+'"><small>'+esc(x.d.cn)+' · وانەی '+(x.d.i+1)+'</small><b>'+esc(x.d.t)+'</b>'+(best&&best.k?'<span>'+esc(best.s.slice(0,160))+'…</span>':'')+'</a>';
         });
       } else if(!found&&!refsOnly) out='<p>هیچ شتێکم لەو بارەیەوە لە وانەکاندا نەدۆزییەوە 😕. وشەیەکی تر یان ئینگلیزییەکەی تاقی بکەرەوە.</p>';
@@ -35,7 +35,10 @@
     var parts=String(t).split(/```/);
     return parts.map(function(p,i){
       if(i%2){ p=p.replace(/^[a-zA-Z+#]*\n/,''); return '<pre style="direction:ltr;text-align:left;background:hsl(calc(211 + var(--dh,0)),77.1%,6.9%);border:1px solid rgba(var(--w,255,255,255),.1);border-radius:10px;padding:8px 10px;overflow:auto;font-size:12.5px;margin:6px 0;white-space:pre-wrap">'+esc(p.trim())+'</pre>' }
-      return esc(p).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`\n]+)`/g,'<code style="direction:ltr;unicode-bidi:embed;background:rgba(var(--w,255,255,255),.08);padding:0 4px;border-radius:5px">$1</code>').replace(/^\s*[-*] /gm,'• ').replace(/\n/g,'<br>');
+      return esc(p).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/(`[^`\n]+`)/).map(function(c,j){
+        if(j%2) return '<code style="direction:ltr;unicode-bidi:embed;background:rgba(var(--w,255,255,255),.08);padding:0 4px;border-radius:5px">'+c.slice(1,-1)+'</code>';
+        return c.replace(/^\s*[-*] /gm,'• ').replace(/(^|[^*\w.])\*(?![\s*])([^*\n]*?[^\s*])\*(?![*\w])/g,'$1<i>$2</i>').replace(/^#{1,4} +(.*)$/gm,'<b>$1</b>');
+      }).join('').replace(/\n/g,'<br>');
     }).join('');
   }
   function ai(q,ctx){
