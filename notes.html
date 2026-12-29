@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script src="theme.js"></script>
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="زانستی تەکنەلۆژیا">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#071a2e">
+<title>تێبینی و دڵخوازەکانم — زانستی تەکنەلۆژیا</title>
+<meta name="description" content="وانە دڵخوازەکان و تێبینییەکانت لە یەک شوێن">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="stylesheet" href="tabbar.css">
+<link rel="stylesheet" href="header.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+
+<style>*{box-sizing:border-box}body{margin:0;direction:rtl;line-height:1.8;background:#0a1020;color:#eef1ff;padding-bottom:170px}.wr{max-width:700px;margin:0 auto;padding:18px 16px}h1{font-size:24px;margin:6px 0}h2{font-size:18px;margin:22px 0 8px}.cd{padding:13px 16px;border-radius:20px;border:1px solid rgba(127,127,127,.25);background:rgba(127,127,127,.09);margin-bottom:10px}.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:14px;border:1px solid rgba(127,127,127,.4);background:rgba(127,127,127,.14);color:inherit;cursor:pointer;text-decoration:none;display:inline-block}.btn.on{background:var(--accent,#4f8cff);border-color:transparent;color:#fff}.row{display:flex;gap:8px;flex-wrap:wrap}.in{width:100%;padding:12px 14px;border-radius:16px;border:1px solid rgba(127,127,127,.4);background:rgba(127,127,127,.12);color:inherit;font:inherit;font-size:16px}html.zt-light body{background:var(--zbg);color:var(--ztx)}.nt h3{margin:0;font-size:16px}.nt small{opacity:.7}.nt p{white-space:pre-wrap;margin:8px 0;padding:8px 12px;border-radius:12px;background:rgba(127,127,127,.12);overflow-wrap:anywhere}</style>
+<link rel="stylesheet" href="aurora.css">
+</head>
+<body>
+<script src="header.js"></script>
+<main class="wr">
+<h1>⭐ تێبینی و دڵخوازەکانم</h1>
+<div class="row" id="tabs"><button class="btn on" data-t="all">هەموو</button><button class="btn" data-t="f">⭐ دڵخواز</button><button class="btn" data-t="n">📝 تێبینی</button></div>
+<div id="list" style="margin-top:12px"></div>
+</main>
+<script src="notes.js"></script>
+<script>ZTN.list(document.getElementById("list"),document.getElementById("tabs"))</script>
+<script src="tabbar.js"></script>
+</body>
+</html>

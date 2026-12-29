@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script src="theme.js"></script>
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="زانستی تەکنەلۆژیا">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#071a2e">
+<title>ڕاهێنانی کیبۆرد — زانستی تەکنەلۆژیا</title>
+<meta name="description" content="خێرا نووسین بە ئینگلیزی و هێماکانی کۆد فێر ببە">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="stylesheet" href="tabbar.css">
+<link rel="stylesheet" href="header.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+
+<style>*{box-sizing:border-box}body{margin:0;direction:rtl;line-height:1.8;background:#0a1020;color:#eef1ff;padding-bottom:170px}.wr{max-width:700px;margin:0 auto;padding:18px 16px}h1{font-size:24px;margin:6px 0}h2{font-size:18px;margin:22px 0 8px}.cd{padding:13px 16px;border-radius:20px;border:1px solid rgba(127,127,127,.25);background:rgba(127,127,127,.09);margin-bottom:10px}.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:14px;border:1px solid rgba(127,127,127,.4);background:rgba(127,127,127,.14);color:inherit;cursor:pointer;text-decoration:none;display:inline-block}.btn.on{background:var(--accent,#4f8cff);border-color:transparent;color:#fff}.row{display:flex;gap:8px;flex-wrap:wrap}.in{width:100%;padding:12px 14px;border-radius:16px;border:1px solid rgba(127,127,127,.4);background:rgba(127,127,127,.12);color:inherit;font:inherit;font-size:16px}html.zt-light body{background:var(--zbg);color:var(--ztx)}#tx{direction:ltr;text-align:left;font:600 20px/2 ui-monospace,Menlo,monospace;min-height:92px;overflow-wrap:break-word;white-space:pre-wrap}#tx .ok{color:#3ecf8e}#tx .no{background:#ff5a67;color:#fff;border-radius:3px}#tx .cur{border-bottom:3px solid #ffd25a}#inp{direction:ltr;font-family:ui-monospace,Menlo,monospace}.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:10px}.st div{margin:0}.st b{display:block;font-size:22px}</style>
+<link rel="stylesheet" href="aurora.css">
+</head>
+<body>
+<script src="header.js"></script>
+<main class="wr">
+<h1>⌨️ ڕاهێنانی کیبۆرد</h1>
+<p>ئاستێک هەڵبژێرە و دەقەکە وەک خۆی بنووسە. کاتژمێر لەگەڵ یەکەم پیت دەست پێ دەکات.</p>
+<div class="row" id="lv"></div>
+<div class="cd" id="tx" style="margin-top:12px"></div>
+<input class="in" id="inp" aria-label="لێرە بنووسە" placeholder="type here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+<div class="st" style="margin-top:10px"><div class="cd"><b id="wpm">0</b>وشە لە خولەکێک</div><div class="cd"><b id="acc">100%</b>وردی</div><div class="cd"><b id="best">–</b>باشترینت</div></div>
+<p id="res" aria-live="polite"></p>
+<button class="btn" id="next">دەقێکی تر ↻</button>
+</main>
+<script src="typing.js"></script>
+<script src="tabbar.js"></script>
+</body>
+</html>
