@@ -232,6 +232,7 @@ function openLesson(i, scroll=true){
     + l.html
     + (l.practice?'<div class="practice"><h3>🛠️ ئەرکی کرداری</h3><p>'+inline(l.practice)+'</p></div>':'')
     + '<div id="exSlot"></div>'
+    + '<div id="ntSlot"></div>'
     + '<p style="text-align:center;margin:14px 0"><a href="report.html?from='+encodeURIComponent(courseId+' · وانەی '+(i+1))+'" style="color:inherit;opacity:.75;font-size:13px">⚠️ هەڵەیەک لەم وانەیەدا هەیە؟</a></p>'
     + (l.quizzes.length?quizHTML(l.quizzes):'')
     + '<div class="lesson-actions">'
@@ -254,6 +255,7 @@ function openLesson(i, scroll=true){
       else showToast('✓ وانەکە تەواو کرا');
     }
   };
+  if(window.ZTN) ZTN.mount(courseId, i, l.title.replace(/[*`]/g,''), document.getElementById('ntSlot'));
   if(window.ZTEXmount) ZTEXmount(courseId, i, document.getElementById('exSlot'), inline);
   let answered = 0, good = 0;
   document.querySelectorAll('.quiz-item').forEach(item=>{
